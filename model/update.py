@@ -172,4 +172,8 @@ print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
 skip=('updated','service','news');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
 print('team news:',news,'| scores service:',service,'| anything new:',not same)
+# keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
+hrs=[(dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)-now).total_seconds()/3600 for f in fx]
+watch=any(-5<h_<2 for h_ in hrs);print('keep watching:',watch)
+if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\n")
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")
