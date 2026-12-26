@@ -47,7 +47,10 @@ api=pd.DataFrame(api,columns='season date home away hg ag'.split())
 e=pd.read_csv('model/extra.csv');bad=(set(e.home)|set(e.away))-set(nm.values())
 if bad:raise SystemExit(f'Unknown club names in extra.csv: {bad}. Use: {sorted(nm.values())}')
 e['season']=CUR
-m=pd.concat([h,q,api,e],ignore_index=True).drop_duplicates(['season','home','away'],keep='first')
+# results saved last time, in case a service briefly drops some; anything newer above takes priority
+old=json.load(open('site/data.json')) if os.path.exists('site/data.json') else {}
+prev=pd.DataFrame(old.get('results',[]),columns='date home away hg ag'.split()).assign(season=CUR)
+m=pd.concat([h,q,api,e,prev],ignore_index=True).drop_duplicates(['season','home','away'],keep='first')
 m[['hg','ag','hst','ast']]=m[['hg','ag','hst','ast']].astype(float);m['date']=pd.to_datetime(m.date);m=m.sort_values(['date','home']).reset_index(drop=True)
 # --- ratings model: Poisson attack/defence, 70% goals + 30% shots on target, recent games weigh more
 B=dict(xi=.001,w=.3,lam=2.,brk=.6,prom=.3);RHO=-.05
@@ -73,7 +76,7 @@ def fc(x,z):
 # --- season so far, upcoming games, track record
 cur=m[m.season==CUR];done={(a,z):(int(x),int(v)) for a,z,x,v in zip(cur.home,cur.away,cur.hg,cur.ag)};cl=sorted(nm.values())
 u=c[[(a,z) not in done for a,z in zip(c.home,c.away)]].sort_values('kickoff_time')
-now=dt.datetime.now(dt.timezone.utc);old=json.load(open('site/data.json')) if os.path.exists('site/data.json') else {}
+now=dt.datetime.now(dt.timezone.utc)
 track=old.get('track',[]);seen={(x['home'],x['away']) for x in track}
 for f in old.get('fixtures',[]):
     z=(f['home'],f['away'])
@@ -112,7 +115,7 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
