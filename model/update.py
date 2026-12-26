@@ -18,14 +18,14 @@ def get(u):
 h=pd.read_csv('model/history.csv',dtype={'season':str})
 t=get(F+'teams.csv');fix={'Coventry City':'Coventry','Hull City':'Hull','Ipswich Town':'Ipswich','Man Utd':'Man United','Spurs':'Tottenham'}
 nm={c:fix.get(n,n) for c,n in zip(t.code,t.name)}
-KEEP=('match_id','tournament','kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target')
+KEEP=('match_id','tournament','kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target','home_expected_goals_xg','away_expected_goals_xg')
 def gw(z):
     x=get(F+urllib.parse.quote(f'By Gameweek/GW{z[0]}/{z[1]}.csv'));return x[[a for a in KEEP if a in x]].assign(gw=z[0])
 with ThreadPoolExecutor(6) as ex:c=list(ex.map(gw,[(g,k) for g in range(1,39) for k in('matches','fixtures')]))
 c=pd.concat(c);every=c.drop_duplicates('match_id')[['kickoff_time','home_team','away_team','tournament']];c=c[c.tournament=='prem'];c['home']=c.home_team.map(nm);c['away']=c.away_team.map(nm);c=c.dropna(subset=['home','away'])
 c['fin']=(c.finished.astype(str)=='True').astype(int);c=c.sort_values('fin',ascending=False,kind='stable').drop_duplicates(['home','away'])
 p=c[c.fin==1]
-q=pd.DataFrame(dict(season=CUR,date=p.kickoff_time.astype(str).str[:10],home=p.home,away=p.away,hg=p.home_score,ag=p.away_score,hst=p.get('home_shots_on_target'),ast=p.get('away_shots_on_target')))
+q=pd.DataFrame(dict(season=CUR,date=p.kickoff_time.astype(str).str[:10],home=p.home,away=p.away,hg=p.home_score,ag=p.away_score,hst=p.get('home_shots_on_target'),ast=p.get('away_shots_on_target'),hxg=p.get('home_expected_goals_xg'),axg=p.get('away_expected_goals_xg')))
 # quicker results and kick-off changes from football-data.org; the page still works without them
 WORD={'arsenal':'Arsenal','villa':'Aston Villa','bournemouth':'Bournemouth','brentford':'Brentford','brighton':'Brighton','chelsea':'Chelsea','coventry':'Coventry','crystal':'Crystal Palace','everton':'Everton','fulham':'Fulham','hull':'Hull','ipswich':'Ipswich','leeds':'Leeds','liverpool':'Liverpool','manchester city':'Man City','manchester united':'Man United','newcastle':'Newcastle','nottingham':"Nott'm Forest",'sunderland':'Sunderland','tottenham':'Tottenham'}
 def club(n):
@@ -53,15 +53,18 @@ e['season']=CUR
 old=json.load(open('site/data.json')) if os.path.exists('site/data.json') else {}
 prev=pd.DataFrame(old.get('results',[]),columns='date home away hg ag'.split()).assign(season=CUR)
 m=pd.concat([h,q,api,e,prev],ignore_index=True).drop_duplicates(['season','home','away'],keep='first')
-m[['hg','ag','hst','ast']]=m[['hg','ag','hst','ast']].astype(float);m['date']=pd.to_datetime(m.date);m=m.sort_values(['date','home']).reset_index(drop=True)
-# --- ratings model: Poisson attack/defence, 70% goals + 30% shots on target, recent games weigh more
+m[['hg','ag','hst','ast','hxg','axg']]=m[['hg','ag','hst','ast','hxg','axg']].astype(float);m['date']=pd.to_datetime(m.date);m=m.sort_values(['date','home']).reset_index(drop=True)
+# --- ratings model: Poisson attack/defence, 70% goals + 30% shots on target (or expected goals), recent games weigh more
 B=dict(xi=.001,w=.3,lam=2.,brk=.6,prom=.3);RHO=-.05
 k=(m.hg.sum()+m.ag.sum())/((m.hst.sum()+m.ast.sum())*len(m)/m.hst.notna().sum())
 T=sorted(set(m.home)|set(nm.values()));ix={a:i for i,a in enumerate(T)};n=len(T);P=2*n+2
 H=m.home.map(ix).values;A=m.away.map(ix).values;day=(m.date-m.date.min()).dt.days.values;si=m.season.map({s:i for i,s in enumerate(SE)}).values
 tr=np.where(day>day.max()-1300)[0];W=np.exp(-B['xi']*(day.max()+1-day[tr]))*B['brk']**(len(SE)-1-si[tr])
-mix=lambda g,s:np.where(np.isnan(s),g,(1-B['w'])*g+B['w']*k*np.nan_to_num(s))
-y=np.r_[mix(m.hg.values[tr],m.hst.values[tr].astype(float)),mix(m.ag.values[tr],m.ast.values[tr].astype(float))]
+# where expected goals are known: 40% goals, 10% shots on target, 50% expected goals
+xk=m.hxg.notna()&m.axg.notna();kx=float((m.hg[xk].sum()+m.ag[xk].sum())/(m.hxg[xk].sum()+m.axg[xk].sum()))
+def mix(g,s,x):
+    sg=np.where(np.isnan(s),g,k*np.nan_to_num(s));return np.where(np.isnan(x),(1-B['w'])*g+B['w']*sg,.4*g+.1*sg+.5*kx*np.nan_to_num(x))
+y=np.r_[mix(m.hg.values[tr],m.hst.values[tr],m.hxg.values[tr]),mix(m.ag.values[tr],m.ast.values[tr],m.axg.values[tr])]
 pr=np.zeros(P)
 for a in set(nm.values())-set(m[m.season==SE[-2]].home):pr[ix[a]]=-B['prom'];pr[n+ix[a]]=B['prom']
 N=len(tr);r=np.arange(N);X=np.zeros((2*N,P));X[r,H[tr]]=1;X[r,n+A[tr]]=1;X[r,2*n]=1;X[r,2*n+1]=1;X[N+r,A[tr]]=1;X[N+r,n+H[tr]]=1;X[N+r,2*n]=1
@@ -94,9 +97,27 @@ for f in old.get('fixtures',[]):
     if z in done and z not in seen:
         s=done[z];o='h' if s[0]>s[1] else 'a' if s[1]>s[0] else 'd';pk=max('hda',key=lambda v:f[v]);tr_={**{v:f[v] for v in('ko','home','away','h','d','a')},'result':f'{s[0]}-{s[1]}','pick':pk,'right':pk==o}
         if f.get('season'):sp_='hda'[int(np.argmax(f['season']))];tr_.update(season=f['season'],spick=sp_,sright=sp_==o)
+        if f.get('comb'):cp_='hda'[int(np.argmax(f['comb']))];tr_.update(comb=f['comb'],cpick=cp_,cright=cp_==o)
         track.append(tr_)
 fx=[dict(ko=a.kickoff_time,gw=int(a.gw),**fc(a.home,a.away)) for a in u.itertuples() if isinstance(a.kickoff_time,str)][:45]
 kick={(f['home'],f['away']):f for f in old.get('fixtures',[])}
+# bookmakers' average odds (football-data.co.uk), turned into chances and blended 70/30 with the model
+odds={};bookies='ok'
+try:
+    rq=urllib.request.Request('https://www.football-data.co.uk/fixtures.csv',headers={'User-Agent':'Mozilla/5.0'})
+    od=pd.read_csv(io.BytesIO(urllib.request.urlopen(rq,timeout=40).read()),encoding='latin1',on_bad_lines='skip');od.columns=[v.replace('ï»¿','').replace('\ufeff','') for v in od.columns]
+    for z in od[od['Div']=='E0'].dropna(subset=['AvgH','AvgD','AvgA']).itertuples():
+        v=np.array([1/float(z.AvgH),1/float(z.AvgD),1/float(z.AvgA)]);odds[(z.HomeTeam,z.AwayTeam)]=v/v.sum()
+    bookies=f'ok ({len(odds)} games)'
+except Exception as x:bookies='failed ('+type(x).__name__+')'
+def whole(v):
+    v=np.asarray(v,float)/np.sum(v);h_,a_=int(round(v[0]*100)),int(round(v[2]*100));return [h_,100-h_-a_,a_]
+for f in fx:
+    v=odds.get((f['home'],f['away']))
+    if v is None: # keep the last odds seen for this game
+        o_=(kick.get((f['home'],f['away'])) or {}).get('odds');v=None if not o_ else np.array(o_)/100
+    if v is not None:
+        g=grid(*lam(f['home'],f['away']));q_=np.array([np.tril(g,-1).sum(),np.trace(g),np.triu(g,1).sum()]);f['odds']=whole(v);f['comb']=whole(np.exp(.3*np.log(q_)+.7*np.log(np.clip(v,.005,1))))
 for i,f in enumerate(fx): # once a game has kicked off, keep the forecast made before it
     if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S') and (f['home'],f['away']) in kick:fx[i]=kick[(f['home'],f['away'])]
 # --- simulate the rest of the season
@@ -188,14 +209,14 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,bookies=bookies,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
 print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
-skip=('updated','service','news','live');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
-print('team news:',news,'| scores service:',service,'| anything new:',not same)
+skip=('updated','service','news','live','bookies');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
+print('odds:',bookies,'| team news:',news,'| scores service:',service,'| anything new:',not same)
 # keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
 hrs=[(dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)-now).total_seconds()/3600 for f in fx]
 watch=any(-5<h_<2 for h_ in hrs);on=any(-2.5<h_<0 for h_ in hrs);print('keep watching:',watch,'| live:',live)

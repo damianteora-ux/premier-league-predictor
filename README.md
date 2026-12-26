@@ -12,3 +12,5 @@ The optional secret `FOOTBALL_DATA_KEY` (football-data.org) brings in results so
 Data: football-datasets, FPL Core Insights, vaastav/Fantasy-Premier-League, openfootball, football-data.org, Met Office, Wikipedia. Team news and rest days (all competitions) are shown but do not change the forecasts, because they did not improve past ones in testing.
 
 `model/players_last_season.csv` holds last season's minutes, goals and expected goals, used for the goalscorer chances. Replace it, `model/history.csv` and the season settings in `model/update.py` each summer.
+
+The combined forecast blends the model (30%) with average bookmakers' odds from Football-Data.co.uk (70%).

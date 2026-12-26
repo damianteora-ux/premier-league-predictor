@@ -40,6 +40,7 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 .sc{font-size:14px;margin:6px 0 4px}.so{list-style:none;margin:4px 0 0!important;padding:0!important}.so li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-top:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
 .lv{font-weight:600;margin:4px 0}
 .two{margin:4px 0 6px}.thin{height:6px;margin:3px 0 3px!important}.ag{font-size:13px}.ag.no{font-weight:600}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 44px 44px 44px;font-size:13px;font-variant-numeric:tabular-nums;padding:2px 0;border-top:1px solid var(--color-border-line)}.pr span+span{text-align:right}.two .s{margin-bottom:3px}.ag{margin-top:4px}
 </style></head><body><main>
 <div class="pl">
 <header id="top"><h1>Premier League match predictor</h1>
@@ -57,13 +58,13 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 <div class="pl-key"><span><i class="pl-h"></i>Home win</span><span><i class="pl-d"></i>Draw</span><span><i class="pl-a"></i>Away win</span></div>
 <div class="pl-fx" data-draw="fx" data-source="fixtures"></div></section>
 
-<section class="pl-card" id="picker"><h2>Pick any match</h2><p class="mut">Choose two clubs to see the chances if they played now.</p>
+<section class="pl-card" id="picker"><h2>Pick any match</h2><p class="mut">Choose two clubs to see the chances if they played now. This uses our model only, without bookmakers' odds.</p>
 <div class="pk"><label>Home<select id="pk-h" data-draw="pkh"></select></label><label>Away<select id="pk-a" data-draw="pka"></select></label></div><div data-draw="pk" aria-live="polite"></div>
 <details class="xi" open><summary>Who's playing?</summary><p class="mut">The odds start from each club's usual side. When line-ups are announced, untick anyone missing to see the difference.</p><div class="xg" data-draw="xi"></div></details></section>
 <section class="pl-card" id="track"><h2>How the live forecasts are doing</h2><p data-draw="trk">—</p><div class="pl-w"><table><thead><tr><th>Match</th><th>Score</th><th>Backed</th><th>Chance</th><th>Right?</th></tr></thead><tbody data-draw="trows"></tbody></table></div></section>
 <section class="pl-card" id="compare"><h2>Long-run strength against this season</h2>
 <p>The main forecast uses the last three and a half years, with recent games counting most: this season makes up <b data-draw="share">—</b>% of it. The second version looks only at this season.</p>
-<p style="margin-top:8px"><b>When both backed the same result, they were right 55% of the time. When they disagreed, the main forecast was right 41% and this season only 36%.</b> That's from 2,077 past games, and blending the two didn't clearly beat the main forecast.</p>
+<p style="margin-top:8px"><b>When our model and this season backed the same result, they were right 55% of the time. When they disagreed, the main forecast was right 41% and this season only 36%.</b> That's from 2,077 past games, and blending the two didn't clearly beat the main forecast.</p>
 <p class="mut" style="margin-top:8px">Clubs doing better than their longer record are at the top. Figures are expected points a game against the rest of the league, with each club's rank in brackets.</p>
 <div class="pl-w"><table><thead><tr><th>Club</th><th>Main</th><th>Season</th><th>Gap</th></tr></thead><tbody data-draw="cmp"></tbody></table></div></section>
 
@@ -72,7 +73,8 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 <div class="pl-w"><table data-source="projection" data-row-key="team"><thead><tr><th data-field="team">Club</th><th data-field="pts">Points now</th><th data-field="proj">Projected</th><th data-field="lo">Low</th><th data-field="hi">High</th><th data-field="title">Title %</th><th data-field="top4">Top 4 %</th><th data-field="releg">Relegated %</th></tr></thead><tbody data-draw="proj"></tbody></table></div></section>
 
 <section class="pl-card" id="factors"><h2>What actually improves the forecast?</h2>
-<p>Only one thing clearly did: the actual line-up, which isn't known until shortly before kick-off. Use the tick boxes in Pick any match to apply it. Nothing else reliably beat team strength plus home advantage, so nothing else changes the percentages.</p>
+<p>Bookmakers' odds help most by far, because they already reflect injuries, line-ups and team news. They make up 70% of the combined forecast. The actual line-up helps a little, using the tick boxes in Pick any match. Expected goals probably help a little too, and are built into our model.</p>
+<p style="margin-top:8px">Nothing else reliably beat team strength plus home advantage, so nothing else changes the percentages.</p>
 <p class="mut" style="margin-top:8px">Bars left of zero cut the forecast error; bars right of zero made it worse. Whiskers show the margin of error. Injury flags could only be tested on 511 games, so that result may change.</p>
 <div class="pl-ch" data-draw="fac" data-source="factors"></div></section>
 
@@ -108,7 +110,7 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 <p style="margin-top:8px">At least one of the top three picks scored in 63% of those matches. Players given a 20 to 30% chance scored 24% of the time, so read the percentages as real odds, not certainties.</p></section>
 
 <section class="pl-card" id="limits"><h2>How to read the forecasts</h2>
-<ul><li>Team news and days since the last game are shown for information. They don't change the percentages, because they didn't improve past forecasts.</li><li>Player status comes from Fantasy Premier League and can be a few hours behind. Check the club's own news before kick-off.</li><li>Line-up effects are based on players' minutes and Fantasy Premier League prices, so treat them as a guide.</li><li>Transfers update the player lists automatically. Team strength then adjusts as results come in.</li><li>The likely range shows how sure the model is of each win chance. It's usually wider for newly promoted clubs, whose Championship results turned out to be a poor guide.</li></ul></section>
+<ul><li>The combined forecast is 70% bookmakers' average odds, from Football-Data.co.uk, and 30% our model. Odds are usually added a few days before each round. The likely range, score, scorers and final table come from our model.</li><li>Team news and days since the last game are shown for information. They don't change the percentages, because they didn't improve past forecasts.</li><li>Player status comes from Fantasy Premier League and can be a few hours behind. Check the club's own news before kick-off.</li><li>Line-up effects are based on players' minutes and Fantasy Premier League prices, so treat them as a guide.</li><li>Transfers update the player lists automatically. Team strength then adjusts as results come in.</li><li>The likely range shows how sure the model is of each win chance. It's usually wider for newly promoted clubs, whose Championship results turned out to be a poor guide.</li></ul></section>
 </div>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -129,11 +131,11 @@ dash.draw('rounds',e=>{const g=d3.groups(DATA.fixtures,d=>String(d.gw));if(!g.so
  e.replaceChildren(...g.map(([n,v])=>new Option(`Round ${n}: ${dm(v[0].ko)} to ${dm(v[v.length-1].ko)}`,n)));if(round)e.value=round;e.onchange=()=>{round=e.value;dash.draw('fx')}});
 dash.draw('fx',e=>{const s=dash.data('fixtures');if(fail(e,s))return;
  s.data.filter(d=>String(d.gw)===round).forEach(d=>{const m=el('div','pl-m');
-  m.append(el('div','s',when(d.ko)+(new Date(d.ko+'Z')<new Date()?' · result to come':'')));const t=el('div','t');t.append(el('span','',d.home),el('span','',d.away));m.append(t);
-  const b=el('div','pl-bar');b.setAttribute('role','img');b.setAttribute('aria-label',`${d.home} win ${d.h}%, draw ${d.d}%, ${d.away} win ${d.a}%`);
-  [['pl-h',d.h],['pl-d',d.d],['pl-a',d.a]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});m.append(b);
-  const n=el('div','pl-n');n.append(el('span','',d.h+'%'),el('span','',d.d+'% draw'),el('span','',d.a+'%'));m.append(n);
-  if(d.season)m.append(two(d.season,[d.h,d.d,d.a],d.home,d.away));
+  const B=d.comb||[d.h,d.d,d.a];m.append(el('div','s',when(d.ko)+(new Date(d.ko+'Z')<new Date()?' · result to come':'')));const t=el('div','t');t.append(el('span','',d.home),el('span','',d.away));m.append(t);
+  const b=el('div','pl-bar');b.setAttribute('role','img');b.setAttribute('aria-label',`${d.home} win ${B[0]}%, draw ${B[1]}%, ${d.away} win ${B[2]}%`);
+  [['pl-h',B[0]],['pl-d',B[1]],['pl-a',B[2]]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});m.append(b);
+  const n=el('div','pl-n');n.append(el('span','',B[0]+'%'),el('span','',B[1]+'% draw'),el('span','',B[2]+'%'));m.append(n);
+  m.append(parts(d));
   m.append(el('div','s',`Most likely score ${d.score} · over 2.5 goals ${d.over25}%`));
   const lv=(DATA.live||[]).find(x=>x.home===d.home&&x.away===d.away);
   if(lv&&lv.h!=null)m.append(el('div','lv',`Latest score ${lv.h}–${lv.a}${lv.half?' (half-time)':''} · checked ${new Date(DATA.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})}, may be behind`));
@@ -146,6 +148,9 @@ const pc=v=>Math.round(100*v)+'%';
 function scorers(t,l,n,skip){const a=DATA.scorer_power||.8;return((DATA.squads||{})[t]?.players||[]).filter(p=>p.r&&p.c>=50&&(p.s>=.3||(p.pr>=7&&p.c>=75&&p.s>=.1))&&!(skip&&off.has(t+'|'+p.n))).map(p=>({t,p,v:1-Math.exp(-p.r*l**a)})).sort((x,y)=>y.v-x.v).slice(0,n)}
 const who=x=>x.p.n+(x.p.c<100?' (doubt)':'');
 const top=v=>v.indexOf(Math.max(...v));
+function parts(d){const w=el('div','two'),M=[d.h,d.d,d.a];const row=(n,v)=>{const r=el('div','pr');r.append(el('span','',n),el('span','',v[0]+'%'),el('span','',v[1]+'%'),el('span','',v[2]+'%'));w.append(r)};
+ w.append(el('div','s',d.comb?'Combined: our model + bookmakers':'Our model only: no odds for this game yet'));if(d.comb){row('Our model',M);row('Bookmakers',d.odds)}if(d.season)row('This season only',d.season);
+ if(d.season){const ok=top(d.season)===top(M);w.append(el('div','ag '+(ok?'yes':'no'),ok?`Our model and this season’s form both back ${[d.home,'a draw',d.away][top(M)]}`:`Harder to call: this season’s form backs ${[d.home,'a draw',d.away][top(d.season)]}, our model backs ${[d.home,'a draw',d.away][top(M)]}`))}return w}
 function two(s,m,h,a){const w=el('div','two'),b=el('div','pl-bar thin');['pl-h','pl-d','pl-a'].forEach((c,i)=>{const x=el('div',c);x.style.width=s[i]+'%';b.append(x)});b.setAttribute('aria-hidden','true');
  const ok=top(s)===top(m);w.append(el('div','s',`This season only: ${s[0]}% / ${s[1]}% draw / ${s[2]}%`),b,el('div','ag '+(ok?'yes':'no'),ok?`Both back ${[h,'a draw',a][top(m)]}`:`They disagree: this season's form backs ${[h,'a draw',a][top(s)]}`));return w}
 function news(d){const w=el('details','nw'),L=[d.home,d.away].map(t=>[t,((DATA.squads||{})[t]?.players||[]).filter(p=>p.c<100&&p.big)]);
@@ -164,9 +169,9 @@ function base(e,H,label){const W=Math.max(260,e.clientWidth);const svg=d3.select
  const tip=el('div','pl-tip');tip.hidden=true;e.append(tip);
  const show=(x,y,t)=>{tip.textContent=t;tip.hidden=false;tip.style.left=Math.max(0,Math.min(x+10,W-tip.offsetWidth-4))+'px';tip.style.top=Math.max(0,y-tip.offsetHeight-8)+'px'};
  return{W,svg,show,hide:()=>{tip.hidden=true}}}
-dash.draw('fac',e=>{const s=dash.data('factors');if(fail(e,s))return;const D=s.data,rh=30,H=D.length*rh+40,{W,svg,show,hide}=base(e,H,'Change in forecast error for each added factor; only the actual line-up is below zero');
- const L=158,x=d3.scaleLinear([-0.45,0.45],[L,W-14]);
- [-.4,0,.4].forEach(t=>{svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',4).attr('y2',H-34).style('stroke',t?'var(--cds-chart-grid)':'var(--cds-chart-reference)');svg.append('text').attr('x',x(t)).attr('y',H-18).attr('text-anchor','middle').text(t>0?'+'+t+'%':t?'−'+(-t)+'%':'0')});
+dash.draw('fac',e=>{const s=dash.data('factors');if(fail(e,s))return;const D=s.data,rh=30,H=D.length*rh+40,{W,svg,show,hide}=base(e,H,'Change in forecast error for each added factor; bookmakers’ odds cut the error most');
+ const L=158,x=d3.scaleLinear([-1.65,0.5],[L,W-14]);
+ [-1.5,-1,-.5,0].forEach(t=>{svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',4).attr('y2',H-34).style('stroke',t?'var(--cds-chart-grid)':'var(--cds-chart-reference)');svg.append('text').attr('x',x(t)).attr('y',H-18).attr('text-anchor','middle').text(t>0?'+'+t+'%':t?'−'+(-t)+'%':'0')});
  svg.append('text').attr('x',W-14).attr('y',H-2).attr('text-anchor','end').text('change in error');
  D.forEach((d,i)=>{const y=i*rh+18;svg.append('text').attr('x',0).attr('y',y+4).text(d.factor);
   svg.append('rect').attr('x',Math.min(x(0),x(d.change))).attr('y',y-7).attr('width',Math.max(1,Math.abs(x(d.change)-x(0)))).attr('height',14).attr('rx',2).style('fill',d.change<0?C1:'var(--cds-chart-muted)');
@@ -201,8 +206,9 @@ dash.draw('pk',e=>{e.replaceChildren();if(ph===pa){e.append(el('p','mut','Choose
  if(off.size)e.append(el('p','mut',`With everyone playing: ${r0.h}% home win, ${r0.d}% draw, ${r0.a}% away win.`));if(DATA.scorer_power)e.append(sg)});
 dash.draw('xi',e=>{e.replaceChildren();if(ph===pa)return;[ph,pa].forEach(t=>{const g=el('fieldset');g.append(el('legend','',t));((DATA.squads||{})[t]?.players||[]).filter(p=>p.s>=.2||p.pr>=7).slice(0,18).forEach(p=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=!off.has(t+'|'+p.n);c.onchange=()=>{const k=t+'|'+p.n;c.checked?off.delete(k):off.add(k);dash.draw('pk')};l.append(c,el('span','',p.n+(p.c<50?' (out)':p.c<100?' (doubt)':'')));g.append(l)});e.append(g)})});
 const T=()=>DATA.track||[];
-dash.draw('trk',e=>{const t=T(),w=t.filter(x=>x.right).length,sn=t.filter(x=>x.season);e.textContent=t.length?`${w} of ${t.length} results called correctly since 26 December 2026.${sn.length?` On the ${sn.length} games with both forecasts, the main one got ${sn.filter(x=>x.right).length} and this season only got ${sn.filter(x=>x.sright).length}.`:''} Latest games first.`:'Results will be scored here as games finish, starting with Hull v Liverpool on Boxing Day.'});
-dash.draw('trows',e=>{e.closest('table').hidden=!T().length;e.replaceChildren(...[...T()].reverse().slice(0,20).map(x=>{const r=el('tr');const pk={h:x.home,a:x.away,d:'Draw'}[x.pick];[x.home+' v '+x.away,x.result,pk,x[x.pick]+'%',x.right?'Yes':'No'].forEach(v=>r.append(el('td','',v)));return r}))});
+const bp=x=>x.cpick||x.pick,br=x=>x.cpick?x.cright:x.right,bv=x=>x.comb?x.comb['hda'.indexOf(x.cpick)]:x[x.pick];
+dash.draw('trk',e=>{const t=T(),all3=t.filter(x=>x.comb&&x.season),n=(a,f)=>a.filter(f).length;e.textContent=t.length?`${n(t,br)} of ${t.length} results called correctly since 26 December 2026.${all3.length?` On the ${all3.length} with every version: combined ${n(all3,x=>x.cright)}, our model ${n(all3,x=>x.right)}, this season only ${n(all3,x=>x.sright)}.`:''} Latest games first.`:'Results will be scored here as games finish.'});
+dash.draw('trows',e=>{e.closest('table').hidden=!T().length;e.replaceChildren(...[...T()].reverse().slice(0,20).map(x=>{const r=el('tr');const pk={h:x.home,a:x.away,d:'Draw'}[bp(x)];[x.home+' v '+x.away,x.result,pk,bv(x)+'%',br(x)?'Yes':'No'].forEach(v=>r.append(el('td','',v)));return r}))});
 
 const all=()=>Object.keys(D_).forEach(n=>dash.draw(n));
 fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{DATA=d;all();setInterval(()=>{if(document.hidden)return;fetch('data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(n=>{if(n&&n.updated!==DATA.updated){DATA=n;['up','rounds','fx','trk','trows','proj','v','cmp','share'].forEach(k=>dash.draw(k))}}).catch(()=>{})},120000);let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all()}})}).catch(()=>document.querySelectorAll('[data-draw="up"]').forEach(e=>e.textContent="The forecasts couldn't load. Refresh the page to try again."));
