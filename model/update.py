@@ -69,12 +69,21 @@ w=np.r_[W,W];R=np.full(P,B['lam']);R[2*n:]=1e-3;b=pr.copy();b[2*n:]=.2
 for _ in range(30):
     mu=np.exp(X@b);I=(X*(w*mu)[:,None]).T@X+np.diag(R);d=np.linalg.solve(I,X.T@(w*(y-mu))-R*(b-pr));b+=d
     if abs(d).max()<1e-7:break
+# the same model using only this season's games
+tc=np.where(si==len(SE)-1)[0];sh=lambda g,q_:np.where(np.isnan(q_),g,.4*g+.6*k*np.nan_to_num(q_))
+yc=np.r_[sh(m.hg.values[tc],m.hst.values[tc]),sh(m.ag.values[tc],m.ast.values[tc])];Nc=len(tc);rc=np.arange(Nc);Xc=np.zeros((2*Nc,P))
+Xc[rc,H[tc]]=1;Xc[rc,n+A[tc]]=1;Xc[rc,2*n]=1;Xc[rc,2*n+1]=1;Xc[Nc+rc,A[tc]]=1;Xc[Nc+rc,n+H[tc]]=1;Xc[Nc+rc,2*n]=1
+Rc=np.full(P,3.);Rc[2*n:]=1e-3;b2=np.zeros(P);b2[2*n:]=.2
+for _ in range(30):
+    mu2=np.exp(Xc@b2);d2=np.linalg.solve((Xc*mu2[:,None]).T@Xc+np.diag(Rc),Xc.T@(yc-mu2)-Rc*b2);b2+=d2
+    if abs(d2).max()<1e-7:break
 def grid(l,a,K=11):
     g=np.outer(poisson.pmf(np.arange(K),l),poisson.pmf(np.arange(K),a));g[0,0]*=1-l*a*RHO;g[0,1]*=1+l*RHO;g[1,0]*=1+a*RHO;g[1,1]*=1-RHO;return g/g.sum()
-def lam(x,z):x,z=ix[x],ix[z];return np.exp(b[2*n]+b[2*n+1]+b[x]+b[n+z]),np.exp(b[2*n]+b[z]+b[n+x])
+def lam(x,z,b=b):x,z=ix[x],ix[z];return np.exp(b[2*n]+b[2*n+1]+b[x]+b[n+z]),np.exp(b[2*n]+b[z]+b[n+x])
 def fc(x,z):
     l,a=lam(x,z);g=grid(l,a);hh,aa=round(np.tril(g,-1).sum()*100),round(np.triu(g,1).sum()*100);s=np.unravel_index(g.argmax(),g.shape)
-    return dict(home=x,away=z,h=int(hh),d=int(100-hh-aa),a=int(aa),score=f'{s[0]}-{s[1]}',over25=int(round(100*(1-sum(g[i,j] for i in range(3) for j in range(3-i))))))
+    g2=grid(*lam(x,z,b2));h2,a2=round(np.tril(g2,-1).sum()*100),round(np.triu(g2,1).sum()*100)
+    return dict(season=[int(h2),int(100-h2-a2),int(a2)],home=x,away=z,h=int(hh),d=int(100-hh-aa),a=int(aa),score=f'{s[0]}-{s[1]}',over25=int(round(100*(1-sum(g[i,j] for i in range(3) for j in range(3-i))))))
 # --- season so far, upcoming games, track record
 cur=m[m.season==CUR];done={(a,z):(int(x),int(v)) for a,z,x,v in zip(cur.home,cur.away,cur.hg,cur.ag)};cl=sorted(nm.values())
 u=c[[(a,z) not in done for a,z in zip(c.home,c.away)]].sort_values('kickoff_time')
@@ -83,7 +92,9 @@ track=old.get('track',[]);seen={(x['home'],x['away']) for x in track}
 for f in old.get('fixtures',[]):
     z=(f['home'],f['away'])
     if z in done and z not in seen:
-        s=done[z];o='h' if s[0]>s[1] else 'a' if s[1]>s[0] else 'd';pk=max('hda',key=lambda v:f[v]);track.append({**{v:f[v] for v in('ko','home','away','h','d','a')},'result':f'{s[0]}-{s[1]}','pick':pk,'right':pk==o})
+        s=done[z];o='h' if s[0]>s[1] else 'a' if s[1]>s[0] else 'd';pk=max('hda',key=lambda v:f[v]);tr_={**{v:f[v] for v in('ko','home','away','h','d','a')},'result':f'{s[0]}-{s[1]}','pick':pk,'right':pk==o}
+        if f.get('season'):sp_='hda'[int(np.argmax(f['season']))];tr_.update(season=f['season'],spick=sp_,sright=sp_==o)
+        track.append(tr_)
 fx=[dict(ko=a.kickoff_time,gw=int(a.gw),**fc(a.home,a.away)) for a in u.itertuples() if isinstance(a.kickoff_time,str)][:45]
 kick={(f['home'],f['away']):f for f in old.get('fixtures',[])}
 for i,f in enumerate(fx): # once a game has kicked off, keep the forecast made before it
@@ -150,6 +161,17 @@ try:
     if all(len(v['players'])>=11 for v in new.values()):squads=new
     else:news='incomplete'
 except (Exception,SystemExit) as x_:news='failed ('+type(x_).__name__+')'
+# --- each club's strength: main forecast against this season only (average points a game against the other 19)
+def strength(bb):
+    w_={a:[] for a in cl}
+    for a in cl:
+        for z in cl:
+            if a!=z:
+                g=grid(*lam(a,z,bb));hw,dr,aw=np.tril(g,-1).sum(),np.trace(g),np.triu(g,1).sum();w_[a].append(3*hw+dr);w_[z].append(3*aw+dr)
+    return {a:float(np.mean(v)) for a,v in w_.items()}
+s1,s2=strength(b),strength(b2);r1={a:i+1 for i,a in enumerate(sorted(cl,key=lambda v:-s1[v]))};r2={a:i+1 for i,a in enumerate(sorted(cl,key=lambda v:-s2[v]))}
+compare=sorted([dict(club=a,main=round(s1[a],2),mrank=r1[a],season=round(s2[a],2),srank=r2[a],diff=round(s2[a]-s1[a],2)) for a in cl],key=lambda x_:-x_['diff'])
+share=round(float(100*W[si[tr]==len(SE)-1].sum()/W.sum()))
 # --- managers
 s=pd.read_csv('model/managers.csv',sep='|',names=['mgr','club','a','b'],quoting=3);s['care']=s.mgr.str.endswith('*');s['mgr']=s.mgr.str.rstrip('*');s['a']=pd.to_datetime(s.a);s['b']=pd.to_datetime(s.b.replace('present','2099-01-01'))
 sp={a:v.sort_values('a') for a,v in s.groupby('club')};rows=[]
@@ -166,7 +188,7 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
