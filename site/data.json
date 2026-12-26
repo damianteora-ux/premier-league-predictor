@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-26T18:38:11Z",
-"service": "ok (380 fixtures, 165 results)",
+"updated": "2026-12-26T18:45:27Z",
+"service": "ok (380 fixtures, 160 results)",
 "matches": 3965,
 "played": 165,
 "fixtures": [
@@ -508,9 +508,9 @@
 "gd": 14,
 "proj": 81,
 "lo": 73,
-"hi": 90,
-"title": 73.9,
-"top4": 99.0,
+"hi": 89,
+"title": 73.5,
+"top4": 98.9,
 "releg": 0.0
 },
 {
@@ -521,8 +521,8 @@
 "proj": 72,
 "lo": 63,
 "hi": 80,
-"title": 13.3,
-"top4": 84.2,
+"title": 13.2,
+"top4": 83.5,
 "releg": 0.0
 },
 {
@@ -533,7 +533,7 @@
 "proj": 70,
 "lo": 61,
 "hi": 78,
-"title": 8.3,
+"title": 8.8,
 "top4": 78.9,
 "releg": 0.0
 },
@@ -545,8 +545,8 @@
 "proj": 66,
 "lo": 57,
 "hi": 75,
-"title": 3.0,
-"top4": 54.9,
+"title": 3.1,
+"top4": 55.8,
 "releg": 0.0
 },
 {
@@ -559,7 +559,7 @@
 "hi": 68,
 "title": 0.4,
 "top4": 19.1,
-"releg": 0.0
+"releg": 0.1
 },
 {
 "team": "Leeds",
@@ -570,7 +570,7 @@
 "lo": 48,
 "hi": 66,
 "title": 0.2,
-"top4": 12.8,
+"top4": 12.6,
 "releg": 0.1
 },
 {
@@ -582,7 +582,7 @@
 "lo": 49,
 "hi": 66,
 "title": 0.2,
-"top4": 13.6,
+"top4": 13.5,
 "releg": 0.1
 },
 {
@@ -594,7 +594,7 @@
 "lo": 48,
 "hi": 66,
 "title": 0.2,
-"top4": 11.2,
+"top4": 11.6,
 "releg": 0.3
 },
 {
@@ -605,9 +605,9 @@
 "proj": 56,
 "lo": 47,
 "hi": 65,
-"title": 0.1,
-"top4": 9.8,
-"releg": 0.2
+"title": 0.2,
+"top4": 9.7,
+"releg": 0.1
 },
 {
 "team": "Hull",
@@ -618,8 +618,8 @@
 "lo": 44,
 "hi": 65,
 "title": 0.2,
-"top4": 9.6,
-"releg": 1.2
+"top4": 9.3,
+"releg": 1.1
 },
 {
 "team": "Bournemouth",
@@ -627,11 +627,11 @@
 "pts": 23,
 "gd": -1,
 "proj": 53,
-"lo": 44,
+"lo": 45,
 "hi": 62,
 "title": 0.0,
 "top4": 4.3,
-"releg": 0.7
+"releg": 0.6
 },
 {
 "team": "Tottenham",
@@ -642,8 +642,8 @@
 "lo": 42,
 "hi": 59,
 "title": 0.0,
-"top4": 1.7,
-"releg": 1.6
+"top4": 1.8,
+"releg": 1.4
 },
 {
 "team": "Nott'm Forest",
@@ -654,8 +654,8 @@
 "lo": 38,
 "hi": 56,
 "title": 0.0,
-"top4": 0.6,
-"releg": 4.7
+"top4": 0.7,
+"releg": 4.6
 },
 {
 "team": "Everton",
@@ -667,7 +667,7 @@
 "hi": 52,
 "title": 0.0,
 "top4": 0.1,
-"releg": 12.1
+"releg": 12.5
 },
 {
 "team": "Sunderland",
@@ -679,7 +679,7 @@
 "hi": 50,
 "title": 0.0,
 "top4": 0.1,
-"releg": 19.2
+"releg": 19.1
 },
 {
 "team": "Man United",
@@ -691,7 +691,7 @@
 "hi": 50,
 "title": 0.0,
 "top4": 0.1,
-"releg": 21.8
+"releg": 21.5
 },
 {
 "team": "Fulham",
@@ -703,7 +703,7 @@
 "hi": 46,
 "title": 0.0,
 "top4": 0.0,
-"releg": 38.4
+"releg": 37.9
 },
 {
 "team": "Crystal Palace",
@@ -715,7 +715,7 @@
 "hi": 44,
 "title": 0.0,
 "top4": 0.0,
-"releg": 50.9
+"releg": 51.4
 },
 {
 "team": "Coventry",
@@ -727,7 +727,7 @@
 "hi": 44,
 "title": 0.0,
 "top4": 0.0,
-"releg": 63.6
+"releg": 63.7
 },
 {
 "team": "Ipswich",
@@ -735,11 +735,11 @@
 "pts": 13,
 "gd": -17,
 "proj": 29,
-"lo": 22,
-"hi": 38,
+"lo": 21,
+"hi": 37,
 "title": 0.0,
 "top4": 0.0,
-"releg": 85.4
+"releg": 85.5
 }
 ],
 "managers": [
