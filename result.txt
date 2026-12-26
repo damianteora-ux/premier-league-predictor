@@ -1,0 +1,89 @@
+/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:9: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  d['season']=s;fr.append(d)
+/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:15: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  for i,c in enumerate('hda'):F[f'{n}_{c}']=I[:,i]
+/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:15: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  for i,c in enumerate('hda'):F[f'{n}_{c}']=I[:,i]
+mmz4281/1718/E0.csv 200 100734 Thu, 13 Jun 2019 15:30:28 GMT
+mmz4281/1819/E0.csv 200 96144 Sun, 21 Jun 2020 23:29:26 GMT
+mmz4281/1920/E0.csv 200 175475 Sun, 26 Jul 2020 23:17:49 GMT
+mmz4281/2021/E0.csv 200 175815 Sun, 23 May 2021 23:30:50 GMT
+mmz4281/2122/E0.csv 200 175363 Mon, 16 Feb 2026 15:16:24 GMT
+mmz4281/2223/E0.csv 200 176180 Thu, 22 Jun 2023 10:08:43 GMT
+mmz4281/2324/E0.csv 200 172196 Sun, 19 May 2024 22:21:43 GMT
+mmz4281/2425/E0.csv 200 197110 Sun, 25 May 2025 22:41:05 GMT
+mmz4281/2526/E0.csv 200 203438 Mon, 25 May 2026 19:01:01 GMT
+mmz4281/2627/E0.csv 200 78241 Mon, 21 Dec 2026 23:18:04 GMT
+['B365H', 'B365D', 'B365A', 'BFDH', 'BFDD', 'BFDA', 'MaxH', 'MaxD', 'MaxA', 'AvgH', 'AvgD', 'AvgA', 'BFEH', 'BFED', 'BFEA', 'B365>2.5', 'B365<2.5', 'Max>2.5', 'Max<2.5', 'Avg>2.5', 'Avg<2.5', 'BFE>2.5', 'BFE<2.5', 'B365AHH', 'B365AHA', 'MaxAHH', 'MaxAHA', 'AvgAHH', 'AvgAHA', 'BFEAHH', 'BFEAHA', 'B365CH', 'B365CD', 'B365CA', 'BFDCH', 'BFDCD', 'BFDCA', 'MaxCH', 'MaxCD', 'MaxCA']
+latest 21/12/2026 160
+unmatched teams []
+coverage         pre_h  close_h
+season                
+1718     1.00     1.00
+1819     1.00     1.00
+1920     1.00     1.00
+2021     1.00     1.00
+2122     1.00     1.00
+2223     1.00     1.00
+2324     1.00     1.00
+2425     1.00     1.00
+2526     1.00     1.00
+2627     0.97     0.97
+
+ tune 17-20 1140 main ll 0.9396 acc 0.553
+   odds weight 0.3 n 1140 ll 0.9364 diff x1000 -3.2 se 1.3 acc 0.565
+   odds weight 0.5 n 1140 ll 0.9354 diff x1000 -4.2 se 2.1 acc 0.563
+   odds weight 0.7 n 1140 ll 0.9353 diff x1000 -4.3 se 2.9 acc 0.561
+   odds weight 0.8 n 1140 ll 0.9356 diff x1000 -4.0 se 3.3 acc 0.558
+   odds weight 0.9 n 1140 ll 0.9361 diff x1000 -3.5 se 3.8 acc 0.559
+   odds weight 1 n 1140 ll 0.9368 diff x1000 -2.8 se 4.2 acc 0.558
+   close weight 0.3 n 1140 ll 0.9352 diff x1000 -4.4 se 1.4 acc 0.561
+   close weight 0.5 n 1140 ll 0.9337 diff x1000 -5.9 se 2.3 acc 0.559
+   close weight 0.7 n 1140 ll 0.9333 diff x1000 -6.3 se 3.2 acc 0.556
+   close weight 0.8 n 1140 ll 0.9335 diff x1000 -6.1 se 3.6 acc 0.556
+   close weight 0.9 n 1140 ll 0.9340 diff x1000 -5.6 se 4.1 acc 0.554
+   close weight 1 n 1140 ll 0.9348 diff x1000 -4.8 se 4.6 acc 0.552
+
+ TEST 20-21 on 2440 main ll 0.9838 acc 0.530
+   odds weight 0.3 n 2440 ll 0.9775 diff x1000 -6.3 se 0.9 acc 0.531
+   odds weight 0.5 n 2440 ll 0.9745 diff x1000 -9.3 se 1.5 acc 0.535
+   odds weight 0.7 n 2440 ll 0.9725 diff x1000 -11.3 se 2.1 acc 0.536
+   odds weight 0.8 n 2440 ll 0.9718 diff x1000 -12.0 se 2.4 acc 0.539
+   odds weight 0.9 n 2440 ll 0.9713 diff x1000 -12.5 se 2.7 acc 0.541
+   odds weight 1 n 2440 ll 0.9711 diff x1000 -12.7 se 3.0 acc 0.542
+   close weight 0.3 n 2440 ll 0.9758 diff x1000 -8.0 se 1.0 acc 0.533
+   close weight 0.5 n 2440 ll 0.9718 diff x1000 -12.0 se 1.7 acc 0.536
+   close weight 0.7 n 2440 ll 0.9690 diff x1000 -14.8 se 2.3 acc 0.539
+   close weight 0.8 n 2440 ll 0.9680 diff x1000 -15.8 se 2.7 acc 0.543
+   close weight 0.9 n 2440 ll 0.9673 diff x1000 -16.5 se 3.0 acc 0.546
+   close weight 1 n 2440 ll 0.9668 diff x1000 -17.0 se 3.3 acc 0.548
+
+ xG era 23-24 on 1300 xg ll 0.9785 acc 0.534
+   odds weight 0.3 n 1300 ll 0.9748 diff x1000 -3.6 se 1.1 acc 0.534
+   odds weight 0.5 n 1300 ll 0.9734 diff x1000 -5.1 se 1.9 acc 0.532
+   odds weight 0.7 n 1300 ll 0.9728 diff x1000 -5.7 se 2.6 acc 0.533
+   odds weight 0.8 n 1300 ll 0.9727 diff x1000 -5.8 se 3.0 acc 0.534
+   odds weight 0.9 n 1300 ll 0.9729 diff x1000 -5.6 se 3.4 acc 0.533
+   odds weight 1 n 1300 ll 0.9732 diff x1000 -5.3 se 3.8 acc 0.534
+   close weight 0.3 n 1300 ll 0.9731 diff x1000 -5.4 se 1.2 acc 0.532
+   close weight 0.5 n 1300 ll 0.9706 diff x1000 -7.9 se 2.1 acc 0.535
+   close weight 0.7 n 1300 ll 0.9691 diff x1000 -9.4 se 2.9 acc 0.538
+   close weight 0.8 n 1300 ll 0.9687 diff x1000 -9.8 se 3.3 acc 0.542
+   close weight 0.9 n 1300 ll 0.9684 diff x1000 -10.0 se 3.7 acc 0.542
+   close weight 1 n 1300 ll 0.9685 diff x1000 -10.0 se 4.1 acc 0.541
+   main (no xG) ll 0.9811
+
+favourite differs 222 main right 0.297 odds right 0.432 | same 0.553
+fixtures.csv 200 27623 Thu, 24 Dec 2026 14:45:11 GMT
+fixtures rows 96 E0 10 dates ['26/12/2026', '27/12/2026', '28/12/2026']
+          Date   Time        HomeTeam       AwayTeam  AvgH  AvgD  AvgA  B365H  B365D  B365A
+9   26/12/2026  12:30     Aston Villa          Leeds  2.16  3.45  3.20   2.15   3.50   3.25
+10  26/12/2026  15:00         Everton     Sunderland  1.85  3.43  4.30   1.85   3.50   4.33
+11  26/12/2026  15:00          Fulham       Brighton  3.88  3.62  1.88   3.90   3.70   1.91
+12  26/12/2026  15:00         Ipswich      Brentford  4.47  4.08  1.68   4.75   4.10   1.65
+13  26/12/2026  15:00       Tottenham    Bournemouth  2.22  3.50  3.02   2.25   3.60   3.00
+14  26/12/2026  17:30            Hull      Liverpool  5.44  4.42  1.52   5.50   4.50   1.57
+15  26/12/2026  20:00       Newcastle       Man City  3.72  3.94  1.84   3.90   3.90   1.85
+16  27/12/2026  14:00        Coventry        Chelsea  4.62  4.27  1.63   4.50   4.50   1.65
+17  27/12/2026  16:30      Man United  Nott'm Forest  2.00  3.68  3.38   1.95   3.80   3.60
+18  27/12/2026  19:00  Crystal Palace        Arsenal  6.69  4.76  1.41   7.00   4.75   1.44
