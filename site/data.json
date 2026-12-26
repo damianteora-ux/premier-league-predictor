@@ -1156,8 +1156,2992 @@
 0
 ]
 ],
-"updated": "2026-12-26T18:48:37Z",
+"updated": "2026-12-26T19:03:14Z",
 "service": "ok (380 fixtures, 165 results)",
+"news": "ok",
+"squads": {
+"Arsenal": {
+"rep": 20.5,
+"players": [
+{
+"n": "Gabriel",
+"s": 1.0,
+"q": 46.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Raya",
+"s": 0.99,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ødegaard",
+"s": 0.87,
+"q": 31.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Havertz",
+"s": 0.76,
+"q": 38.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Rice",
+"s": 0.75,
+"q": 37.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Bruno G.",
+"s": 0.74,
+"q": 30.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Madueke",
+"s": 0.72,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Konsa",
+"s": 0.68,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Calafiori",
+"s": 0.55,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tzolis",
+"s": 0.53,
+"q": 23.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "White",
+"s": 0.51,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "J.Timber",
+"s": 0.47,
+"q": 28.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Eze",
+"s": 0.45,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hincapie",
+"s": 0.42,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Merino",
+"s": 0.32,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Saka",
+"s": 0.21,
+"q": 57.0,
+"c": 0,
+"st": "i",
+"why": "Thigh injury - Expected back 30 Dec",
+"big": true
+}
+]
+},
+"Aston Villa": {
+"rep": 12.5,
+"players": [
+{
+"n": "Suzuki",
+"s": 0.94,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Maatsen",
+"s": 0.87,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "McGinn",
+"s": 0.87,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "N.Jackson",
+"s": 0.82,
+"q": 33.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kamara",
+"s": 0.77,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Lindelöf",
+"s": 0.76,
+"q": 8.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Expected back 2 Jan",
+"big": true
+},
+{
+"n": "Pau",
+"s": 0.72,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Manzambi",
+"s": 0.67,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gomes",
+"s": 0.63,
+"q": 18.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 2 Jan",
+"big": true
+},
+{
+"n": "Harwood-Bellis",
+"s": 0.61,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Cash",
+"s": 0.6,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Alysson",
+"s": 0.49,
+"q": 14.0,
+"c": 75,
+"st": "d",
+"why": "Unspecified injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Buendía",
+"s": 0.47,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mbaye",
+"s": 0.29,
+"q": 23.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mings",
+"s": 0.27,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Goretzka",
+"s": 0.17,
+"q": 22.0,
+"c": 0,
+"st": "i",
+"why": "Unspecified injury - Expected back 16 Jan",
+"big": true
+}
+]
+},
+"Bournemouth": {
+"rep": 12.0,
+"players": [
+{
+"n": "Petrović",
+"s": 0.97,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hill",
+"s": 0.97,
+"q": 23.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Silva",
+"s": 0.97,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Truffert",
+"s": 0.97,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Adams",
+"s": 0.87,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Evanilson",
+"s": 0.86,
+"q": 30.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Smith",
+"s": 0.83,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tavernier",
+"s": 0.8,
+"q": 31.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Rayan",
+"s": 0.78,
+"q": 26.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Scott",
+"s": 0.59,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kluivert",
+"s": 0.58,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Christie",
+"s": 0.35,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kroupi.Jr",
+"s": 0.31,
+"q": 36.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Adli",
+"s": 0.24,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": false
+},
+{
+"n": "Cook",
+"s": 0.22,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+}
+]
+},
+"Brentford": {
+"rep": 9.0,
+"players": [
+{
+"n": "Janelt",
+"s": 0.92,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kayode",
+"s": 0.92,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kelleher",
+"s": 0.88,
+"q": 13.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+},
+{
+"n": "Ajer",
+"s": 0.84,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Lewis-Potter",
+"s": 0.81,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Van den Berg",
+"s": 0.78,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Anthony",
+"s": 0.77,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "M.Sangaré",
+"s": 0.74,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "O.Dango",
+"s": 0.72,
+"q": 27.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Damsgaard",
+"s": 0.66,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Thiago",
+"s": 0.64,
+"q": 42.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Schade",
+"s": 0.56,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Yarmoliuk",
+"s": 0.32,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Jensen",
+"s": 0.25,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Diouf",
+"s": 0.18,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hickey",
+"s": 0.11,
+"q": 7.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+},
+{
+"n": "Schuster",
+"s": 0.1,
+"q": 6.0,
+"c": 0,
+"st": "i",
+"why": "Ankle injury - Unknown return date",
+"big": true
+},
+{
+"n": "Collins",
+"s": 0.08,
+"q": 17.0,
+"c": 0,
+"st": "i",
+"why": "Knee injury - Unknown return date",
+"big": true
+}
+]
+},
+"Brighton": {
+"rep": 11.0,
+"players": [
+{
+"n": "Verbruggen",
+"s": 0.97,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Groß",
+"s": 0.96,
+"q": 27.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Vuskovic",
+"s": 0.9,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "De Cuyper",
+"s": 0.88,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gomez",
+"s": 0.87,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "F.Kadıoğlu",
+"s": 0.73,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Andrés",
+"s": 0.69,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Struijk",
+"s": 0.63,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kostoulas",
+"s": 0.6,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Boscagli",
+"s": 0.59,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ayari",
+"s": 0.58,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Costinha",
+"s": 0.42,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hinshelwood",
+"s": 0.4,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Georginio",
+"s": 0.39,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dunk",
+"s": 0.27,
+"q": 7.0,
+"c": 0,
+"st": "i",
+"why": "Hip injury - Unknown return date",
+"big": true
+},
+{
+"n": "Yalcouyé",
+"s": 0.11,
+"q": 5.0,
+"c": 0,
+"st": "i",
+"why": "Knee injury - Unknown return date",
+"big": true
+}
+]
+},
+"Chelsea": {
+"rep": 15.0,
+"players": [
+{
+"n": "Rogers",
+"s": 0.99,
+"q": 43.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Neto",
+"s": 0.91,
+"q": 29.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Palmer",
+"s": 0.89,
+"q": 58.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Martinez",
+"s": 0.87,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Colwill",
+"s": 0.86,
+"q": 11.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+},
+{
+"n": "Caicedo",
+"s": 0.79,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Chavarria",
+"s": 0.79,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Acheampong",
+"s": 0.78,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Lavia",
+"s": 0.78,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Henderson",
+"s": 0.42,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Welbeck",
+"s": 0.41,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gusto",
+"s": 0.33,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Emegha",
+"s": 0.3,
+"q": 12.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+},
+{
+"n": "Estêvão",
+"s": 0.29,
+"q": 26.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Palestra",
+"s": 0.28,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hato",
+"s": 0.14,
+"q": 7.0,
+"c": 0,
+"st": "i",
+"why": "Back injury - Unknown return date",
+"big": true
+},
+{
+"n": "James",
+"s": 0.1,
+"q": 15.0,
+"c": 0,
+"st": "i",
+"why": "Knee injury - Unknown return date",
+"big": true
+}
+]
+},
+"Coventry": {
+"rep": 14.0,
+"players": [
+{
+"n": "Rushworth",
+"s": 1.0,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Pinnock",
+"s": 0.94,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "van Ewijk",
+"s": 0.93,
+"q": 1.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Thomas",
+"s": 0.92,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Rudoni",
+"s": 0.86,
+"q": 14.0,
+"c": 75,
+"st": "d",
+"why": "Shoulder injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Mfuni",
+"s": 0.79,
+"q": 3.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Thomas-Asante",
+"s": 0.7,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Sakamoto",
+"s": 0.67,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dasilva",
+"s": 0.6,
+"q": 3.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Torp",
+"s": 0.59,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Grimes",
+"s": 0.52,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hamer",
+"s": 0.45,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gboho",
+"s": 0.33,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Yirenkyi",
+"s": 0.32,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Onyeka",
+"s": 0.31,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Awoniyi",
+"s": 0.17,
+"q": 16.0,
+"c": 0,
+"st": "i",
+"why": "Ankle injury - Unknown return date",
+"big": true
+}
+]
+},
+"Crystal Palace": {
+"rep": 12.0,
+"players": [
+{
+"n": "Richards",
+"s": 1.0,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Wharton",
+"s": 0.99,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kamada",
+"s": 0.96,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Henderson",
+"s": 0.84,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Yeremy",
+"s": 0.71,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Disasi",
+"s": 0.7,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Canvot",
+"s": 0.65,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mitchell",
+"s": 0.54,
+"q": 5.0,
+"c": 50,
+"st": "d",
+"why": "Knee injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "Mateta",
+"s": 0.53,
+"q": 27.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+},
+{
+"n": "Mingueza",
+"s": 0.52,
+"q": 5.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Khalaili",
+"s": 0.48,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "McNeil",
+"s": 0.45,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Lerma",
+"s": 0.44,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Chilwell",
+"s": 0.43,
+"q": 6.0,
+"c": 0,
+"st": "i",
+"why": "Calf injury - Unknown return date",
+"big": true
+},
+{
+"n": "Strand Larsen",
+"s": 0.38,
+"q": 22.0,
+"c": 75,
+"st": "d",
+"why": "Ankle injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Timber",
+"s": 0.3,
+"q": 12.0,
+"c": 0,
+"st": "i",
+"why": "Ankle injury - Expected back 2 Jan",
+"big": true
+},
+{
+"n": "Sarr",
+"s": 0.01,
+"q": 24.0,
+"c": 0,
+"st": "i",
+"why": "Groin injury - Unknown return date",
+"big": true
+}
+]
+},
+"Everton": {
+"rep": 11.0,
+"players": [
+{
+"n": "Pickford",
+"s": 0.97,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dewsbury-Hall",
+"s": 0.96,
+"q": 30.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Branthwaite",
+"s": 0.94,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Garner",
+"s": 0.93,
+"q": 23.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 29 Dec",
+"big": true
+},
+{
+"n": "Mykolenko",
+"s": 0.93,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Barry",
+"s": 0.89,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Röhl",
+"s": 0.66,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Grealish",
+"s": 0.65,
+"q": 28.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tarkowski",
+"s": 0.57,
+"q": 24.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hackney",
+"s": 0.54,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Armstrong",
+"s": 0.48,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dibling",
+"s": 0.46,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "George",
+"s": 0.42,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "O'Brien",
+"s": 0.41,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Keane",
+"s": 0.33,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+}
+]
+},
+"Fulham": {
+"rep": 13.0,
+"players": [
+{
+"n": "Leno",
+"s": 0.97,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Berge",
+"s": 0.92,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Affengruber",
+"s": 0.87,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Charles",
+"s": 0.86,
+"q": 12.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+},
+{
+"n": "Bassey",
+"s": 0.84,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Robinson",
+"s": 0.76,
+"q": 6.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+},
+{
+"n": "Iwobi",
+"s": 0.74,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Muniz",
+"s": 0.64,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tete",
+"s": 0.6,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "King",
+"s": 0.56,
+"q": 14.0,
+"c": 0,
+"st": "i",
+"why": "Ankle injury - Expected back 16 Jan",
+"big": true
+},
+{
+"n": "Gonzalo",
+"s": 0.5,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Castagne",
+"s": 0.49,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Palacios",
+"s": 0.31,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Sessegnon",
+"s": 0.3,
+"q": 6.0,
+"c": 0,
+"st": "i",
+"why": "Thigh injury - Unknown return date",
+"big": true
+},
+{
+"n": "Bobb",
+"s": 0.26,
+"q": 17.0,
+"c": 0,
+"st": "i",
+"why": "Groin injury - Expected back 16 Jan",
+"big": true
+}
+]
+},
+"Hull": {
+"rep": 11.0,
+"players": [
+{
+"n": "Tzolakis",
+"s": 1.0,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ajayi",
+"s": 0.98,
+"q": 5.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Slater",
+"s": 0.98,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mendy",
+"s": 0.87,
+"q": 4.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Egan",
+"s": 0.81,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Belloumi",
+"s": 0.7,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "McBurnie",
+"s": 0.67,
+"q": 18.0,
+"c": 0,
+"st": "i",
+"why": "Thigh injury - Unknown return date",
+"big": true
+},
+{
+"n": "Crooks",
+"s": 0.62,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Thomas",
+"s": 0.62,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Coyle",
+"s": 0.6,
+"q": 3.0,
+"c": 0,
+"st": "i",
+"why": "Concussion - Expected back 29 Dec",
+"big": true
+},
+{
+"n": "Gourna-Douath",
+"s": 0.59,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Giles",
+"s": 0.56,
+"q": 3.0,
+"c": 50,
+"st": "d",
+"why": "Calf injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "Norton-Cuffy",
+"s": 0.46,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Stroud",
+"s": 0.39,
+"q": 11.0,
+"c": 0,
+"st": "i",
+"why": "Calf injury - Unknown return date",
+"big": true
+},
+{
+"n": "Herrington",
+"s": 0.34,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Iroegbunam",
+"s": 0.14,
+"q": 13.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+}
+]
+},
+"Ipswich": {
+"rep": 12.0,
+"players": [
+{
+"n": "O'Shea",
+"s": 0.97,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Diop",
+"s": 0.91,
+"q": 1.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Davis",
+"s": 0.87,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Enciso",
+"s": 0.87,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Walton",
+"s": 0.85,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ouattara",
+"s": 0.84,
+"q": 3.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Fatawu",
+"s": 0.77,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Lukić",
+"s": 0.61,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Emersonn",
+"s": 0.6,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Florentino",
+"s": 0.55,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Greaves",
+"s": 0.54,
+"q": 1.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Palacios",
+"s": 0.45,
+"q": 12.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+},
+{
+"n": "Clarke",
+"s": 0.36,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Maeda",
+"s": 0.31,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Flemming",
+"s": 0.31,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+}
+]
+},
+"Leeds": {
+"rep": 13.0,
+"players": [
+{
+"n": "Muharemović",
+"s": 0.97,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ampadu",
+"s": 0.97,
+"q": 16.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 29 Dec",
+"big": true
+},
+{
+"n": "Trafford",
+"s": 0.97,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Calvert-Lewin",
+"s": 0.94,
+"q": 28.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Elvedi",
+"s": 0.88,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Justin",
+"s": 0.84,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Bogle",
+"s": 0.81,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tanaka",
+"s": 0.71,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gudmundsson",
+"s": 0.7,
+"q": 8.0,
+"c": 50,
+"st": "d",
+"why": "Groin injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "Longstaff",
+"s": 0.59,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Wilson",
+"s": 0.46,
+"q": 24.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Okafor",
+"s": 0.44,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Stach",
+"s": 0.39,
+"q": 22.0,
+"c": 50,
+"st": "d",
+"why": "Knock - 50% chance of playing",
+"big": true
+},
+{
+"n": "Aaronson",
+"s": 0.21,
+"q": 14.0,
+"c": 0,
+"st": "i",
+"why": "Foot injury - Unknown return date",
+"big": true
+},
+{
+"n": "Bard",
+"s": 0.2,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": false
+}
+]
+},
+"Liverpool": {
+"rep": 13.0,
+"players": [
+{
+"n": "A.Becker",
+"s": 1.0,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Jacquet",
+"s": 0.99,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Wirtz",
+"s": 0.95,
+"q": 44.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kerkez",
+"s": 0.88,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Isak",
+"s": 0.87,
+"q": 55.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Szoboszlai",
+"s": 0.87,
+"q": 32.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Araujo",
+"s": 0.79,
+"q": 18.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+},
+{
+"n": "Virgil",
+"s": 0.74,
+"q": 27.0,
+"c": 25,
+"st": "d",
+"why": "Knee injury - 25% chance of playing",
+"big": true
+},
+{
+"n": "Mac Allister",
+"s": 0.68,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Barcola",
+"s": 0.59,
+"q": 43.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Munoz",
+"s": 0.54,
+"q": 27.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Nyoni",
+"s": 0.52,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gakpo",
+"s": 0.47,
+"q": 33.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ngumoha",
+"s": 0.32,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Frimpong",
+"s": 0.22,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gravenberch",
+"s": 0.12,
+"q": 21.0,
+"c": 0,
+"st": "i",
+"why": "Foot injury - Unknown return date",
+"big": true
+},
+{
+"n": "Ekitiké",
+"s": 0.0,
+"q": 37.0,
+"c": 0,
+"st": "i",
+"why": "Achilles injury - Unknown return date",
+"big": true
+}
+]
+},
+"Man City": {
+"rep": 27.0,
+"players": [
+{
+"n": "Donnarumma",
+"s": 1.0,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Haaland",
+"s": 1.0,
+"q": 122.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Guéhi",
+"s": 0.94,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Anderson",
+"s": 0.93,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gvardiol",
+"s": 0.81,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Enzo",
+"s": 0.77,
+"q": 31.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ndiaye",
+"s": 0.75,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Khusanov",
+"s": 0.75,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Rúben",
+"s": 0.73,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Doku",
+"s": 0.68,
+"q": 37.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Matheus N.",
+"s": 0.58,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Bouaddi",
+"s": 0.53,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Semenyo",
+"s": 0.41,
+"q": 44.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Cherki",
+"s": 0.35,
+"q": 37.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "O'Reilly",
+"s": 0.32,
+"q": 24.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+}
+]
+},
+"Man United": {
+"rep": 12.0,
+"players": [
+{
+"n": "Lammens",
+"s": 1.0,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "B.Fernandes",
+"s": 0.97,
+"q": 80.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Maguire",
+"s": 0.83,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dalot",
+"s": 0.82,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mbeumo",
+"s": 0.8,
+"q": 38.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tielemans",
+"s": 0.73,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Shaw",
+"s": 0.67,
+"q": 5.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mainoo",
+"s": 0.64,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Andrey Santos",
+"s": 0.47,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Cunha",
+"s": 0.46,
+"q": 40.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Yoro",
+"s": 0.42,
+"q": 11.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+},
+{
+"n": "Martinez",
+"s": 0.41,
+"q": 11.0,
+"c": 50,
+"st": "d",
+"why": "Unspecified injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "Mount",
+"s": 0.4,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dorgu",
+"s": 0.39,
+"q": 20.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Zirkzee",
+"s": 0.36,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "De Ligt",
+"s": 0.27,
+"q": 12.0,
+"c": 75,
+"st": "d",
+"why": "Unspecified injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Baleba",
+"s": 0.08,
+"q": 11.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Expected back 1 Feb",
+"big": true
+},
+{
+"n": "Šeško",
+"s": 0.03,
+"q": 31.0,
+"c": 0,
+"st": "i",
+"why": "Shin injury - Unknown return date",
+"big": true
+}
+]
+},
+"Newcastle": {
+"rep": 13.0,
+"players": [
+{
+"n": "Horníček",
+"s": 1.0,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hall",
+"s": 1.0,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Barnes",
+"s": 0.97,
+"q": 29.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Thiaw",
+"s": 0.94,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "L.Miley",
+"s": 0.89,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Burn",
+"s": 0.73,
+"q": 11.0,
+"c": 50,
+"st": "d",
+"why": "Ankle injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "J.Ramsey",
+"s": 0.64,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Willock",
+"s": 0.56,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Elanga",
+"s": 0.52,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "J.Murphy",
+"s": 0.49,
+"q": 22.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "N.Gonzalez",
+"s": 0.49,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Osula",
+"s": 0.48,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Dedić",
+"s": 0.41,
+"q": 6.0,
+"c": 75,
+"st": "d",
+"why": "Hamstring injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Fernandez-Pardo",
+"s": 0.35,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Wissa",
+"s": 0.34,
+"q": 20.0,
+"c": 0,
+"st": "s",
+"why": "Suspended until 30 Dec",
+"big": true
+}
+]
+},
+"Nott'm Forest": {
+"rep": 13.5,
+"players": [
+{
+"n": "Sels",
+"s": 1.0,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gibbs-White",
+"s": 0.97,
+"q": 43.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Jair Cunha",
+"s": 0.94,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Muñoz",
+"s": 0.91,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Schlager",
+"s": 0.91,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Murillo",
+"s": 0.87,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "N.Williams",
+"s": 0.84,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Delap",
+"s": 0.69,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Diomande",
+"s": 0.64,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ndoye",
+"s": 0.55,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Milenković",
+"s": 0.48,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Igor Jesus",
+"s": 0.46,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "McAtee",
+"s": 0.45,
+"q": 18.0,
+"c": 75,
+"st": "d",
+"why": "Hamstring injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Yates",
+"s": 0.37,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "I.Sangaré",
+"s": 0.29,
+"q": 9.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+}
+]
+},
+"Sunderland": {
+"rep": 15.0,
+"players": [
+{
+"n": "Roefs",
+"s": 0.97,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Reinildo",
+"s": 0.94,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Mukiele",
+"s": 0.9,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Hume",
+"s": 0.89,
+"q": 4.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "O'Nien",
+"s": 0.8,
+"q": 2.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Sadiki",
+"s": 0.72,
+"q": 10.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Ahoka",
+"s": 0.71,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Danso",
+"s": 0.64,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Isidor",
+"s": 0.53,
+"q": 16.0,
+"c": 75,
+"st": "d",
+"why": "Hamstring injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "N.Angulo",
+"s": 0.5,
+"q": 12.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Rigg",
+"s": 0.49,
+"q": 10.0,
+"c": 75,
+"st": "d",
+"why": "Unspecified injury - 75% chance of playing",
+"big": true
+},
+{
+"n": "Talbi",
+"s": 0.44,
+"q": 15.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Expected back 16 Jan",
+"big": true
+},
+{
+"n": "E.Le Fée",
+"s": 0.41,
+"q": 19.0,
+"c": 50,
+"st": "d",
+"why": "Knee injury - 50% chance of playing",
+"big": true
+},
+{
+"n": "Meunier",
+"s": 0.35,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Brobbey",
+"s": 0.27,
+"q": 19.0,
+"c": 0,
+"st": "i",
+"why": "Unspecified injury - Unknown return date",
+"big": true
+},
+{
+"n": "Xhaka",
+"s": 0.27,
+"q": 15.0,
+"c": 0,
+"st": "i",
+"why": "Calf injury - Unknown return date",
+"big": true
+},
+{
+"n": "Ballard",
+"s": 0.15,
+"q": 10.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Expected back 2 Jan",
+"big": true
+}
+]
+},
+"Tottenham": {
+"rep": 18.0,
+"players": [
+{
+"n": "Kinsky",
+"s": 0.97,
+"q": 8.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Van de Ven",
+"s": 0.89,
+"q": 13.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tonali",
+"s": 0.8,
+"q": 14.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Van Hecke",
+"s": 0.78,
+"q": 15.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Kudus",
+"s": 0.76,
+"q": 27.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Robertson",
+"s": 0.71,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Solanke",
+"s": 0.69,
+"q": 21.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Gray",
+"s": 0.61,
+"q": 11.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Pedro Porro",
+"s": 0.59,
+"q": 16.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Maddison",
+"s": 0.53,
+"q": 25.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Bentancur",
+"s": 0.52,
+"q": 17.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Marmoush",
+"s": 0.49,
+"q": 33.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Fernandes",
+"s": 0.46,
+"q": 18.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Williams-Barnett",
+"s": 0.41,
+"q": 7.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Tel",
+"s": 0.28,
+"q": 19.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true
+},
+{
+"n": "Sávio",
+"s": 0.12,
+"q": 27.0,
+"c": 0,
+"st": "i",
+"why": "Hamstring injury - Unknown return date",
+"big": true
+}
+]
+}
+},
+"xi_weight": 0.48,
 "matches": 3965,
 "played": 165,
 "fixtures": [
@@ -1170,7 +4154,17 @@
 "d": 28,
 "a": 40,
 "score": "1-1",
-"over25": 48
+"over25": 48,
+"range": [
+20,
+47,
+27,
+57
+],
+"rest": [
+7,
+7
+]
 },
 {
 "ko": "2026-12-26T20:00:00",
@@ -1181,7 +4175,17 @@
 "d": 25,
 "a": 46,
 "score": "1-1",
-"over25": 59
+"over25": 59,
+"range": [
+21,
+40,
+36,
+58
+],
+"rest": [
+7,
+7
+]
 },
 {
 "ko": "2026-12-27T14:00:00",
@@ -1192,7 +4196,17 @@
 "d": 20,
 "a": 58,
 "score": "1-2",
-"over25": 68
+"over25": 68,
+"range": [
+11,
+36,
+41,
+74
+],
+"rest": [
+8,
+6
+]
 },
 {
 "ko": "2026-12-27T16:30:00",
@@ -1203,7 +4217,17 @@
 "d": 25,
 "a": 31,
 "score": "1-1",
-"over25": 56
+"over25": 56,
+"range": [
+33,
+56,
+22,
+42
+],
+"rest": [
+7,
+7
+]
 },
 {
 "ko": "2026-12-27T19:00:00",
@@ -1214,7 +4238,17 @@
 "d": 22,
 "a": 62,
 "score": "0-2",
-"over25": 53
+"over25": 53,
+"range": [
+10,
+24,
+51,
+73
+],
+"rest": [
+7,
+7
+]
 },
 {
 "ko": "2026-12-29T19:30:00",
@@ -1225,7 +4259,17 @@
 "d": 30,
 "a": 32,
 "score": "1-1",
-"over25": 38
+"over25": 38,
+"range": [
+25,
+54,
+20,
+47
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2026-12-29T19:30:00",
@@ -1236,7 +4280,17 @@
 "d": 27,
 "a": 44,
 "score": "1-1",
-"over25": 48
+"over25": 48,
+"range": [
+21,
+39,
+34,
+56
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2026-12-29T20:15:00",
@@ -1247,7 +4301,17 @@
 "d": 25,
 "a": 52,
 "score": "1-1",
-"over25": 51
+"over25": 51,
+"range": [
+16,
+32,
+42,
+63
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2026-12-30T19:30:00",
@@ -1258,7 +4322,17 @@
 "d": 25,
 "a": 57,
 "score": "0-1",
-"over25": 43
+"over25": 43,
+"range": [
+12,
+26,
+47,
+68
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2026-12-30T19:30:00",
@@ -1269,7 +4343,17 @@
 "d": 26,
 "a": 25,
 "score": "1-1",
-"over25": 52
+"over25": 52,
+"range": [
+38,
+62,
+17,
+36
+],
+"rest": [
+3,
+4
+]
 },
 {
 "ko": "2026-12-30T19:30:00",
@@ -1280,7 +4364,17 @@
 "d": 26,
 "a": 28,
 "score": "1-1",
-"over25": 51
+"over25": 51,
+"range": [
+35,
+57,
+20,
+39
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2026-12-30T19:30:00",
@@ -1291,7 +4385,17 @@
 "d": 23,
 "a": 55,
 "score": "1-1",
-"over25": 61
+"over25": 61,
+"range": [
+13,
+36,
+40,
+70
+],
+"rest": [
+3,
+4
+]
 },
 {
 "ko": "2026-12-30T19:30:00",
@@ -1302,7 +4406,17 @@
 "d": 26,
 "a": 43,
 "score": "1-1",
-"over25": 57
+"over25": 57,
+"range": [
+22,
+43,
+33,
+56
+],
+"rest": [
+3,
+4
+]
 },
 {
 "ko": "2026-12-30T20:15:00",
@@ -1313,7 +4427,17 @@
 "d": 26,
 "a": 37,
 "score": "1-1",
-"over25": 58
+"over25": 58,
+"range": [
+27,
+49,
+28,
+50
+],
+"rest": [
+4,
+4
+]
 },
 {
 "ko": "2026-12-30T20:15:00",
@@ -1324,7 +4448,17 @@
 "d": 21,
 "a": 59,
 "score": "1-2",
-"over25": 66
+"over25": 66,
+"range": [
+12,
+31,
+46,
+72
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2027-01-01T20:00:00",
@@ -1335,7 +4469,17 @@
 "d": 29,
 "a": 24,
 "score": "1-0",
-"over25": 39
+"over25": 39,
+"range": [
+36,
+59,
+16,
+34
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-02T12:30:00",
@@ -1346,7 +4490,17 @@
 "d": 22,
 "a": 20,
 "score": "1-1",
-"over25": 62
+"over25": 62,
+"range": [
+47,
+69,
+13,
+29
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2027-01-02T15:00:00",
@@ -1357,7 +4511,17 @@
 "d": 13,
 "a": 5,
 "score": "2-0",
-"over25": 63
+"over25": 63,
+"range": [
+72,
+89,
+3,
+10
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-02T15:00:00",
@@ -1368,7 +4532,17 @@
 "d": 31,
 "a": 36,
 "score": "1-1",
-"over25": 37
+"over25": 37,
+"range": [
+21,
+48,
+24,
+51
+],
+"rest": [
+3,
+4
+]
 },
 {
 "ko": "2027-01-02T15:00:00",
@@ -1379,7 +4553,17 @@
 "d": 29,
 "a": 26,
 "score": "1-1",
-"over25": 43
+"over25": 43,
+"range": [
+36,
+58,
+19,
+36
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-02T15:00:00",
@@ -1390,7 +4574,17 @@
 "d": 16,
 "a": 10,
 "score": "2-0",
-"over25": 68
+"over25": 68,
+"range": [
+60,
+86,
+5,
+20
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-02T15:00:00",
@@ -1401,7 +4595,17 @@
 "d": 22,
 "a": 21,
 "score": "1-1",
-"over25": 60
+"over25": 60,
+"range": [
+45,
+69,
+13,
+31
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-02T17:30:00",
@@ -1412,7 +4616,17 @@
 "d": 25,
 "a": 34,
 "score": "1-1",
-"over25": 56
+"over25": 56,
+"range": [
+31,
+53,
+24,
+45
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-03T14:00:00",
@@ -1423,7 +4637,17 @@
 "d": 24,
 "a": 30,
 "score": "1-1",
-"over25": 65
+"over25": 65,
+"range": [
+35,
+59,
+21,
+42
+],
+"rest": [
+4,
+4
+]
 },
 {
 "ko": "2027-01-03T16:30:00",
@@ -1434,7 +4658,17 @@
 "d": 23,
 "a": 17,
 "score": "1-1",
-"over25": 56
+"over25": 56,
+"range": [
+50,
+71,
+12,
+26
+],
+"rest": [
+5,
+5
+]
 },
 {
 "ko": "2027-01-05T19:30:00",
@@ -1445,7 +4679,17 @@
 "d": 24,
 "a": 16,
 "score": "1-0",
-"over25": 50
+"over25": 50,
+"range": [
+50,
+71,
+11,
+25
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-05T19:30:00",
@@ -1456,7 +4700,17 @@
 "d": 27,
 "a": 40,
 "score": "1-1",
-"over25": 50
+"over25": 50,
+"range": [
+24,
+43,
+31,
+52
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2027-01-05T19:30:00",
@@ -1467,7 +4721,17 @@
 "d": 29,
 "a": 32,
 "score": "1-1",
-"over25": 41
+"over25": 41,
+"range": [
+27,
+55,
+20,
+46
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-05T19:30:00",
@@ -1478,7 +4742,17 @@
 "d": 25,
 "a": 22,
 "score": "1-1",
-"over25": 53
+"over25": 53,
+"range": [
+42,
+65,
+15,
+32
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-05T20:15:00",
@@ -1489,7 +4763,17 @@
 "d": 27,
 "a": 47,
 "score": "1-1",
-"over25": 45
+"over25": 45,
+"range": [
+17,
+36,
+37,
+60
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-06T19:30:00",
@@ -1500,7 +4784,17 @@
 "d": 24,
 "a": 46,
 "score": "1-1",
-"over25": 65
+"over25": 65,
+"range": [
+21,
+42,
+35,
+59
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2027-01-06T19:30:00",
@@ -1511,7 +4805,17 @@
 "d": 29,
 "a": 35,
 "score": "1-1",
-"over25": 44
+"over25": 44,
+"range": [
+27,
+47,
+26,
+46
+],
+"rest": [
+4,
+3
+]
 },
 {
 "ko": "2027-01-06T19:30:00",
@@ -1522,7 +4826,17 @@
 "d": 25,
 "a": 34,
 "score": "1-1",
-"over25": 59
+"over25": 59,
+"range": [
+26,
+59,
+20,
+51
+],
+"rest": [
+4,
+4
+]
 },
 {
 "ko": "2027-01-06T20:15:00",
@@ -1533,7 +4847,17 @@
 "d": 27,
 "a": 44,
 "score": "1-1",
-"over25": 47
+"over25": 47,
+"range": [
+20,
+39,
+33,
+56
+],
+"rest": [
+5,
+3
+]
 },
 {
 "ko": "2027-01-07T20:00:00",
@@ -1544,7 +4868,17 @@
 "d": 24,
 "a": 35,
 "score": "1-1",
-"over25": 64
+"over25": 64,
+"range": [
+31,
+53,
+25,
+46
+],
+"rest": [
+5,
+4
+]
 },
 {
 "ko": "2027-01-16T12:30:00",
@@ -1555,7 +4889,17 @@
 "d": 27,
 "a": 44,
 "score": "1-1",
-"over25": 51
+"over25": 51,
+"range": [
+18,
+44,
+31,
+59
+],
+"rest": [
+6,
+4
+]
 },
 {
 "ko": "2027-01-16T15:00:00",
@@ -1566,7 +4910,17 @@
 "d": 25,
 "a": 24,
 "score": "1-1",
-"over25": 53
+"over25": 53,
+"range": [
+41,
+62,
+16,
+34
+],
+"rest": [
+5,
+7
+]
 },
 {
 "ko": "2027-01-16T15:00:00",
@@ -1577,7 +4931,17 @@
 "d": 28,
 "a": 50,
 "score": "0-1",
-"over25": 40
+"over25": 40,
+"range": [
+13,
+34,
+37,
+66
+],
+"rest": [
+6,
+8
+]
 },
 {
 "ko": "2027-01-16T15:00:00",
@@ -1588,7 +4952,17 @@
 "d": 24,
 "a": 22,
 "score": "1-1",
-"over25": 53
+"over25": 53,
+"range": [
+42,
+67,
+14,
+32
+],
+"rest": [
+6,
+7
+]
 },
 {
 "ko": "2027-01-16T15:00:00",
@@ -1599,7 +4973,17 @@
 "d": 23,
 "a": 17,
 "score": "1-1",
-"over25": 54
+"over25": 54,
+"range": [
+49,
+71,
+11,
+26
+],
+"rest": [
+4,
+7
+]
 },
 {
 "ko": "2027-01-16T15:00:00",
@@ -1610,7 +4994,17 @@
 "d": 20,
 "a": 16,
 "score": "2-1",
-"over25": 63
+"over25": 63,
+"range": [
+53,
+75,
+10,
+24
+],
+"rest": [
+3,
+3
+]
 },
 {
 "ko": "2027-01-16T17:30:00",
@@ -1621,7 +5015,17 @@
 "d": 23,
 "a": 27,
 "score": "1-1",
-"over25": 65
+"over25": 65,
+"range": [
+39,
+62,
+19,
+38
+],
+"rest": [
+7,
+6
+]
 },
 {
 "ko": "2027-01-17T14:00:00",
@@ -1632,7 +5036,17 @@
 "d": 20,
 "a": 13,
 "score": "2-0",
-"over25": 61
+"over25": 61,
+"range": [
+55,
+78,
+8,
+22
+],
+"rest": [
+8,
+8
+]
 },
 {
 "ko": "2027-01-17T16:30:00",
@@ -1643,7 +5057,17 @@
 "d": 30,
 "a": 33,
 "score": "1-1",
-"over25": 41
+"over25": 41,
+"range": [
+28,
+49,
+25,
+44
+],
+"rest": [
+7,
+8
+]
 },
 {
 "ko": "2027-01-18T20:00:00",
@@ -1654,7 +5078,17 @@
 "d": 27,
 "a": 40,
 "score": "1-1",
-"over25": 52
+"over25": 52,
+"range": [
+25,
+45,
+31,
+51
+],
+"rest": [
+8,
+9
+]
 }
 ],
 "projection": [
@@ -1665,8 +5099,8 @@
 "gd": 14,
 "proj": 81,
 "lo": 73,
-"hi": 90,
-"title": 73.3,
+"hi": 89,
+"title": 73.5,
 "top4": 98.9,
 "releg": 0.0
 },
@@ -1678,8 +5112,8 @@
 "proj": 72,
 "lo": 63,
 "hi": 80,
-"title": 13.8,
-"top4": 83.6,
+"title": 13.2,
+"top4": 83.5,
 "releg": 0.0
 },
 {
@@ -1690,7 +5124,7 @@
 "proj": 70,
 "lo": 61,
 "hi": 78,
-"title": 8.5,
+"title": 8.8,
 "top4": 78.9,
 "releg": 0.0
 },
@@ -1703,7 +5137,7 @@
 "lo": 57,
 "hi": 75,
 "title": 3.1,
-"top4": 55.2,
+"top4": 55.8,
 "releg": 0.0
 },
 {
@@ -1715,8 +5149,8 @@
 "lo": 50,
 "hi": 68,
 "title": 0.4,
-"top4": 19.5,
-"releg": 0.0
+"top4": 19.1,
+"releg": 0.1
 },
 {
 "team": "Leeds",
@@ -1726,8 +5160,8 @@
 "proj": 57,
 "lo": 48,
 "hi": 66,
-"title": 0.1,
-"top4": 13.0,
+"title": 0.2,
+"top4": 12.6,
 "releg": 0.1
 },
 {
@@ -1739,7 +5173,7 @@
 "lo": 49,
 "hi": 66,
 "title": 0.2,
-"top4": 13.6,
+"top4": 13.5,
 "releg": 0.1
 },
 {
@@ -1748,11 +5182,11 @@
 "pts": 23,
 "gd": 1,
 "proj": 57,
-"lo": 47,
+"lo": 48,
 "hi": 66,
 "title": 0.2,
-"top4": 11.3,
-"releg": 0.2
+"top4": 11.6,
+"releg": 0.3
 },
 {
 "team": "Newcastle",
@@ -1762,7 +5196,7 @@
 "proj": 56,
 "lo": 47,
 "hi": 65,
-"title": 0.1,
+"title": 0.2,
 "top4": 9.7,
 "releg": 0.1
 },
@@ -1775,8 +5209,8 @@
 "lo": 44,
 "hi": 65,
 "title": 0.2,
-"top4": 9.4,
-"releg": 1.0
+"top4": 9.3,
+"releg": 1.1
 },
 {
 "team": "Bournemouth",
@@ -1784,11 +5218,11 @@
 "pts": 23,
 "gd": -1,
 "proj": 53,
-"lo": 44,
+"lo": 45,
 "hi": 62,
 "title": 0.0,
-"top4": 4.2,
-"releg": 0.7
+"top4": 4.3,
+"releg": 0.6
 },
 {
 "team": "Tottenham",
@@ -1812,7 +5246,7 @@
 "hi": 56,
 "title": 0.0,
 "top4": 0.7,
-"releg": 4.5
+"releg": 4.6
 },
 {
 "team": "Everton",
@@ -1824,7 +5258,7 @@
 "hi": 52,
 "title": 0.0,
 "top4": 0.1,
-"releg": 12.4
+"releg": 12.5
 },
 {
 "team": "Sunderland",
@@ -1836,7 +5270,7 @@
 "hi": 50,
 "title": 0.0,
 "top4": 0.1,
-"releg": 19.0
+"releg": 19.1
 },
 {
 "team": "Man United",
@@ -1848,7 +5282,7 @@
 "hi": 50,
 "title": 0.0,
 "top4": 0.1,
-"releg": 21.6
+"releg": 21.5
 },
 {
 "team": "Fulham",
@@ -1860,7 +5294,7 @@
 "hi": 46,
 "title": 0.0,
 "top4": 0.0,
-"releg": 38.2
+"releg": 37.9
 },
 {
 "team": "Crystal Palace",
@@ -1868,11 +5302,11 @@
 "pts": 12,
 "gd": -16,
 "proj": 36,
-"lo": 28,
+"lo": 27,
 "hi": 44,
 "title": 0.0,
 "top4": 0.0,
-"releg": 51.3
+"releg": 51.4
 },
 {
 "team": "Coventry",
@@ -1884,7 +5318,7 @@
 "hi": 44,
 "title": 0.0,
 "top4": 0.0,
-"releg": 63.8
+"releg": 63.7
 },
 {
 "team": "Ipswich",
@@ -1892,11 +5326,11 @@
 "pts": 13,
 "gd": -17,
 "proj": 29,
-"lo": 22,
-"hi": 38,
+"lo": 21,
+"hi": 37,
 "title": 0.0,
 "top4": 0.0,
-"releg": 85.7
+"releg": 85.5
 }
 ],
 "managers": [
@@ -2252,6 +5686,30 @@
 },
 "factors": [
 {
+"factor": "Actual line-up",
+"change": -0.23,
+"margin": 0.16,
+"new": 1
+},
+{
+"factor": "Rest, all games",
+"change": 0.01,
+"margin": 0.03,
+"new": 1
+},
+{
+"factor": "Championship form",
+"change": 0.03,
+"margin": 0.05,
+"new": 1
+},
+{
+"factor": "Injury flags",
+"change": 0.05,
+"margin": 0.36,
+"new": 1
+},
+{
 "factor": "Last-5 form",
 "change": 0.05,
 "margin": 0.06
@@ -2267,7 +5725,7 @@
 "margin": 0.09
 },
 {
-"factor": "Rest days",
+"factor": "Rest, league only",
 "change": 0.09,
 "margin": 0.15
 },
@@ -2295,11 +5753,6 @@
 "factor": "Manager's past record",
 "change": 0.17,
 "margin": 0.16
-},
-{
-"factor": "All nine together",
-"change": 0.77,
-"margin": 0.42
 }
 ],
 "calibration": [
