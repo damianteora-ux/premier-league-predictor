@@ -18,11 +18,11 @@ def get(u):
 h=pd.read_csv('model/history.csv',dtype={'season':str})
 t=get(F+'teams.csv');fix={'Coventry City':'Coventry','Hull City':'Hull','Ipswich Town':'Ipswich','Man Utd':'Man United','Spurs':'Tottenham'}
 nm={c:fix.get(n,n) for c,n in zip(t.code,t.name)}
-KEEP=('kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target')
+KEEP=('match_id','tournament','kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target')
 def gw(z):
-    x=get(F+urllib.parse.quote(f'By Tournament/Premier League/GW{z[0]}/{z[1]}.csv'));return x[[a for a in KEEP if a in x]].assign(gw=z[0])
+    x=get(F+urllib.parse.quote(f'By Gameweek/GW{z[0]}/{z[1]}.csv'));return x[[a for a in KEEP if a in x]].assign(gw=z[0])
 with ThreadPoolExecutor(6) as ex:c=list(ex.map(gw,[(g,k) for g in range(1,39) for k in('matches','fixtures')]))
-c=pd.concat(c);c['home']=c.home_team.map(nm);c['away']=c.away_team.map(nm);c=c.dropna(subset=['home','away'])
+c=pd.concat(c);every=c.drop_duplicates('match_id')[['kickoff_time','home_team','away_team','tournament']];c=c[c.tournament=='prem'];c['home']=c.home_team.map(nm);c['away']=c.away_team.map(nm);c=c.dropna(subset=['home','away'])
 c['fin']=(c.finished.astype(str)=='True').astype(int);c=c.sort_values('fin',ascending=False,kind='stable').drop_duplicates(['home','away'])
 p=c[c.fin==1]
 q=pd.DataFrame(dict(season=CUR,date=p.kickoff_time.astype(str).str[:10],home=p.home,away=p.away,hg=p.home_score,ag=p.away_score,hst=p.get('home_shots_on_target'),ast=p.get('away_shots_on_target')))
@@ -87,7 +87,14 @@ kick={(f['home'],f['away']):f for f in old.get('fixtures',[])}
 for i,f in enumerate(fx): # once a game has kicked off, keep the forecast made before it
     if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S') and (f['home'],f['away']) in kick:fx[i]=kick[(f['home'],f['away'])]
 # --- simulate the rest of the season
-S=20000;rg=np.random.default_rng(1);D=rg.multivariate_normal(b,np.linalg.inv(I),S);ci={a:i for i,a in enumerate(cl)};pts=np.zeros((S,20));gd=pts.copy();gf=pts.copy()
+S=20000;rg=np.random.default_rng(1);D=rg.multivariate_normal(b,np.linalg.inv(I),S)
+kk=np.arange(11);lf=np.array([float(np.prod(np.arange(1,i+1))) for i in kk]);lt=np.tril(np.ones((11,11)),-1)
+def rng(x,z,N=1500): # 8-in-10 range for each win chance, from the uncertainty in the ratings
+    E=D[:N];i,j=ix[x],ix[z];l=np.exp(E[:,2*n]+E[:,2*n+1]+E[:,i]+E[:,n+j])[:,None];a=np.exp(E[:,2*n]+E[:,j]+E[:,n+i])[:,None]
+    G=(np.exp(-l)*l**kk/lf)[:,:,None]*(np.exp(-a)*a**kk/lf)[:,None,:];hw=(G*lt).sum((1,2));aw=(G*lt.T).sum((1,2))
+    return [int(round(v*100)) for v in(*np.percentile(hw,[10,90]),*np.percentile(aw,[10,90]))]
+for f in fx:
+    if 'range' not in f:f['range']=rng(f['home'],f['away']);ci={a:i for i,a in enumerate(cl)};pts=np.zeros((S,20));gd=pts.copy();gf=pts.copy()
 def add(i,j,g,v):
     pts[:,i]+=3*(g>v)+(g==v);pts[:,j]+=3*(v>g)+(g==v);gd[:,i]+=g-v;gd[:,j]+=v-g;gf[:,i]+=g;gf[:,j]+=v
 for(a,z),(g,v) in done.items():add(ci[a],ci[z],np.int64(g),np.int64(v))
@@ -99,6 +106,36 @@ for a in cl:
 rk=(-(pts*1e6+gd*1e3+gf+rg.random(pts.shape)*.5)).argsort(1).argsort(1)+1;pct=lambda v:round(float(v.mean()*100),1)
 tb=[dict(team=a,played=sum(a in z for z in done),pts=int(p0[i]),gd=int(g0[i]),proj=int(round(pts[:,i].mean())),lo=int(np.percentile(pts[:,i],10)),hi=int(np.percentile(pts[:,i],90)),title=pct(rk[:,i]==1),top4=pct(rk[:,i]<=4),releg=pct(rk[:,i]>=18)) for a,i in ci.items()]
 tb.sort(key=lambda x:(-x['proj'],-x['pts']))
+# --- days since each club's last game, in any competition
+G={a:set() for a in cl}
+for x in every.itertuples():
+    for v in(x.home_team,x.away_team):
+        if v==v and nm.get(v) in G and isinstance(x.kickoff_time,str) and x.tournament!='prem':G[nm[v]].add(x.kickoff_time[:10])
+for d_,a,z in zip(cur.date,cur.home,cur.away):G[a].add(str(d_)[:10]);G[z].add(str(d_)[:10])
+for f in fx:G[f['home']].add(f['ko'][:10]);G[f['away']].add(f['ko'][:10])
+for f in fx:
+    f['rest']=[]
+    for a in(f['home'],f['away']):
+        v=[y_ for y_ in G[a] if y_<f['ko'][:10]];f['rest'].append((dt.date.fromisoformat(f['ko'][:10])-dt.date.fromisoformat(max(v))).days if v else None)
+# --- team news and usual players (Fantasy Premier League status, minutes and price)
+squads=old.get('squads',{});news='ok'
+try:
+    ps=get(F+'playerstats.csv');pl=get(F+'players.csv');gl=int(ps.gw.max());ps=ps.drop_duplicates(['id','gw'],keep='last')
+    x=ps[ps.gw==gl].merge(pl[['player_id','team_code','web_name']].rename(columns={'web_name':'nm_'}),left_on='id',right_on='player_id')
+    x['club']=x.team_code.map(nm);past=ps[ps.gw==max(gl-6,1)].set_index('id').minutes;x['rec']=x.minutes-x.id.map(past).fillna(0)
+    new={}
+    for a in cl:
+        z=x[(x.club==a)&(x.status!='u')].copy();gm=sum(a in q_ for q_ in done);z['sh']=(.5*z.minutes/(gm*90)+.5*z.rec/max(z.rec.max(),1)).clip(0,1);z['q']=(z.now_cost*10-37).clip(lower=1).round(1)
+        z=z.sort_values('sh',ascending=False);rest_=z.iloc[11:][z.iloc[11:].sh>.05];rp=float(rest_.q.median()) if len(rest_) else 10.
+        P_=[]
+        for y_ in z.itertuples():
+            ch=y_.chance_of_playing_next_round;ch=100 if y_.status=='a' else 0 if ch!=ch else int(ch);nw=y_.news if isinstance(y_.news,str) else ''
+            big=y_.minutes>=.15*90*gm or y_.now_cost>=6
+            if len(P_)<15 or(ch<100 and big):P_.append(dict(n=y_.nm_,s=round(float(y_.sh),2),q=float(y_.q),c=ch,st=y_.status,why=nw[:90],big=bool(big)))
+        new[a]=dict(rep=round(rp,1),players=P_)
+    if all(len(v['players'])>=11 for v in new.values()):squads=new
+    else:news='incomplete'
+except (Exception,SystemExit) as x_:news='failed ('+type(x_).__name__+')'
 # --- managers
 s=pd.read_csv('model/managers.csv',sep='|',names=['mgr','club','a','b'],quoting=3);s['care']=s.mgr.str.endswith('*');s['mgr']=s.mgr.str.rstrip('*');s['a']=pd.to_datetime(s.a);s['b']=pd.to_datetime(s.b.replace('present','2099-01-01'))
 sp={a:v.sort_values('a') for a,v in s.groupby('club')};rows=[]
@@ -115,12 +152,12 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,news=news,squads=squads,xi_weight=.48,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
 print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
-skip=('updated','service');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
-print('scores service:',service,'| anything new:',not same)
+skip=('updated','service','news');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
+print('team news:',news,'| scores service:',service,'| anything new:',not same)
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")
