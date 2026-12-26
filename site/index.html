@@ -37,6 +37,7 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 .pl-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--color-fg);border-radius:6px;padding:6px 9px;font-size:var(--cds-font-size-caption);max-width:190px}
 .pl ul{margin:8px 0 0;padding-left:20px;line-height:1.5}
 .nw{margin-top:8px;font-size:14px}.nw summary,.xi summary{cursor:pointer;min-height:32px;padding-top:4px}.nw ul{margin:2px 0 8px}.xi{margin-top:12px}.xi summary{font-weight:600}.xg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}.xg fieldset{border:0;padding:0;margin:0;min-width:0}.xg legend{font-weight:600;padding:0}.xg label{display:flex;align-items:center;gap:8px;min-height:38px;font-size:14px}.xg input{width:20px;height:20px;flex:none;accent-color:#2a6fd0}.xg span{min-width:0;overflow-wrap:anywhere}
+.sc{font-size:14px;margin:6px 0 4px}.so{list-style:none;margin:4px 0 0!important;padding:0!important}.so li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:4px 0;border-top:1px solid var(--color-border-line);font-variant-numeric:tabular-nums}
 </style></head><body><main>
 <div class="pl">
 <header id="top"><h1>Premier League match predictor</h1>
@@ -94,6 +95,10 @@ select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:
 <div class="pl-ch" data-draw="cal" data-source="calibration"></div></div>
 </section>
 
+<section class="pl-card" id="scorers"><h2>How good are the scorer picks?</h2>
+<p>Each figure is a player's chance of scoring at any time, if he starts. Tested on 480 matches the model hadn't seen, the top pick in a match scored 34% of the time. Picking the most expensive player in the game managed 29%.</p>
+<p style="margin-top:8px">At least one of the top three picks scored in 63% of those matches. Players given a 20 to 30% chance scored 24% of the time, so read the percentages as real odds, not certainties.</p></section>
+
 <section class="pl-card" id="limits"><h2>How to read the forecasts</h2>
 <ul><li>Team news and days since the last game are shown for information. They don't change the percentages, because they didn't improve past forecasts.</li><li>Player status comes from Fantasy Premier League and can be a few hours behind. Check the club's own news before kick-off.</li><li>Line-up effects are based on players' minutes and Fantasy Premier League prices, so treat them as a guide.</li><li>Transfers update the player lists automatically. Team strength then adjusts as results come in.</li><li>The likely range shows how sure the model is of each win chance. It's usually wider for newly promoted clubs, whose Championship results turned out to be a poor guide.</li></ul></section>
 </div>
@@ -121,10 +126,14 @@ dash.draw('fx',e=>{const s=dash.data('fixtures');if(fail(e,s))return;
   [['pl-h',d.h],['pl-d',d.d],['pl-a',d.a]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});m.append(b);
   const n=el('div','pl-n');n.append(el('span','',d.h+'%'),el('span','',d.d+'% draw'),el('span','',d.a+'%'));m.append(n);
   m.append(el('div','s',`Most likely score ${d.score} · over 2.5 goals ${d.over25}%`));
+  if(DATA.scorer_power){const r=calc(d.home,d.away),L=[...scorers(d.home,r.lh,3),...scorers(d.away,r.la,3)].sort((x,y)=>y.v-x.v).slice(0,3);if(L.length){const q=el('div','sc');q.append(el('b','','Most likely scorers: '),document.createTextNode(L.map(x=>`${who(x)} ${pc(x.v)}`).join(', ')));m.append(q)}}
   if(d.range)m.append(el('div','s',`Likely range: ${d.home} ${d.range[0]}–${d.range[1]}%, ${d.away} ${d.range[2]}–${d.range[3]}%`));
   if(d.rest&&d.rest[0]!=null&&d.rest[1]!=null)m.append(el('div','s',`Days since last game: ${d.home} ${d.rest[0]}, ${d.away} ${d.rest[1]}`));
   if(nextGame(d))m.append(news(d));e.append(m)})});
 const nextGame=d=>[d.home,d.away].every(t=>DATA.fixtures.find(f=>new Date(f.ko+'Z')>Date.now()-9e6&&(f.home===t||f.away===t))===d);
+const pc=v=>Math.round(100*v)+'%';
+function scorers(t,l,n,skip){const a=DATA.scorer_power||.8;return((DATA.squads||{})[t]?.players||[]).filter(p=>p.r&&p.c>=50&&(p.s>=.3||(p.pr>=7&&p.c>=75&&p.s>=.1))&&!(skip&&off.has(t+'|'+p.n))).map(p=>({t,p,v:1-Math.exp(-p.r*l**a)})).sort((x,y)=>y.v-x.v).slice(0,n)}
+const who=x=>x.p.n+(x.p.c<100?' (doubt)':'');
 function news(d){const w=el('details','nw'),L=[d.home,d.away].map(t=>[t,((DATA.squads||{})[t]?.players||[]).filter(p=>p.c<100&&p.big)]);
  w.append(el('summary','',`Team news: ${L.map(([t,p])=>`${t} ${p.filter(x=>x.c<50).length} out, ${p.filter(x=>x.c>=50).length} doubtful`).join(' · ')}`));
  L.forEach(([t,p])=>{w.append(el('b','',t));const u=el('ul');if(!p.length)u.append(el('li','','No regular players flagged'));p.forEach(x=>{const l=el('li');l.append(el('span','',x.n+': '),document.createTextNode(x.why||(x.st==='s'?'Suspended':'Unavailable')));u.append(l)});w.append(u)});return w}
@@ -172,8 +181,9 @@ const drop=t=>{const q=(DATA.squads||{})[t];if(!q)return 0;const T=q.players.red
 dash.draw('pk',e=>{e.replaceChildren();if(ph===pa){e.append(el('p','mut','Choose two different clubs.'));return}const r0=calc(ph,pa),r=calc(ph,pa,(DATA.xi_weight||0)*(drop(ph)-drop(pa)));
  const n=el('div','pk-n');n.append(el('span','',ph),el('span','',pa));const b=el('div','pl-bar');b.setAttribute('aria-hidden','true');[['pl-h',r.h],['pl-d',r.d],['pl-a',r.a]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});
  const m=el('div','pl-n');m.append(el('span','',r.h+'% home win'),el('span','',r.d+'% draw'),el('span','',r.a+'% away win'));e.append(n,b,m,el('p','mut',`Most likely score ${r.sc}. Average goals ${r.lh.toFixed(1)} to ${r.la.toFixed(1)}.`));
- if(off.size)e.append(el('p','mut',`With everyone playing: ${r0.h}% home win, ${r0.d}% draw, ${r0.a}% away win.`))});
-dash.draw('xi',e=>{e.replaceChildren();if(ph===pa)return;[ph,pa].forEach(t=>{const g=el('fieldset');g.append(el('legend','',t));((DATA.squads||{})[t]?.players||[]).filter(p=>p.s>=.2).slice(0,16).forEach(p=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=!off.has(t+'|'+p.n);c.onchange=()=>{const k=t+'|'+p.n;c.checked?off.delete(k):off.add(k);dash.draw('pk')};l.append(c,el('span','',p.n+(p.c<50?' (out)':p.c<100?' (doubt)':'')));g.append(l)});e.append(g)})});
+ const sg=el('div','xg');[[ph,r.lh],[pa,r.la]].forEach(([t,l])=>{const b=el('div');b.append(el('b','','Scorers: '+t));const u=el('ol','so');scorers(t,l,5,true).forEach(x=>{const i=el('li');i.append(el('span','',who(x)),el('span','',pc(x.v)));u.append(i)});b.append(u);sg.append(b)});
+ if(off.size)e.append(el('p','mut',`With everyone playing: ${r0.h}% home win, ${r0.d}% draw, ${r0.a}% away win.`));if(DATA.scorer_power)e.append(sg)});
+dash.draw('xi',e=>{e.replaceChildren();if(ph===pa)return;[ph,pa].forEach(t=>{const g=el('fieldset');g.append(el('legend','',t));((DATA.squads||{})[t]?.players||[]).filter(p=>p.s>=.2||p.pr>=7).slice(0,18).forEach(p=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=!off.has(t+'|'+p.n);c.onchange=()=>{const k=t+'|'+p.n;c.checked?off.delete(k):off.add(k);dash.draw('pk')};l.append(c,el('span','',p.n+(p.c<50?' (out)':p.c<100?' (doubt)':'')));g.append(l)});e.append(g)})});
 const T=()=>DATA.track||[];
 dash.draw('trk',e=>{const t=T(),w=t.filter(x=>x.right).length;e.textContent=t.length?`${w} of ${t.length} results called correctly since 26 December 2026. Latest games first.`:'Results will be scored here as games finish, starting with Hull v Liverpool on Boxing Day.'});
 dash.draw('trows',e=>{e.closest('table').hidden=!T().length;e.replaceChildren(...[...T()].reverse().slice(0,20).map(x=>{const r=el('tr');const pk={h:x.home,a:x.away,d:'Draw'}[x.pick];[x.home+' v '+x.away,x.result,pk,x[x.pick]+'%',x.right?'Yes':'No'].forEach(v=>r.append(el('td','',v)));return r}))});

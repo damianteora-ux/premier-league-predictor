@@ -118,11 +118,23 @@ for f in fx:
     for a in(f['home'],f['away']):
         v=[y_ for y_ in G[a] if y_<f['ko'][:10]];f['rest'].append((dt.date.fromisoformat(f['ko'][:10])-dt.date.fromisoformat(max(v))).days if v else None)
 # --- team news and usual players (Fantasy Premier League status, minutes and price)
-squads=old.get('squads',{});news='ok'
+squads=old.get('squads',{});news='ok';GS_A=0.8
 try:
     ps=get(F+'playerstats.csv');pl=get(F+'players.csv');gl=int(ps.gw.max());ps=ps.drop_duplicates(['id','gw'],keep='last')
-    x=ps[ps.gw==gl].merge(pl[['player_id','team_code','web_name']].rename(columns={'web_name':'nm_'}),left_on='id',right_on='player_id')
+    x=ps[ps.gw==gl].merge(pl[['player_id','player_code','position','team_code','web_name']].rename(columns={'web_name':'nm_'}),left_on='id',right_on='player_id')
     x['club']=x.team_code.map(nm);past=ps[ps.gw==max(gl-6,1)].set_index('id').minutes;x['rec']=x.minutes-x.id.map(past).fillna(0)
+    # chance of scoring: last season and this season's expected goals, pulled towards what's normal for the position and price
+    GS={"w": 0.6, "k": 8, "z": 0.15, "a": 0.8, "prior": [-2.7346, -1.6366, -0.9244, 0.2412, 0.4955, 0.3672], "f": {"2": 0.837868281391141, "3": 0.897463011530945, "4": 0.8944476006588862}}
+    ls=pd.read_csv('model/players_last_season.csv').set_index('code');PO={'Goalkeeper':1,'Defender':2,'Midfielder':3,'Forward':4}
+    lg=lambda col,cd:float(ls[col].get(cd,0.))
+    usual={a:float(np.mean([v for z in cl if z!=a for v in(lam(a,z)[0],lam(z,a)[1])])) for a in cl}
+    def scorer(y_,a):
+        po=PO.get(y_.position,1)
+        if po==1:return 0.
+        lq=np.log(max(y_.now_cost*10-(35 if po==2 else 40),2)/20);prior=np.exp(GS['prior'][po-2]+GS['prior'][po+1]*lq);w_,k_,z_=GS['w'],GS['k'],GS['z'];cd=y_.player_code
+        r_=((w_*lg('xg',cd)+float(y_.expected_goals))*(1-z_)+(w_*lg('g',cd)+y_.goals_scored)*z_+k_*prior)/((w_*lg('minutes',cd)+y_.minutes)/90+k_)
+        mn=min(90,max(60,y_.minutes/y_.starts)) if y_.starts>=3 else 80
+        return round(float(r_*mn/90*GS['f'][str(po)]/usual[a]**GS['a']),4) # times (team's expected goals)**a = his expected goals
     new={}
     for a in cl:
         z=x[(x.club==a)&(x.status!='u')].copy();gm=sum(a in q_ for q_ in done);z['sh']=(.5*z.minutes/(gm*90)+.5*z.rec/max(z.rec.max(),1)).clip(0,1);z['q']=(z.now_cost*10-37).clip(lower=1).round(1)
@@ -131,7 +143,7 @@ try:
         for y_ in z.itertuples():
             ch=y_.chance_of_playing_next_round;ch=100 if y_.status=='a' else 0 if ch!=ch else int(ch);nw=y_.news if isinstance(y_.news,str) else ''
             big=y_.minutes>=.15*90*gm or y_.now_cost>=6
-            if len(P_)<15 or(ch<100 and big):P_.append(dict(n=y_.nm_,s=round(float(y_.sh),2),q=float(y_.q),c=ch,st=y_.status,why=nw[:90],big=bool(big)))
+            if len(P_)<15 or(ch<100 and big) or(y_.now_cost>=6.5 and y_.minutes>=.15*90*gm):P_.append(dict(n=y_.nm_,s=round(float(y_.sh),2),q=float(y_.q),c=ch,st=y_.status,why=nw[:90],big=bool(big),r=scorer(y_,a),pr=float(y_.now_cost),gl=int(y_.goals_scored)))
         new[a]=dict(rep=round(rp,1),players=P_)
     if all(len(v['players'])>=11 for v in new.values()):squads=new
     else:news='incomplete'
@@ -152,7 +164,7 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,news=news,squads=squads,xi_weight=.48,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
