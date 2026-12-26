@@ -1,0 +1,1450 @@
+{
+"updated": "2026-12-26T18:37:29Z",
+"service": "no key",
+"matches": 3965,
+"played": 165,
+"fixtures": [
+{
+"ko": "2026-12-26T17:30:00",
+"gw": 17,
+"home": "Hull",
+"away": "Liverpool",
+"h": 32,
+"d": 28,
+"a": 40,
+"score": "1-1",
+"over25": 48
+},
+{
+"ko": "2026-12-26T20:00:00",
+"gw": 17,
+"home": "Newcastle",
+"away": "Man City",
+"h": 29,
+"d": 25,
+"a": 46,
+"score": "1-1",
+"over25": 59
+},
+{
+"ko": "2026-12-27T14:00:00",
+"gw": 17,
+"home": "Coventry",
+"away": "Chelsea",
+"h": 22,
+"d": 20,
+"a": 58,
+"score": "1-2",
+"over25": 68
+},
+{
+"ko": "2026-12-27T16:30:00",
+"gw": 17,
+"home": "Man United",
+"away": "Nott'm Forest",
+"h": 44,
+"d": 25,
+"a": 31,
+"score": "1-1",
+"over25": 56
+},
+{
+"ko": "2026-12-27T19:00:00",
+"gw": 17,
+"home": "Crystal Palace",
+"away": "Arsenal",
+"h": 16,
+"d": 22,
+"a": 62,
+"score": "0-2",
+"over25": 53
+},
+{
+"ko": "2026-12-29T19:30:00",
+"gw": 18,
+"home": "Hull",
+"away": "Leeds",
+"h": 38,
+"d": 30,
+"a": 32,
+"score": "1-1",
+"over25": 38
+},
+{
+"ko": "2026-12-29T19:30:00",
+"gw": 18,
+"home": "Tottenham",
+"away": "Brighton",
+"h": 29,
+"d": 27,
+"a": 44,
+"score": "1-1",
+"over25": 48
+},
+{
+"ko": "2026-12-29T20:15:00",
+"gw": 18,
+"home": "Everton",
+"away": "Man City",
+"h": 23,
+"d": 25,
+"a": 52,
+"score": "1-1",
+"over25": 51
+},
+{
+"ko": "2026-12-30T19:30:00",
+"gw": 18,
+"home": "Fulham",
+"away": "Arsenal",
+"h": 18,
+"d": 25,
+"a": 57,
+"score": "0-1",
+"over25": 43
+},
+{
+"ko": "2026-12-30T19:30:00",
+"gw": 18,
+"home": "Man United",
+"away": "Sunderland",
+"h": 49,
+"d": 26,
+"a": 25,
+"score": "1-1",
+"over25": 52
+},
+{
+"ko": "2026-12-30T19:30:00",
+"gw": 18,
+"home": "Newcastle",
+"away": "Nott'm Forest",
+"h": 46,
+"d": 26,
+"a": 28,
+"score": "1-1",
+"over25": 51
+},
+{
+"ko": "2026-12-30T19:30:00",
+"gw": 18,
+"home": "Coventry",
+"away": "Brentford",
+"h": 22,
+"d": 23,
+"a": 55,
+"score": "1-1",
+"over25": 61
+},
+{
+"ko": "2026-12-30T19:30:00",
+"gw": 18,
+"home": "Crystal Palace",
+"away": "Bournemouth",
+"h": 31,
+"d": 26,
+"a": 43,
+"score": "1-1",
+"over25": 57
+},
+{
+"ko": "2026-12-30T20:15:00",
+"gw": 18,
+"home": "Aston Villa",
+"away": "Liverpool",
+"h": 37,
+"d": 26,
+"a": 37,
+"score": "1-1",
+"over25": 58
+},
+{
+"ko": "2026-12-30T20:15:00",
+"gw": 18,
+"home": "Ipswich",
+"away": "Chelsea",
+"h": 20,
+"d": 21,
+"a": 59,
+"score": "1-2",
+"over25": 66
+},
+{
+"ko": "2027-01-01T20:00:00",
+"gw": 19,
+"home": "Leeds",
+"away": "Everton",
+"h": 47,
+"d": 29,
+"a": 24,
+"score": "1-0",
+"over25": 39
+},
+{
+"ko": "2027-01-02T12:30:00",
+"gw": 19,
+"home": "Brighton",
+"away": "Man United",
+"h": 58,
+"d": 22,
+"a": 20,
+"score": "1-1",
+"over25": 62
+},
+{
+"ko": "2027-01-02T15:00:00",
+"gw": 19,
+"home": "Arsenal",
+"away": "Ipswich",
+"h": 82,
+"d": 13,
+"a": 5,
+"score": "2-0",
+"over25": 63
+},
+{
+"ko": "2027-01-02T15:00:00",
+"gw": 19,
+"home": "Sunderland",
+"away": "Hull",
+"h": 33,
+"d": 31,
+"a": 36,
+"score": "1-1",
+"over25": 37
+},
+{
+"ko": "2027-01-02T15:00:00",
+"gw": 19,
+"home": "Nott'm Forest",
+"away": "Fulham",
+"h": 45,
+"d": 29,
+"a": 26,
+"score": "1-1",
+"over25": 43
+},
+{
+"ko": "2027-01-02T15:00:00",
+"gw": 19,
+"home": "Liverpool",
+"away": "Coventry",
+"h": 74,
+"d": 16,
+"a": 10,
+"score": "2-0",
+"over25": 68
+},
+{
+"ko": "2027-01-02T15:00:00",
+"gw": 19,
+"home": "Brentford",
+"away": "Crystal Palace",
+"h": 57,
+"d": 22,
+"a": 21,
+"score": "1-1",
+"over25": 60
+},
+{
+"ko": "2027-01-02T17:30:00",
+"gw": 19,
+"home": "Bournemouth",
+"away": "Aston Villa",
+"h": 41,
+"d": 25,
+"a": 34,
+"score": "1-1",
+"over25": 56
+},
+{
+"ko": "2027-01-03T14:00:00",
+"gw": 19,
+"home": "Chelsea",
+"away": "Newcastle",
+"h": 46,
+"d": 24,
+"a": 30,
+"score": "1-1",
+"over25": 65
+},
+{
+"ko": "2027-01-03T16:30:00",
+"gw": 19,
+"home": "Man City",
+"away": "Tottenham",
+"h": 60,
+"d": 23,
+"a": 17,
+"score": "1-1",
+"over25": 56
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"home": "Arsenal",
+"away": "Brentford",
+"h": 60,
+"d": 24,
+"a": 16,
+"score": "1-0",
+"over25": 50
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"home": "Everton",
+"away": "Aston Villa",
+"h": 33,
+"d": 27,
+"a": 40,
+"score": "1-1",
+"over25": 50
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"home": "Nott'm Forest",
+"away": "Hull",
+"h": 39,
+"d": 29,
+"a": 32,
+"score": "1-1",
+"over25": 41
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"home": "Brighton",
+"away": "Bournemouth",
+"h": 53,
+"d": 25,
+"a": 22,
+"score": "1-1",
+"over25": 53
+},
+{
+"ko": "2027-01-05T20:15:00",
+"gw": 20,
+"home": "Sunderland",
+"away": "Liverpool",
+"h": 26,
+"d": 27,
+"a": 47,
+"score": "1-1",
+"over25": 45
+},
+{
+"ko": "2027-01-06T19:30:00",
+"gw": 20,
+"home": "Crystal Palace",
+"away": "Chelsea",
+"h": 30,
+"d": 24,
+"a": 46,
+"score": "1-1",
+"over25": 65
+},
+{
+"ko": "2027-01-06T19:30:00",
+"gw": 20,
+"home": "Fulham",
+"away": "Tottenham",
+"h": 36,
+"d": 29,
+"a": 35,
+"score": "1-1",
+"over25": 44
+},
+{
+"ko": "2027-01-06T19:30:00",
+"gw": 20,
+"home": "Ipswich",
+"away": "Coventry",
+"h": 41,
+"d": 25,
+"a": 34,
+"score": "1-1",
+"over25": 59
+},
+{
+"ko": "2027-01-06T20:15:00",
+"gw": 20,
+"home": "Leeds",
+"away": "Man City",
+"h": 29,
+"d": 27,
+"a": 44,
+"score": "1-1",
+"over25": 47
+},
+{
+"ko": "2027-01-07T20:00:00",
+"gw": 20,
+"home": "Man United",
+"away": "Newcastle",
+"h": 41,
+"d": 24,
+"a": 35,
+"score": "1-1",
+"over25": 64
+},
+{
+"ko": "2027-01-16T12:30:00",
+"gw": 21,
+"home": "Coventry",
+"away": "Everton",
+"h": 29,
+"d": 27,
+"a": 44,
+"score": "1-1",
+"over25": 51
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"home": "Newcastle",
+"away": "Fulham",
+"h": 51,
+"d": 25,
+"a": 24,
+"score": "1-1",
+"over25": 53
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"home": "Hull",
+"away": "Arsenal",
+"h": 22,
+"d": 28,
+"a": 50,
+"score": "0-1",
+"over25": 40
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"home": "Chelsea",
+"away": "Sunderland",
+"h": 54,
+"d": 24,
+"a": 22,
+"score": "1-1",
+"over25": 53
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"home": "Man City",
+"away": "Nott'm Forest",
+"h": 60,
+"d": 23,
+"a": 17,
+"score": "1-1",
+"over25": 54
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"home": "Liverpool",
+"away": "Crystal Palace",
+"h": 64,
+"d": 20,
+"a": 16,
+"score": "2-1",
+"over25": 63
+},
+{
+"ko": "2027-01-16T17:30:00",
+"gw": 21,
+"home": "Aston Villa",
+"away": "Man United",
+"h": 50,
+"d": 23,
+"a": 27,
+"score": "1-1",
+"over25": 65
+},
+{
+"ko": "2027-01-17T14:00:00",
+"gw": 21,
+"home": "Bournemouth",
+"away": "Ipswich",
+"h": 67,
+"d": 20,
+"a": 13,
+"score": "2-0",
+"over25": 61
+},
+{
+"ko": "2027-01-17T16:30:00",
+"gw": 21,
+"home": "Tottenham",
+"away": "Leeds",
+"h": 37,
+"d": 30,
+"a": 33,
+"score": "1-1",
+"over25": 41
+},
+{
+"ko": "2027-01-18T20:00:00",
+"gw": 21,
+"home": "Brentford",
+"away": "Brighton",
+"h": 33,
+"d": 27,
+"a": 40,
+"score": "1-1",
+"over25": 52
+}
+],
+"projection": [
+{
+"team": "Arsenal",
+"played": 16,
+"pts": 37,
+"gd": 14,
+"proj": 81,
+"lo": 73,
+"hi": 89,
+"title": 73.3,
+"top4": 98.9,
+"releg": 0.0
+},
+{
+"team": "Man City",
+"played": 16,
+"pts": 31,
+"gd": 11,
+"proj": 72,
+"lo": 63,
+"hi": 80,
+"title": 13.6,
+"top4": 83.9,
+"releg": 0.0
+},
+{
+"team": "Brighton",
+"played": 17,
+"pts": 33,
+"gd": 25,
+"proj": 70,
+"lo": 61,
+"hi": 78,
+"title": 9.0,
+"top4": 78.8,
+"releg": 0.0
+},
+{
+"team": "Liverpool",
+"played": 16,
+"pts": 29,
+"gd": 7,
+"proj": 66,
+"lo": 57,
+"hi": 75,
+"title": 2.9,
+"top4": 56.2,
+"releg": 0.0
+},
+{
+"team": "Aston Villa",
+"played": 17,
+"pts": 28,
+"gd": 8,
+"proj": 59,
+"lo": 50,
+"hi": 68,
+"title": 0.3,
+"top4": 18.9,
+"releg": 0.0
+},
+{
+"team": "Leeds",
+"played": 17,
+"pts": 27,
+"gd": 8,
+"proj": 57,
+"lo": 48,
+"hi": 66,
+"title": 0.2,
+"top4": 12.6,
+"releg": 0.1
+},
+{
+"team": "Brentford",
+"played": 17,
+"pts": 26,
+"gd": 12,
+"proj": 57,
+"lo": 49,
+"hi": 66,
+"title": 0.2,
+"top4": 13.6,
+"releg": 0.1
+},
+{
+"team": "Chelsea",
+"played": 16,
+"pts": 23,
+"gd": 1,
+"proj": 57,
+"lo": 48,
+"hi": 66,
+"title": 0.2,
+"top4": 11.2,
+"releg": 0.2
+},
+{
+"team": "Newcastle",
+"played": 16,
+"pts": 25,
+"gd": 4,
+"proj": 56,
+"lo": 47,
+"hi": 65,
+"title": 0.2,
+"top4": 9.6,
+"releg": 0.2
+},
+{
+"team": "Hull",
+"played": 16,
+"pts": 24,
+"gd": 6,
+"proj": 54,
+"lo": 44,
+"hi": 64,
+"title": 0.2,
+"top4": 9.3,
+"releg": 1.2
+},
+{
+"team": "Bournemouth",
+"played": 17,
+"pts": 23,
+"gd": -1,
+"proj": 53,
+"lo": 45,
+"hi": 62,
+"title": 0.0,
+"top4": 4.2,
+"releg": 0.5
+},
+{
+"team": "Tottenham",
+"played": 17,
+"pts": 23,
+"gd": 1,
+"proj": 50,
+"lo": 42,
+"hi": 59,
+"title": 0.0,
+"top4": 1.7,
+"releg": 1.5
+},
+{
+"team": "Nott'm Forest",
+"played": 16,
+"pts": 18,
+"gd": -4,
+"proj": 47,
+"lo": 39,
+"hi": 56,
+"title": 0.0,
+"top4": 0.7,
+"releg": 4.4
+},
+{
+"team": "Everton",
+"played": 17,
+"pts": 18,
+"gd": -7,
+"proj": 43,
+"lo": 35,
+"hi": 52,
+"title": 0.0,
+"top4": 0.1,
+"releg": 12.2
+},
+{
+"team": "Sunderland",
+"played": 17,
+"pts": 17,
+"gd": -9,
+"proj": 42,
+"lo": 33,
+"hi": 50,
+"title": 0.0,
+"top4": 0.1,
+"releg": 19.3
+},
+{
+"team": "Man United",
+"played": 16,
+"pts": 11,
+"gd": -14,
+"proj": 41,
+"lo": 32,
+"hi": 50,
+"title": 0.0,
+"top4": 0.1,
+"releg": 21.5
+},
+{
+"team": "Fulham",
+"played": 17,
+"pts": 13,
+"gd": -12,
+"proj": 38,
+"lo": 29,
+"hi": 46,
+"title": 0.0,
+"top4": 0.0,
+"releg": 37.8
+},
+{
+"team": "Crystal Palace",
+"played": 16,
+"pts": 12,
+"gd": -16,
+"proj": 36,
+"lo": 27,
+"hi": 45,
+"title": 0.0,
+"top4": 0.0,
+"releg": 51.4
+},
+{
+"team": "Coventry",
+"played": 16,
+"pts": 16,
+"gd": -17,
+"proj": 34,
+"lo": 25,
+"hi": 44,
+"title": 0.0,
+"top4": 0.0,
+"releg": 63.6
+},
+{
+"team": "Ipswich",
+"played": 17,
+"pts": 13,
+"gd": -17,
+"proj": 29,
+"lo": 22,
+"hi": 37,
+"title": 0.0,
+"top4": 0.0,
+"releg": 86.0
+}
+],
+"managers": [
+{
+"club": "Arsenal",
+"manager": "Mikel Arteta",
+"since": "Dec 2019",
+"games": 264,
+"win": 61,
+"ppg": 2.02,
+"hgames": 264,
+"hppg": 2.02,
+"before": "–"
+},
+{
+"club": "Man United",
+"manager": "Mauricio Pochettino",
+"since": "Nov 2026",
+"games": 170,
+"win": 55,
+"ppg": 1.85,
+"hgames": 6,
+"hppg": 0.5,
+"before": "Tottenham, Chelsea"
+},
+{
+"club": "Man City",
+"manager": "Enzo Maresca",
+"since": "Jun 2026",
+"games": 73,
+"win": 51,
+"ppg": 1.78,
+"hgames": 16,
+"hppg": 1.94,
+"before": "Chelsea"
+},
+{
+"club": "Aston Villa",
+"manager": "Unai Emery",
+"since": "Nov 2022",
+"games": 207,
+"win": 51,
+"ppg": 1.76,
+"hgames": 156,
+"hppg": 1.77,
+"before": "Arsenal"
+},
+{
+"club": "Brighton",
+"manager": "Fabian Hürzeler",
+"since": "Jun 2024",
+"games": 93,
+"win": 43,
+"ppg": 1.58,
+"hgames": 93,
+"hppg": 1.58,
+"before": "–"
+},
+{
+"club": "Newcastle",
+"manager": "Matthias Jaissle",
+"since": "Aug 2026",
+"games": 16,
+"win": 44,
+"ppg": 1.56,
+"hgames": 16,
+"hppg": 1.56,
+"before": "–"
+},
+{
+"club": "Hull",
+"manager": "Sergej Jakirović",
+"since": "Jun 2025",
+"games": 16,
+"win": 38,
+"ppg": 1.5,
+"hgames": 16,
+"hppg": 1.5,
+"before": "–"
+},
+{
+"club": "Liverpool",
+"manager": "Andoni Iraola",
+"since": "Jun 2026",
+"games": 130,
+"win": 38,
+"ppg": 1.46,
+"hgames": 16,
+"hppg": 1.81,
+"before": "Bournemouth"
+},
+{
+"club": "Brentford",
+"manager": "Keith Andrews",
+"since": "Jun 2025",
+"games": 55,
+"win": 36,
+"ppg": 1.44,
+"hgames": 55,
+"hppg": 1.44,
+"before": "–"
+},
+{
+"club": "Chelsea",
+"manager": "Xabi Alonso",
+"since": "Jul 2026",
+"games": 16,
+"win": 44,
+"ppg": 1.44,
+"hgames": 16,
+"hppg": 1.44,
+"before": "–"
+},
+{
+"club": "Tottenham",
+"manager": "Roberto De Zerbi",
+"since": "Mar 2026",
+"games": 94,
+"win": 37,
+"ppg": 1.39,
+"hgames": 24,
+"hppg": 1.42,
+"before": "Brighton"
+},
+{
+"club": "Bournemouth",
+"manager": "Marco Rose",
+"since": "Jun 2026",
+"games": 17,
+"win": 35,
+"ppg": 1.35,
+"hgames": 17,
+"hppg": 1.35,
+"before": "–"
+},
+{
+"club": "Nott'm Forest",
+"manager": "Oliver Glasner",
+"since": "Jul 2026",
+"games": 105,
+"win": 33,
+"ppg": 1.33,
+"hgames": 16,
+"hppg": 1.12,
+"before": "Crystal Palace"
+},
+{
+"club": "Sunderland",
+"manager": "Régis Le Bris",
+"since": "Jul 2024",
+"games": 55,
+"win": 33,
+"ppg": 1.29,
+"hgames": 55,
+"hppg": 1.29,
+"before": "–"
+},
+{
+"club": "Crystal Palace",
+"manager": "Thomas Frank",
+"since": "Nov 2026",
+"games": 184,
+"win": 34,
+"ppg": 1.27,
+"hgames": 6,
+"hppg": 0.83,
+"before": "Brentford, Tottenham"
+},
+{
+"club": "Coventry",
+"manager": "Frank Lampard",
+"since": "Nov 2024",
+"games": 120,
+"win": 36,
+"ppg": 1.26,
+"hgames": 16,
+"hppg": 1.0,
+"before": "Chelsea, Everton"
+},
+{
+"club": "Everton",
+"manager": "David Moyes",
+"since": "Jan 2025",
+"games": 310,
+"win": 34,
+"ppg": 1.25,
+"hgames": 74,
+"hppg": 1.32,
+"before": "Sunderland, West Ham"
+},
+{
+"club": "Ipswich",
+"manager": "Sone Aluko (interim)",
+"since": "Dec 2026",
+"games": 1,
+"win": 0,
+"ppg": 1.0,
+"hgames": 1,
+"hppg": 1.0,
+"before": "–"
+},
+{
+"club": "Leeds",
+"manager": "Daniel Farke",
+"since": "Jul 2023",
+"games": 104,
+"win": 23,
+"ppg": 0.96,
+"hgames": 55,
+"hppg": 1.35,
+"before": "Norwich"
+},
+{
+"club": "Fulham",
+"manager": "Álvaro Arbeloa",
+"since": "Jul 2026",
+"games": 17,
+"win": 12,
+"ppg": 0.76,
+"hgames": 17,
+"hppg": 0.76,
+"before": "–"
+}
+],
+"seasons": [
+{
+"season": "2016-17",
+"home": 49,
+"draw": 22,
+"away": 29,
+"goals": 2.8
+},
+{
+"season": "2017-18",
+"home": 46,
+"draw": 26,
+"away": 28,
+"goals": 2.68
+},
+{
+"season": "2018-19",
+"home": 48,
+"draw": 19,
+"away": 34,
+"goals": 2.82
+},
+{
+"season": "2019-20",
+"home": 45,
+"draw": 24,
+"away": 31,
+"goals": 2.72
+},
+{
+"season": "2020-21",
+"home": 38,
+"draw": 22,
+"away": 40,
+"goals": 2.69
+},
+{
+"season": "2021-22",
+"home": 43,
+"draw": 23,
+"away": 34,
+"goals": 2.82
+},
+{
+"season": "2022-23",
+"home": 48,
+"draw": 23,
+"away": 29,
+"goals": 2.85
+},
+{
+"season": "2023-24",
+"home": 46,
+"draw": 22,
+"away": 32,
+"goals": 3.28
+},
+{
+"season": "2024-25",
+"home": 41,
+"draw": 24,
+"away": 35,
+"goals": 2.93
+},
+{
+"season": "2025-26",
+"home": 43,
+"draw": 27,
+"away": 30,
+"goals": 2.75
+},
+{
+"season": "2026-27",
+"home": 43,
+"draw": 29,
+"away": 28,
+"goals": 2.8
+}
+],
+"track": [],
+"ratings": {
+"base": 0.2328,
+"home": 0.1786,
+"rho": -0.05,
+"att": {
+"Arsenal": 0.26,
+"Aston Villa": 0.1627,
+"Bournemouth": 0.0809,
+"Brentford": 0.1082,
+"Brighton": 0.2162,
+"Chelsea": 0.2311,
+"Coventry": -0.1821,
+"Crystal Palace": -0.0524,
+"Everton": -0.1405,
+"Fulham": -0.129,
+"Hull": -0.0513,
+"Ipswich": -0.2691,
+"Leeds": -0.0578,
+"Liverpool": 0.2271,
+"Man City": 0.3386,
+"Man United": 0.1548,
+"Newcastle": 0.1215,
+"Nott'm Forest": -0.0637,
+"Sunderland": -0.2295,
+"Tottenham": -0.0298
+},
+"dfn": {
+"Arsenal": -0.5151,
+"Aston Villa": -0.0507,
+"Bournemouth": -0.0653,
+"Brentford": -0.0703,
+"Brighton": -0.2546,
+"Chelsea": 0.0392,
+"Coventry": 0.3315,
+"Crystal Palace": 0.1624,
+"Everton": -0.0529,
+"Fulham": -0.0073,
+"Hull": -0.1368,
+"Ipswich": 0.3173,
+"Leeds": -0.2028,
+"Liverpool": -0.1625,
+"Man City": -0.2408,
+"Man United": 0.0985,
+"Newcastle": -0.016,
+"Nott'm Forest": -0.0925,
+"Sunderland": -0.0728,
+"Tottenham": -0.0697
+}
+},
+"factors": [
+{
+"factor": "Last-5 form",
+"change": 0.05,
+"margin": 0.06
+},
+{
+"factor": "Rainfall",
+"change": 0.05,
+"margin": 0.07
+},
+{
+"factor": "Head-to-head history",
+"change": 0.06,
+"margin": 0.09
+},
+{
+"factor": "Rest days",
+"change": 0.09,
+"margin": 0.15
+},
+{
+"factor": "New-manager effect",
+"change": 0.09,
+"margin": 0.28
+},
+{
+"factor": "Manager's experience",
+"change": 0.11,
+"margin": 0.16
+},
+{
+"factor": "Manager's time at club",
+"change": 0.14,
+"margin": 0.19
+},
+{
+"factor": "Temperature",
+"change": 0.15,
+"margin": 0.1
+},
+{
+"factor": "Manager's past record",
+"change": 0.17,
+"margin": 0.16
+},
+{
+"factor": "All nine together",
+"change": 0.77,
+"margin": 0.42
+}
+],
+"calibration": [
+{
+"pred": 7.3,
+"actual": 9.4,
+"n": 181
+},
+{
+"pred": 15.9,
+"actual": 13.7,
+"n": 934
+},
+{
+"pred": 25.1,
+"actual": 25.3,
+"n": 3003
+},
+{
+"pred": 34.6,
+"actual": 35.0,
+"n": 1130
+},
+{
+"pred": 44.8,
+"actual": 43.4,
+"n": 897
+},
+{
+"pred": 54.6,
+"actual": 54.3,
+"n": 593
+},
+{
+"pred": 64.4,
+"actual": 68.2,
+"n": 371
+},
+{
+"pred": 74.2,
+"actual": 77.5,
+"n": 173
+},
+{
+"pred": 84.3,
+"actual": 84.9,
+"n": 53
+}
+],
+"backtest": [
+{
+"games": 2445,
+"acc": 53,
+"home": 43,
+"matches": 3965,
+"changes": 61,
+"before": 0.77,
+"after": 1.3,
+"badchg_before": 0.55,
+"badchg_after": 1.14,
+"kept_before": 0.67,
+"kept_after": 1.15
+}
+],
+"weather": [
+{
+"band": "Driest months",
+"rain": "4–34 mm",
+"games": 1013,
+"goals": 2.78,
+"home": 45,
+"draw": 23,
+"away": 32
+},
+{
+"band": "Drier",
+"rain": "35–59 mm",
+"games": 952,
+"goals": 2.79,
+"home": 44,
+"draw": 23,
+"away": 33
+},
+{
+"band": "Wetter",
+"rain": "60–86 mm",
+"games": 993,
+"goals": 2.9,
+"home": 45,
+"draw": 24,
+"away": 31
+},
+{
+"band": "Wettest months",
+"rain": "86–225 mm",
+"games": 962,
+"goals": 2.86,
+"home": 44,
+"draw": 23,
+"away": 33
+}
+],
+"clubs": [
+{
+"club": "Man City",
+"seasons": 10,
+"ppg": 2.28,
+"home": 2.45,
+"away": 2.11,
+"gf": 2.38,
+"ga": 0.86,
+"mgrs": 1
+},
+{
+"club": "Liverpool",
+"seasons": 10,
+"ppg": 2.11,
+"home": 2.36,
+"away": 1.86,
+"gf": 2.13,
+"ga": 1.01,
+"mgrs": 2
+},
+{
+"club": "Arsenal",
+"seasons": 10,
+"ppg": 1.91,
+"home": 2.21,
+"away": 1.61,
+"gf": 1.88,
+"ga": 1.09,
+"mgrs": 3
+},
+{
+"club": "Chelsea",
+"seasons": 10,
+"ppg": 1.76,
+"home": 1.91,
+"away": 1.62,
+"gf": 1.71,
+"ga": 1.15,
+"mgrs": 8
+},
+{
+"club": "Man United",
+"seasons": 10,
+"ppg": 1.74,
+"home": 1.93,
+"away": 1.55,
+"gf": 1.61,
+"ga": 1.19,
+"mgrs": 6
+},
+{
+"club": "Tottenham",
+"seasons": 10,
+"ppg": 1.66,
+"home": 1.88,
+"away": 1.44,
+"gf": 1.79,
+"ga": 1.26,
+"mgrs": 8
+},
+{
+"club": "Aston Villa",
+"seasons": 7,
+"ppg": 1.48,
+"home": 1.71,
+"away": 1.26,
+"gf": 1.46,
+"ga": 1.41,
+"mgrs": 3
+},
+{
+"club": "Newcastle",
+"seasons": 9,
+"ppg": 1.38,
+"home": 1.64,
+"away": 1.12,
+"gf": 1.41,
+"ga": 1.39,
+"mgrs": 3
+},
+{
+"club": "Brentford",
+"seasons": 5,
+"ppg": 1.33,
+"home": 1.54,
+"away": 1.13,
+"gf": 1.49,
+"ga": 1.45,
+"mgrs": 2
+},
+{
+"club": "Everton",
+"seasons": 10,
+"ppg": 1.29,
+"home": 1.52,
+"away": 1.07,
+"gf": 1.2,
+"ga": 1.37,
+"mgrs": 8
+},
+{
+"club": "Brighton",
+"seasons": 9,
+"ppg": 1.27,
+"home": 1.44,
+"away": 1.09,
+"gf": 1.27,
+"ga": 1.4,
+"mgrs": 4
+},
+{
+"club": "Bournemouth",
+"seasons": 8,
+"ppg": 1.21,
+"home": 1.41,
+"away": 1.01,
+"gf": 1.33,
+"ga": 1.65,
+"mgrs": 4
+},
+{
+"club": "Crystal Palace",
+"seasons": 10,
+"ppg": 1.21,
+"home": 1.28,
+"away": 1.15,
+"gf": 1.2,
+"ga": 1.43,
+"mgrs": 6
+},
+{
+"club": "Nott'm Forest",
+"seasons": 4,
+"ppg": 1.2,
+"home": 1.34,
+"away": 1.07,
+"gf": 1.27,
+"ga": 1.53,
+"mgrs": 5
+},
+{
+"club": "Leeds",
+"seasons": 4,
+"ppg": 1.15,
+"home": 1.33,
+"away": 0.97,
+"gf": 1.32,
+"ga": 1.76,
+"mgrs": 5
+},
+{
+"club": "Fulham",
+"seasons": 6,
+"ppg": 1.14,
+"home": 1.32,
+"away": 0.96,
+"gf": 1.19,
+"ga": 1.55,
+"mgrs": 4
+},
+{
+"club": "Sunderland",
+"seasons": 2,
+"ppg": 1.03,
+"home": 1.24,
+"away": 0.82,
+"gf": 0.93,
+"ga": 1.54,
+"mgrs": 2
+},
+{
+"club": "Hull",
+"seasons": 1,
+"ppg": 0.89,
+"home": 1.47,
+"away": 0.32,
+"gf": 0.97,
+"ga": 2.11,
+"mgrs": 2
+},
+{
+"club": "Ipswich",
+"seasons": 1,
+"ppg": 0.58,
+"home": 0.37,
+"away": 0.79,
+"gf": 0.95,
+"ga": 2.16,
+"mgrs": 1
+},
+{
+"club": "Coventry",
+"seasons": 0,
+"ppg": null,
+"home": null,
+"away": null,
+"gf": null,
+"ga": null,
+"mgrs": 0
+}
+]
+}

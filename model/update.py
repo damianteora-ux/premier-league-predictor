@@ -1,0 +1,123 @@
+"""Rebuild site/data.json: collect results, refit the ratings, forecast the fixtures.
+Run from the project folder: python3 model/update.py
+managers.csv: name|club|from|until ('*' = caretaker, 'present' = current). extra.csv: results to add by hand.
+FOOTBALL_DATA_KEY (optional environment variable) adds quicker results from football-data.org."""
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+import pandas as pd,numpy as np,json,os,io,datetime as dt,urllib.request,urllib.error,urllib.parse,sys,warnings
+from scipy.stats import poisson
+warnings.filterwarnings('ignore')
+CUR='2627';SE=['1617','1718','1819','1920','2021','2122','2223','2324','2425','2526',CUR]
+G='https://raw.githubusercontent.com/';F=G+'olbauday/FPL-Core-Insights/main/data/2026-2027/'
+def get(u):
+    for k in range(3):
+        try:return pd.read_csv(io.BytesIO(urllib.request.urlopen(u,timeout=40).read()))
+        except Exception as e:err=e
+    raise SystemExit(f'Could not download {u}: {err}')
+# --- load results
+h=pd.read_csv('model/history.csv',dtype={'season':str})
+t=get(F+'teams.csv');fix={'Coventry City':'Coventry','Hull City':'Hull','Ipswich Town':'Ipswich','Man Utd':'Man United','Spurs':'Tottenham'}
+nm={c:fix.get(n,n) for c,n in zip(t.code,t.name)}
+KEEP=('kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target')
+def gw(z):
+    x=get(F+urllib.parse.quote(f'By Tournament/Premier League/GW{z[0]}/{z[1]}.csv'));return x[[a for a in KEEP if a in x]].assign(gw=z[0])
+with ThreadPoolExecutor(6) as ex:c=list(ex.map(gw,[(g,k) for g in range(1,39) for k in('matches','fixtures')]))
+c=pd.concat(c);c['home']=c.home_team.map(nm);c['away']=c.away_team.map(nm);c=c.dropna(subset=['home','away'])
+c['fin']=(c.finished.astype(str)=='True').astype(int);c=c.sort_values('fin',ascending=False,kind='stable').drop_duplicates(['home','away'])
+p=c[c.fin==1]
+q=pd.DataFrame(dict(season=CUR,date=p.kickoff_time.astype(str).str[:10],home=p.home,away=p.away,hg=p.home_score,ag=p.away_score,hst=p.get('home_shots_on_target'),ast=p.get('away_shots_on_target')))
+# quicker results and kick-off changes from football-data.org; the page still works without them
+WORD={'arsenal':'Arsenal','villa':'Aston Villa','bournemouth':'Bournemouth','brentford':'Brentford','brighton':'Brighton','chelsea':'Chelsea','coventry':'Coventry','crystal':'Crystal Palace','everton':'Everton','fulham':'Fulham','hull':'Hull','ipswich':'Ipswich','leeds':'Leeds','liverpool':'Liverpool','manchester city':'Man City','manchester united':'Man United','newcastle':'Newcastle','nottingham':"Nott'm Forest",'sunderland':'Sunderland','tottenham':'Tottenham'}
+def club(n):
+    n=unicodedata.normalize('NFKD',n or '').lower();return next((v for k,v in WORD.items() if k in n),None)
+service='no key';api=[];key=os.environ.get('FOOTBALL_DATA_KEY','').strip()
+if key:
+    try:
+        rq=urllib.request.Request('https://api.football-data.org/v4/competitions/PL/matches?season=2026',headers={'X-Auth-Token':key})
+        js=json.load(urllib.request.urlopen(rq,timeout=40));ko={}
+        for x in js['matches']:
+            a,z=club(x['homeTeam'].get('name')),club(x['awayTeam'].get('name'))
+            if not a or not z:continue
+            ko[(a,z)]=x['utcDate'].rstrip('Z');ft=(x.get('score') or {}).get('fullTime') or {}
+            if x['status'] in('FINISHED','AWARDED') and ft.get('home') is not None and ft.get('away') is not None:api.append(dict(season=CUR,date=x['utcDate'][:10],home=a,away=z,hg=ft['home'],ag=ft['away']))
+        c['kickoff_time']=[ko.get((a,z),v) for a,z,v in zip(c.home,c.away,c.kickoff_time)];service=f'ok ({len(ko)} fixtures, {len(api)} results)'
+    except urllib.error.HTTPError as x:service=f'refused (HTTP {x.code})'
+    except Exception as x:service='failed ('+type(x).__name__+')'
+api=pd.DataFrame(api,columns='season date home away hg ag'.split())
+e=pd.read_csv('model/extra.csv');bad=(set(e.home)|set(e.away))-set(nm.values())
+if bad:raise SystemExit(f'Unknown club names in extra.csv: {bad}. Use: {sorted(nm.values())}')
+e['season']=CUR
+m=pd.concat([h,q,api,e],ignore_index=True).drop_duplicates(['season','home','away'],keep='first')
+m[['hg','ag','hst','ast']]=m[['hg','ag','hst','ast']].astype(float);m['date']=pd.to_datetime(m.date);m=m.sort_values(['date','home']).reset_index(drop=True)
+# --- ratings model: Poisson attack/defence, 70% goals + 30% shots on target, recent games weigh more
+B=dict(xi=.001,w=.3,lam=2.,brk=.6,prom=.3);RHO=-.05
+k=(m.hg.sum()+m.ag.sum())/((m.hst.sum()+m.ast.sum())*len(m)/m.hst.notna().sum())
+T=sorted(set(m.home)|set(nm.values()));ix={a:i for i,a in enumerate(T)};n=len(T);P=2*n+2
+H=m.home.map(ix).values;A=m.away.map(ix).values;day=(m.date-m.date.min()).dt.days.values;si=m.season.map({s:i for i,s in enumerate(SE)}).values
+tr=np.where(day>day.max()-1300)[0];W=np.exp(-B['xi']*(day.max()+1-day[tr]))*B['brk']**(len(SE)-1-si[tr])
+mix=lambda g,s:np.where(np.isnan(s),g,(1-B['w'])*g+B['w']*k*np.nan_to_num(s))
+y=np.r_[mix(m.hg.values[tr],m.hst.values[tr].astype(float)),mix(m.ag.values[tr],m.ast.values[tr].astype(float))]
+pr=np.zeros(P)
+for a in set(nm.values())-set(m[m.season==SE[-2]].home):pr[ix[a]]=-B['prom'];pr[n+ix[a]]=B['prom']
+N=len(tr);r=np.arange(N);X=np.zeros((2*N,P));X[r,H[tr]]=1;X[r,n+A[tr]]=1;X[r,2*n]=1;X[r,2*n+1]=1;X[N+r,A[tr]]=1;X[N+r,n+H[tr]]=1;X[N+r,2*n]=1
+w=np.r_[W,W];R=np.full(P,B['lam']);R[2*n:]=1e-3;b=pr.copy();b[2*n:]=.2
+for _ in range(30):
+    mu=np.exp(X@b);I=(X*(w*mu)[:,None]).T@X+np.diag(R);d=np.linalg.solve(I,X.T@(w*(y-mu))-R*(b-pr));b+=d
+    if abs(d).max()<1e-7:break
+def grid(l,a,K=11):
+    g=np.outer(poisson.pmf(np.arange(K),l),poisson.pmf(np.arange(K),a));g[0,0]*=1-l*a*RHO;g[0,1]*=1+l*RHO;g[1,0]*=1+a*RHO;g[1,1]*=1-RHO;return g/g.sum()
+def lam(x,z):x,z=ix[x],ix[z];return np.exp(b[2*n]+b[2*n+1]+b[x]+b[n+z]),np.exp(b[2*n]+b[z]+b[n+x])
+def fc(x,z):
+    l,a=lam(x,z);g=grid(l,a);hh,aa=round(np.tril(g,-1).sum()*100),round(np.triu(g,1).sum()*100);s=np.unravel_index(g.argmax(),g.shape)
+    return dict(home=x,away=z,h=int(hh),d=int(100-hh-aa),a=int(aa),score=f'{s[0]}-{s[1]}',over25=int(round(100*(1-sum(g[i,j] for i in range(3) for j in range(3-i))))))
+# --- season so far, upcoming games, track record
+cur=m[m.season==CUR];done={(a,z):(int(x),int(v)) for a,z,x,v in zip(cur.home,cur.away,cur.hg,cur.ag)};cl=sorted(nm.values())
+u=c[[(a,z) not in done for a,z in zip(c.home,c.away)]].sort_values('kickoff_time')
+now=dt.datetime.now(dt.timezone.utc);old=json.load(open('site/data.json')) if os.path.exists('site/data.json') else {}
+track=old.get('track',[]);seen={(x['home'],x['away']) for x in track}
+for f in old.get('fixtures',[]):
+    z=(f['home'],f['away'])
+    if z in done and z not in seen:
+        s=done[z];o='h' if s[0]>s[1] else 'a' if s[1]>s[0] else 'd';pk=max('hda',key=lambda v:f[v]);track.append({**{v:f[v] for v in('ko','home','away','h','d','a')},'result':f'{s[0]}-{s[1]}','pick':pk,'right':pk==o})
+fx=[dict(ko=a.kickoff_time,gw=int(a.gw),**fc(a.home,a.away)) for a in u.itertuples() if isinstance(a.kickoff_time,str)][:45]
+kick={(f['home'],f['away']):f for f in old.get('fixtures',[])}
+for i,f in enumerate(fx): # once a game has kicked off, keep the forecast made before it
+    if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S') and (f['home'],f['away']) in kick:fx[i]=kick[(f['home'],f['away'])]
+# --- simulate the rest of the season
+S=20000;rg=np.random.default_rng(1);D=rg.multivariate_normal(b,np.linalg.inv(I),S);ci={a:i for i,a in enumerate(cl)};pts=np.zeros((S,20));gd=pts.copy();gf=pts.copy()
+def add(i,j,g,v):
+    pts[:,i]+=3*(g>v)+(g==v);pts[:,j]+=3*(v>g)+(g==v);gd[:,i]+=g-v;gd[:,j]+=v-g;gf[:,i]+=g;gf[:,j]+=v
+for(a,z),(g,v) in done.items():add(ci[a],ci[z],np.int64(g),np.int64(v))
+p0,g0=pts[0].copy(),gd[0].copy()
+for a in cl:
+    for z in cl:
+        if a!=z and(a,z) not in done:
+            i,j=ix[a],ix[z];add(ci[a],ci[z],rg.poisson(np.exp(D[:,2*n]+D[:,2*n+1]+D[:,i]+D[:,n+j])),rg.poisson(np.exp(D[:,2*n]+D[:,j]+D[:,n+i])))
+rk=(-(pts*1e6+gd*1e3+gf+rg.random(pts.shape)*.5)).argsort(1).argsort(1)+1;pct=lambda v:round(float(v.mean()*100),1)
+tb=[dict(team=a,played=sum(a in z for z in done),pts=int(p0[i]),gd=int(g0[i]),proj=int(round(pts[:,i].mean())),lo=int(np.percentile(pts[:,i],10)),hi=int(np.percentile(pts[:,i],90)),title=pct(rk[:,i]==1),top4=pct(rk[:,i]<=4),releg=pct(rk[:,i]>=18)) for a,i in ci.items()]
+tb.sort(key=lambda x:(-x['proj'],-x['pts']))
+# --- managers
+s=pd.read_csv('model/managers.csv',sep='|',names=['mgr','club','a','b'],quoting=3);s['care']=s.mgr.str.endswith('*');s['mgr']=s.mgr.str.rstrip('*');s['a']=pd.to_datetime(s.a);s['b']=pd.to_datetime(s.b.replace('present','2099-01-01'))
+sp={a:v.sort_values('a') for a,v in s.groupby('club')};rows=[]
+for x in m.itertuples():
+    for a,g,v in((x.home,x.hg,x.ag),(x.away,x.ag,x.hg)):
+        z=sp[a];z=z[z.a<=x.date];y_=z[z.b>=x.date];z=y_.head(1) if len(y_) else z.tail(1)
+        if len(z):rows.append((z.index[0],z.mgr.iloc[0],a,3 if g>v else int(g==v)))
+L=pd.DataFrame(rows,columns='sp mgr club pt'.split());M=[]
+AC={'Fabian Hurzeler':'Fabian Hürzeler','Sergej Jakirovic':'Sergej Jakirović','Alvaro Arbeloa':'Álvaro Arbeloa','Regis Le Bris':'Régis Le Bris'}
+for a in cl:
+    z=s[(s.club==a)&(s.b.dt.year==2099)]
+    if not len(z):M.append(dict(club=a,manager='Vacant'));continue
+    z=z.sort_values('a').iloc[-1];d=L[L.mgr==z.mgr];o=d[d.sp==z.name];f=lambda q:round(float(q.pt.mean()),2) if len(q) else None
+    M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
+M.sort(key=lambda x:-(x.get('ppg') or 0))
+Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
+out=dict(updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
+json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
+print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
+print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
+print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
+skip=('updated','service');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
+print('scores service:',service,'| anything new:',not same)
+if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")

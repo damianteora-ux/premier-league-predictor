@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Premier League predictor</title>
+<meta name="claude:search" content="Football forecasts for the Premier League: win, draw and loss chances for upcoming games, a pick-any-match tool, a projected final table and a running score of how the predictions do. Also shows manager and club records over ten seasons. Coloured probability bars, tables and charts.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700&family=Red+Hat+Text:wght@400;600&display=swap">
+<style>:root{color-scheme:light dark;--color-fg:light-dark(#1d1a26,#f1eef6);--color-fg-muted:light-dark(#5f5a6b,#b3acc2);--color-bg:light-dark(#fff,#16121d);--color-panel:light-dark(#f7f5fa,#211b2b);--color-border-line:light-dark(#dfdae8,#3a3247);--cds-radius:10px;--cds-pad-lg:16px;--cds-gap-md:12px;--cds-gap-lg:16px;--cds-font-size-caption:13px;--cds-font-size-body:14px;--cds-font-size-heading:19px;--cds-font-size-title:28px;--cds-font-weight-medium:600;--cds-chart-muted:light-dark(#b9b4c4,#6d667b);--cds-chart-grid:light-dark(#e3dfea,#352e41);--cds-chart-reference:light-dark(#938c9f,#857d94);--cds-text-secondary:light-dark(#5f5a6b,#b3acc2);--cds-surface-popover:light-dark(#fff,#2b2438);--cds-border:light-dark(#d5cfe0,#4a4159);--cds-shadow-popover:0 4px 14px rgb(0 0 0/.18);--ss:"Red Hat Text",system-ui,sans-serif;--sf:"Red Hat Display",system-ui,sans-serif;--c1:light-dark(#2a6fd0,#5b9bf0);--c2:light-dark(#d2541f,#f0824f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--color-bg);color:var(--color-fg);font:16px/1.5 var(--ss);overflow-x:clip}
+main{padding:20px 16px 40px}.pl h1{font-weight:700!important;font-size:34px!important;line-height:1.05}.pl-k b,.pl h2{font-family:var(--sf)}.pl-k b{font-weight:700!important}
+select{font:16px var(--ss);min-height:44px;padding:0 10px;border-radius:8px;border:1px solid var(--cds-border);background:var(--color-bg);color:var(--color-fg);max-width:100%}
+select:focus-visible{outline:3px solid var(--c1);outline-offset:2px}.pk{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.pk label{min-width:0;font-size:14px}.pk select{width:100%;display:block;margin-top:4px}.pk-n{display:flex;justify-content:space-between;font-weight:600}
+.pl .pl-m{min-width:0}.up{font-size:14px;margin-top:6px!important}
+
+.pl{display:flex;flex-direction:column;gap:28px;color:var(--color-fg);font-family:var(--ss);max-width:1080px;margin:0 auto}
+.pl h1{font-family:var(--sf);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 6px}
+.pl h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.pl p{margin:0;line-height:1.5}.pl .mut{color:var(--color-fg-muted)}
+.pl-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.pl-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-md)}
+.pl-k b{display:block;font-family:var(--sf);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums}
+.pl-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:var(--cds-gap-lg)}
+.pl-fx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:var(--cds-gap-md);margin-top:12px;min-height:300px}
+.pl-m{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px}
+.pl-m .t{display:flex;justify-content:space-between;gap:8px;font-weight:var(--cds-font-weight-medium)}
+.pl-m .s,.pl-key{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.pl-bar{display:flex;height:12px;border-radius:4px;overflow:hidden;gap:2px;margin:8px 0 4px}
+.pl-n{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums;font-size:var(--cds-font-size-caption);margin-bottom:6px}
+.pl-key{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}.pl-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.pl-h{background:var(--pl-c1)}.pl-d{background:var(--cds-chart-muted)}.pl-a{background:var(--pl-c2)}
+.pl-w{overflow-x:auto;margin-top:10px}
+.pl table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.pl th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);text-align:right;padding:6px 8px;vertical-align:bottom}
+.pl td{text-align:right;padding:7px 8px;border-top:1px solid var(--color-border-line);white-space:nowrap}
+.pl th:first-child,.pl td:first-child,.pl .l{text-align:left}
+.pl td:first-child,.pl th:first-child{position:sticky;left:0;background:var(--color-panel);padding-left:0}
+.pl-ch{position:relative;min-height:280px;margin-top:10px}
+.pl-ch text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--ss)}
+.pl-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);color:var(--color-fg);border-radius:6px;padding:6px 9px;font-size:var(--cds-font-size-caption);max-width:190px}
+.pl ul{margin:8px 0 0;padding-left:20px;line-height:1.5}
+</style></head><body><main>
+<div class="pl">
+<header id="top"><h1>Premier League match predictor</h1>
+<p>Forecasts built from <b data-draw="v" data-source="backtest" data-field="matches" data-row="0">—</b> matches since August 2016. Refreshed as results come in.</p><p class="up mut" data-draw="up">—</p></header>
+
+<section class="pl-k" id="headline">
+<div class="pl-card"><b><span data-draw="v" data-source="backtest" data-field="acc" data-row="0">—</span>%</b><p class="mut">of results called correctly in back-tests, across <span data-draw="v" data-source="backtest" data-field="games" data-row="0">—</span> games since 2020-21</p></div>
+<div class="pl-card"><b><span data-draw="v" data-source="backtest" data-field="home" data-row="0">—</span>%</b><p class="mut">is what you'd get by always picking the home side</p></div>
+<div class="pl-card"><b><span data-draw="v" data-source="projection" data-field="title" data-where="team=Arsenal">—</span>%</b><p class="mut">chance of Arsenal winning the title</p></div>
+</section>
+
+<section id="fixtures"><h2>Upcoming games</h2>
+<p class="mut">Chance of each result. The colour bar runs home win, draw, away win.</p>
+<p style="margin-top:10px"><label for="pl-round">Round </label><select id="pl-round" data-draw="rounds"></select></p>
+<div class="pl-key"><span><i class="pl-h"></i>Home win</span><span><i class="pl-d"></i>Draw</span><span><i class="pl-a"></i>Away win</span></div>
+<div class="pl-fx" data-draw="fx" data-source="fixtures"></div></section>
+
+<section class="pl-card" id="picker"><h2>Pick any match</h2><p class="mut">Choose two clubs to see the chances if they played now.</p>
+<div class="pk"><label>Home<select id="pk-h" data-draw="pkh"></select></label><label>Away<select id="pk-a" data-draw="pka"></select></label></div><div data-draw="pk" aria-live="polite"></div></section>
+<section class="pl-card" id="track"><h2>How the live forecasts are doing</h2><p data-draw="trk">—</p><div class="pl-w"><table><thead><tr><th>Match</th><th>Score</th><th>Backed</th><th>Chance</th><th>Right?</th></tr></thead><tbody data-draw="trows"></tbody></table></div></section>
+<section class="pl-card" id="season"><h2>Where each club is likely to finish</h2>
+<p class="mut">The rest of the season played out 20,000 times. The range covers 8 in 10 of those seasons. Swipe the table sideways for more.</p>
+<div class="pl-w"><table data-source="projection" data-row-key="team"><thead><tr><th data-field="team">Club</th><th data-field="pts">Points now</th><th data-field="proj">Projected</th><th data-field="lo">Low</th><th data-field="hi">High</th><th data-field="title">Title %</th><th data-field="top4">Top 4 %</th><th data-field="releg">Relegated %</th></tr></thead><tbody data-draw="proj"></tbody></table></div></section>
+
+<section class="pl-card" id="factors"><h2>Do managers, form and weather improve the forecast?</h2>
+<p>None did in this test. Team strength (goals and shots on target, weighted to recent games) plus home advantage already captures most of what they tell you. Each bar shows how much the forecast error rose when a factor was added; below zero would mean it helped. Whiskers show the margin of error.</p>
+<div class="pl-ch" data-draw="fac" data-source="factors"></div></section>
+
+<section class="pl-two">
+<div class="pl-card" id="bounce"><h2>The new-manager bounce is mostly a rebound</h2>
+<p>Across <b data-draw="v" data-source="backtest" data-field="changes" data-row="0">—</b> mid-season changes, points per game went from <b data-draw="v" data-source="backtest" data-field="before" data-row="0">—</b> in the eight games before to <b data-draw="v" data-source="backtest" data-field="after" data-row="0">—</b> in the new manager's first eight.</p>
+<p style="margin-top:8px">But clubs in a slump (0.9 points a game or worse over eight) recovered to about the same level either way: <b data-draw="v" data-source="backtest" data-field="kept_after" data-row="0">—</b> if they kept their manager, <b data-draw="v" data-source="backtest" data-field="badchg_after" data-row="0">—</b> if they changed. The clubs that changed had started slightly lower.</p></div>
+<div class="pl-card" id="weather"><h2>Weather barely registers</h2>
+<p>Results by how wet the month was near the ground.</p>
+<div class="pl-w"><table data-source="weather" data-row-key="band"><thead><tr><th data-field="band">Month</th><th data-field="goals">Goals a game</th><th data-field="home">Home win %</th><th data-field="draw">Draw %</th><th data-field="away">Away win %</th></tr></thead><tbody data-draw="wx"></tbody></table></div>
+<p class="mut" style="margin-top:8px">Uses monthly rainfall at Heathrow and Sheffield, so it can't rule out an effect from a storm on the day.</p></div>
+</section>
+
+<section class="pl-card" id="managers"><h2>Current managers' Premier League records</h2>
+<p class="mut">Premier League games since August 2016, at any club. Records from other leagues aren't included.</p>
+<div class="pl-w"><table data-source="managers" data-row-key="club"><thead><tr><th data-field="club">Club</th><th class="l" data-field="manager">Manager</th><th data-field="since">Since</th><th data-field="games">Games</th><th data-field="win">Win %</th><th data-field="ppg">Points a game</th><th data-field="hgames">Games here</th><th data-field="hppg">Points a game here</th><th class="l" data-field="before">Earlier clubs</th></tr></thead><tbody data-draw="mgr"></tbody></table></div></section>
+
+<section class="pl-card" id="clubs"><h2>Ten seasons of each current club</h2>
+<p class="mut">Completed Premier League seasons only, 2016-17 to 2025-26. Managers excludes caretakers.</p>
+<div class="pl-w"><table data-source="clubs" data-row-key="club"><thead><tr><th data-field="club">Club</th><th data-field="seasons">Seasons</th><th data-field="ppg">Points a game</th><th data-field="home">At home</th><th data-field="away">Away</th><th data-field="gf">Scored a game</th><th data-field="ga">Conceded a game</th><th data-field="mgrs">Managers</th></tr></thead><tbody data-draw="clubs"></tbody></table></div></section>
+
+<section class="pl-two">
+<div class="pl-card" id="trend"><h2>Home advantage has slipped since 2016</h2>
+<p class="mut">Share of games won by the home and away side. 2020-21 was mostly played without crowds.</p>
+<div class="pl-ch" data-draw="sea" data-source="seasons"></div></div>
+<div class="pl-card" id="calibration"><h2>When it says 65%, how often is it right?</h2>
+<p class="mut">Predicted chance against what happened. Dots on the line are spot on.</p>
+<div class="pl-ch" data-draw="cal" data-source="calibration"></div></div>
+</section>
+
+<section class="pl-card" id="limits"><h2>What the forecasts leave out</h2>
+<ul><li>Injuries, suspensions and line-ups. Check team news before kick-off.</li><li>European and cup games, which add to tiredness. Rest days here count league games only.</li><li>Transfers, including the January window.</li><li>Newly promoted clubs have little top-flight history, so their numbers are the least certain.</li></ul></section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>{
+let DATA;const D_={},dash={data:i=>({status:'ok',data:i==='backtest'?DATA.backtest.map(b=>({...b,matches:DATA.matches})):DATA[i]}),draw(n,f){if(f){D_[n]=f;return}document.querySelectorAll(`[data-draw="${n}"]`).forEach(e=>{try{D_[n](e)}catch(x){console.error(n,x)}})}};
+
+const C1='var(--c1)',C2='var(--c2)';
+document.querySelectorAll('.pl').forEach(e=>{e.style.setProperty('--pl-c1',C1);e.style.setProperty('--pl-c2',C2)});
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+dash.draw('v',e=>{const s=dash.data(e.dataset.source);if(s.status!=='ok'){e.textContent='—';return}
+ const w=e.dataset.where?e.dataset.where.split('='):null;const r=w?s.data.find(d=>String(d[w[0]])===w[1]):s.data[0];const v=r?r[e.dataset.field]:null;
+ e.textContent=v==null?'—':(v>=1000?v.toLocaleString('en-GB'):v)});
+const fail=(e,s)=>{e.replaceChildren();if(s.status==='error')e.append(el('p','mut',"This part couldn't load."));return s.status!=='ok'};
+let round=null;const when=k=>new Date(k+'Z').toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+const dm=k=>new Date(k+'Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
+dash.draw('up',e=>{e.textContent='Last updated '+new Date(DATA.updated).toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})+', using '+DATA.played+' results this season.'});
+dash.draw('rounds',e=>{const g=d3.groups(DATA.fixtures,d=>String(d.gw));if(!g.some(d=>d[0]===round))round=g.length?g[0][0]:null;
+ e.replaceChildren(...g.map(([n,v])=>new Option(`Round ${n}: ${dm(v[0].ko)} to ${dm(v[v.length-1].ko)}`,n)));if(round)e.value=round;e.onchange=()=>{round=e.value;dash.draw('fx')}});
+dash.draw('fx',e=>{const s=dash.data('fixtures');if(fail(e,s))return;
+ s.data.filter(d=>String(d.gw)===round).forEach(d=>{const m=el('div','pl-m');
+  m.append(el('div','s',when(d.ko)+(new Date(d.ko+'Z')<new Date()?' · result to come':'')));const t=el('div','t');t.append(el('span','',d.home),el('span','',d.away));m.append(t);
+  const b=el('div','pl-bar');b.setAttribute('role','img');b.setAttribute('aria-label',`${d.home} win ${d.h}%, draw ${d.d}%, ${d.away} win ${d.a}%`);
+  [['pl-h',d.h],['pl-d',d.d],['pl-a',d.a]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});m.append(b);
+  const n=el('div','pl-n');n.append(el('span','',d.h+'%'),el('span','',d.d+'% draw'),el('span','',d.a+'%'));m.append(n);
+  m.append(el('div','s',`Most likely score ${d.score} · over 2.5 goals ${d.over25}%`));
+  e.append(m)})});
+const tab=(name,id,key,cols)=>dash.draw(name,e=>{const s=dash.data(id);e.replaceChildren();if(s.status!=='ok')return;
+ s.data.forEach(r=>{const tr=el('tr');tr.dataset.key=encodeURIComponent(r[key]);cols.forEach(([k,f,l])=>tr.append(el('td',l?'l':'',r[k]==null?'–':f?f(r[k]):r[k])));e.append(tr)})});
+const f2=v=>(+v).toFixed(2),p1=v=>v===0?'<0.1':v;
+tab('proj','projection','team',[['team'],['pts'],['proj'],['lo'],['hi'],['title',p1],['top4',p1],['releg',p1]]);
+tab('mgr','managers','club',[['club'],['manager',null,1],['since'],['games'],['win'],['ppg',f2],['hgames'],['hppg',f2],['before',null,1]]);
+tab('clubs','clubs','club',[['club'],['seasons'],['ppg',f2],['home',f2],['away',f2],['gf',f2],['ga',f2],['mgrs']]);
+tab('wx','weather','band',[['band'],['goals',f2],['home'],['draw'],['away']]);
+function base(e,H,label){const W=Math.max(260,e.clientWidth);const svg=d3.select(e).append('svg').attr('width',W).attr('height',H).attr('role','img').attr('aria-label',label);
+ const tip=el('div','pl-tip');tip.hidden=true;e.append(tip);
+ const show=(x,y,t)=>{tip.textContent=t;tip.hidden=false;tip.style.left=Math.max(0,Math.min(x+10,W-tip.offsetWidth-4))+'px';tip.style.top=Math.max(0,y-tip.offsetHeight-8)+'px'};
+ return{W,svg,show,hide:()=>{tip.hidden=true}}}
+dash.draw('fac',e=>{const s=dash.data('factors');if(fail(e,s))return;const D=s.data,rh=30,H=D.length*rh+40,{W,svg,show,hide}=base(e,H,'Change in forecast error for each added factor; all are above zero');
+ const L=158,x=d3.scaleLinear([-0.3,1.25],[L,W-14]);
+ [0,.5,1].forEach(t=>{svg.append('line').attr('x1',x(t)).attr('x2',x(t)).attr('y1',4).attr('y2',H-34).style('stroke',t?'var(--cds-chart-grid)':'var(--cds-chart-reference)');svg.append('text').attr('x',x(t)).attr('y',H-18).attr('text-anchor','middle').text(t?'+'+t+'%':'0')});
+ svg.append('text').attr('x',W-14).attr('y',H-2).attr('text-anchor','end').text('change in error');
+ D.forEach((d,i)=>{const y=i*rh+18;svg.append('text').attr('x',0).attr('y',y+4).text(d.factor);
+  svg.append('rect').attr('x',x(0)).attr('y',y-7).attr('width',Math.max(1,x(d.change)-x(0))).attr('height',14).attr('rx',2).style('fill',C1);
+  svg.append('line').attr('x1',x(d.change-d.margin)).attr('x2',x(d.change+d.margin)).attr('y1',y).attr('y2',y).style('stroke','var(--color-fg-muted)').style('stroke-width',1.5);
+  svg.append('rect').attr('x',0).attr('y',y-15).attr('width',W).attr('height',rh).style('fill','transparent').on('pointerenter pointerdown',()=>show(x(d.change),y,`${d.factor}: +${d.change}% (±${d.margin})`)).on('pointerleave',hide)})});
+dash.draw('sea',e=>{const s=dash.data('seasons');if(fail(e,s))return;const D=s.data,H=280,{W,svg,show,hide}=base(e,H,'Home and away win share by season');
+ const x=d3.scalePoint(D.map(d=>d.season),[36,W-78]),y=d3.scaleLinear([20,55],[H-34,12]);
+ [20,30,40,50].forEach(t=>{svg.append('line').attr('x1',36).attr('x2',W-78).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');svg.append('text').attr('x',0).attr('y',y(t)+4).text(t+'%')});
+ D.forEach((d,i)=>{if(i%(W<460?5:2)===0)svg.append('text').attr('x',x(d.season)).attr('y',H-10).attr('text-anchor',i?'middle':'start').text(d.season)});
+ [['home',C1,'Home'],['away',C2,'Away']].forEach(([k,c,n])=>{svg.append('path').attr('d',d3.line(d=>x(d.season),d=>y(d[k]))(D)).style('fill','none').style('stroke',c).style('stroke-width',2.5);
+  D.forEach(d=>svg.append('circle').attr('cx',x(d.season)).attr('cy',y(d[k])).attr('r',3.5).style('fill',c));
+  const z=D[D.length-1];svg.append('text').attr('x',W-70).attr('y',y(z[k])+4).text(`${n} ${z[k]}%`)});
+ const st=x.step();D.forEach(d=>svg.append('rect').attr('x',x(d.season)-st/2).attr('y',0).attr('width',st).attr('height',H).style('fill','transparent').on('pointerenter pointerdown',()=>show(x(d.season),y(d.home),`${d.season}: home ${d.home}%, draw ${d.draw}%, away ${d.away}%, ${d.goals} goals a game`)).on('pointerleave',hide))});
+dash.draw('cal',e=>{const s=dash.data('calibration');if(fail(e,s))return;const D=s.data,H=280,{W,svg,show,hide}=base(e,H,'Predicted chance against actual frequency, close to the diagonal');
+ const x=d3.scaleLinear([0,100],[40,W-14]),y=d3.scaleLinear([0,100],[H-42,10]);
+ [0,25,50,75,100].forEach(t=>{svg.append('line').attr('x1',40).attr('x2',W-14).attr('y1',y(t)).attr('y2',y(t)).style('stroke','var(--cds-chart-grid)');svg.append('text').attr('x',0).attr('y',y(t)+4).text(t+'%');if(t<100)svg.append('text').attr('x',x(t)).attr('y',H-24).attr('text-anchor','middle').text(t+'%')});
+ svg.append('text').attr('x',W-14).attr('y',H-5).attr('text-anchor','end').text('predicted chance');
+ svg.append('line').attr('x1',x(0)).attr('y1',y(0)).attr('x2',x(100)).attr('y2',y(100)).style('stroke','var(--cds-chart-reference)').style('stroke-dasharray','4 4');
+ D.forEach(d=>{svg.append('circle').attr('cx',x(d.pred)).attr('cy',y(d.actual)).attr('r',5.5).style('fill',C1);svg.append('circle').attr('cx',x(d.pred)).attr('cy',y(d.actual)).attr('r',18).style('fill','transparent').on('pointerenter pointerdown',()=>show(x(d.pred),y(d.actual),`Predicted ${d.pred}%, happened ${d.actual}% (${d.n.toLocaleString('en-GB')} forecasts)`)).on('pointerleave',hide)})});
+
+const poi=(l,n)=>{let p=Math.exp(-l),o=[p];for(let i=1;i<n;i++)o.push(p*=l/i);return o};
+function calc(h,a){const R=DATA.ratings,lh=Math.exp(R.base+R.home+R.att[h]+R.dfn[a]),la=Math.exp(R.base+R.att[a]+R.dfn[h]),x=poi(lh,11),y=poi(la,11);let H=0,D=0,A=0,T=0,best=0,sc='';
+ x.forEach((p,i)=>y.forEach((q,j)=>{let v=p*q;if(!i&&!j)v*=1-lh*la*R.rho;else if(!i&&j===1)v*=1+lh*R.rho;else if(i===1&&!j)v*=1+la*R.rho;else if(i===1&&j===1)v*=1-R.rho;T+=v;if(i>j)H+=v;else if(i===j)D+=v;else A+=v;if(v>best){best=v;sc=i+'-'+j}}));
+ const p=Math.round(100*H/T),q=Math.round(100*A/T);return{h:p,a:q,d:100-p-q,sc,lh,la}}
+let ph='Arsenal',pa='Man City';
+[['pkh',()=>ph,v=>ph=v],['pka',()=>pa,v=>pa=v]].forEach(([n,g,s])=>dash.draw(n,e=>{e.replaceChildren(...Object.keys(DATA.ratings.att).sort().map(t=>new Option(t)));e.value=g();e.onchange=()=>{s(e.value);dash.draw('pk')}}));
+dash.draw('pk',e=>{e.replaceChildren();if(ph===pa){e.append(el('p','mut','Choose two different clubs.'));return}const r=calc(ph,pa);
+ const n=el('div','pk-n');n.append(el('span','',ph),el('span','',pa));const b=el('div','pl-bar');b.setAttribute('aria-hidden','true');[['pl-h',r.h],['pl-d',r.d],['pl-a',r.a]].forEach(([c,v])=>{const x=el('div',c);x.style.width=v+'%';b.append(x)});
+ const m=el('div','pl-n');m.append(el('span','',r.h+'% home win'),el('span','',r.d+'% draw'),el('span','',r.a+'% away win'));e.append(n,b,m,el('p','mut',`Most likely score ${r.sc}. Average goals ${r.lh.toFixed(1)} to ${r.la.toFixed(1)}.`))});
+const T=()=>DATA.track||[];
+dash.draw('trk',e=>{const t=T(),w=t.filter(x=>x.right).length;e.textContent=t.length?`${w} of ${t.length} results called correctly since 26 December 2026. Latest games first.`:'Results will be scored here as games finish, starting with Hull v Liverpool on Boxing Day.'});
+dash.draw('trows',e=>{e.closest('table').hidden=!T().length;e.replaceChildren(...[...T()].reverse().slice(0,20).map(x=>{const r=el('tr');const pk={h:x.home,a:x.away,d:'Draw'}[x.pick];[x.home+' v '+x.away,x.result,pk,x[x.pick]+'%',x.right?'Yes':'No'].forEach(v=>r.append(el('td','',v)));return r}))});
+
+const all=()=>Object.keys(D_).forEach(n=>dash.draw(n));
+fetch('data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{DATA=d;all();let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;all()}})}).catch(()=>document.querySelectorAll('[data-draw="up"]').forEach(e=>e.textContent="The forecasts couldn't load. Refresh the page to try again."));
+}</script></body></html>
