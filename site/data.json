@@ -1163,7 +1163,7 @@
 0
 ]
 ],
-"updated": "2026-12-26T21:43:52Z",
+"updated": "2026-12-26T21:48:13Z",
 "service": "ok (380 fixtures, 166 results)",
 "live": [
 {
@@ -5182,6 +5182,11 @@
 {
 "ko": "2026-12-27T14:00:00",
 "gw": 17,
+"season": [
+27,
+21,
+52
+],
 "home": "Coventry",
 "away": "Chelsea",
 "h": 22,
@@ -5203,6 +5208,11 @@
 {
 "ko": "2026-12-27T16:30:00",
 "gw": 17,
+"season": [
+39,
+25,
+36
+],
 "home": "Man United",
 "away": "Nott'm Forest",
 "h": 44,
@@ -5224,6 +5234,11 @@
 {
 "ko": "2026-12-27T19:00:00",
 "gw": 17,
+"season": [
+15,
+20,
+65
+],
 "home": "Crystal Palace",
 "away": "Arsenal",
 "h": 16,
@@ -5245,6 +5260,11 @@
 {
 "ko": "2026-12-29T19:30:00",
 "gw": 18,
+"season": [
+34,
+31,
+35
+],
 "home": "Hull",
 "away": "Leeds",
 "h": 38,
@@ -5266,6 +5286,11 @@
 {
 "ko": "2026-12-29T19:30:00",
 "gw": 18,
+"season": [
+25,
+28,
+47
+],
 "home": "Tottenham",
 "away": "Brighton",
 "h": 29,
@@ -5287,6 +5312,11 @@
 {
 "ko": "2026-12-29T20:15:00",
 "gw": 18,
+"season": [
+29,
+26,
+45
+],
 "home": "Everton",
 "away": "Man City",
 "h": 23,
@@ -5308,6 +5338,11 @@
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
+"season": [
+28,
+25,
+47
+],
 "home": "Coventry",
 "away": "Brentford",
 "h": 22,
@@ -5329,6 +5364,11 @@
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
+"season": [
+23,
+22,
+55
+],
 "home": "Crystal Palace",
 "away": "Bournemouth",
 "h": 31,
@@ -5350,6 +5390,11 @@
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
+"season": [
+39,
+29,
+32
+],
 "home": "Newcastle",
 "away": "Nott'm Forest",
 "h": 46,
@@ -5371,6 +5416,11 @@
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
+"season": [
+46,
+25,
+29
+],
 "home": "Man United",
 "away": "Sunderland",
 "h": 49,
@@ -5392,6 +5442,11 @@
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
+"season": [
+21,
+26,
+53
+],
 "home": "Fulham",
 "away": "Arsenal",
 "h": 18,
@@ -5413,6 +5468,11 @@
 {
 "ko": "2026-12-30T20:15:00",
 "gw": 18,
+"season": [
+38,
+27,
+35
+],
 "home": "Aston Villa",
 "away": "Liverpool",
 "h": 37,
@@ -5434,6 +5494,11 @@
 {
 "ko": "2026-12-30T20:15:00",
 "gw": 18,
+"season": [
+25,
+22,
+53
+],
 "home": "Ipswich",
 "away": "Chelsea",
 "h": 20,
@@ -5455,6 +5520,11 @@
 {
 "ko": "2027-01-01T20:00:00",
 "gw": 19,
+"season": [
+48,
+29,
+23
+],
 "home": "Leeds",
 "away": "Everton",
 "h": 47,
@@ -5476,6 +5546,11 @@
 {
 "ko": "2027-01-02T12:30:00",
 "gw": 19,
+"season": [
+74,
+16,
+10
+],
 "home": "Brighton",
 "away": "Man United",
 "h": 58,
@@ -5497,6 +5572,11 @@
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
+"season": [
+74,
+17,
+9
+],
 "home": "Arsenal",
 "away": "Ipswich",
 "h": 82,
@@ -5518,6 +5598,11 @@
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
+"season": [
+48,
+29,
+23
+],
 "home": "Nott'm Forest",
 "away": "Fulham",
 "h": 45,
@@ -5539,6 +5624,11 @@
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
+"season": [
+65,
+19,
+16
+],
 "home": "Brentford",
 "away": "Crystal Palace",
 "h": 57,
@@ -5560,6 +5650,11 @@
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
+"season": [
+67,
+20,
+13
+],
 "home": "Liverpool",
 "away": "Coventry",
 "h": 74,
@@ -5581,6 +5676,11 @@
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
+"season": [
+38,
+30,
+32
+],
 "home": "Sunderland",
 "away": "Hull",
 "h": 33,
@@ -5602,6 +5702,11 @@
 {
 "ko": "2027-01-02T17:30:00",
 "gw": 19,
+"season": [
+45,
+26,
+29
+],
 "home": "Bournemouth",
 "away": "Aston Villa",
 "h": 41,
@@ -5623,6 +5728,11 @@
 {
 "ko": "2027-01-03T14:00:00",
 "gw": 19,
+"season": [
+52,
+22,
+26
+],
 "home": "Chelsea",
 "away": "Newcastle",
 "h": 46,
@@ -5644,6 +5754,11 @@
 {
 "ko": "2027-01-03T16:30:00",
 "gw": 19,
+"season": [
+48,
+27,
+25
+],
 "home": "Man City",
 "away": "Tottenham",
 "h": 60,
@@ -5665,6 +5780,11 @@
 {
 "ko": "2027-01-05T19:30:00",
 "gw": 20,
+"season": [
+44,
+29,
+27
+],
 "home": "Nott'm Forest",
 "away": "Hull",
 "h": 38,
@@ -5686,6 +5806,11 @@
 {
 "ko": "2027-01-05T19:30:00",
 "gw": 20,
+"season": [
+59,
+23,
+18
+],
 "home": "Brighton",
 "away": "Bournemouth",
 "h": 53,
@@ -5707,6 +5832,11 @@
 {
 "ko": "2027-01-05T19:30:00",
 "gw": 20,
+"season": [
+57,
+24,
+19
+],
 "home": "Arsenal",
 "away": "Brentford",
 "h": 60,
@@ -5728,6 +5858,11 @@
 {
 "ko": "2027-01-05T19:30:00",
 "gw": 20,
+"season": [
+34,
+27,
+39
+],
 "home": "Everton",
 "away": "Aston Villa",
 "h": 33,
@@ -5749,6 +5884,11 @@
 {
 "ko": "2027-01-05T20:15:00",
 "gw": 20,
+"season": [
+27,
+29,
+44
+],
 "home": "Sunderland",
 "away": "Liverpool",
 "h": 26,
@@ -5770,6 +5910,11 @@
 {
 "ko": "2027-01-06T19:30:00",
 "gw": 20,
+"season": [
+25,
+20,
+55
+],
 "home": "Crystal Palace",
 "away": "Chelsea",
 "h": 30,
@@ -5791,6 +5936,11 @@
 {
 "ko": "2027-01-06T19:30:00",
 "gw": 20,
+"season": [
+31,
+30,
+39
+],
 "home": "Fulham",
 "away": "Tottenham",
 "h": 36,
@@ -5812,6 +5962,11 @@
 {
 "ko": "2027-01-06T19:30:00",
 "gw": 20,
+"season": [
+42,
+25,
+33
+],
 "home": "Ipswich",
 "away": "Coventry",
 "h": 41,
@@ -5833,6 +5988,11 @@
 {
 "ko": "2027-01-06T20:15:00",
 "gw": 20,
+"season": [
+36,
+29,
+35
+],
 "home": "Leeds",
 "away": "Man City",
 "h": 29,
@@ -5854,6 +6014,11 @@
 {
 "ko": "2027-01-07T20:00:00",
 "gw": 20,
+"season": [
+42,
+24,
+34
+],
 "home": "Man United",
 "away": "Newcastle",
 "h": 41,
@@ -5875,6 +6040,11 @@
 {
 "ko": "2027-01-16T12:30:00",
 "gw": 21,
+"season": [
+35,
+26,
+39
+],
 "home": "Coventry",
 "away": "Everton",
 "h": 29,
@@ -5896,6 +6066,11 @@
 {
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
+"season": [
+49,
+26,
+25
+],
 "home": "Newcastle",
 "away": "Fulham",
 "h": 51,
@@ -5917,6 +6092,11 @@
 {
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
+"season": [
+55,
+23,
+22
+],
 "home": "Chelsea",
 "away": "Sunderland",
 "h": 54,
@@ -5938,6 +6118,11 @@
 {
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
+"season": [
+24,
+27,
+49
+],
 "home": "Hull",
 "away": "Arsenal",
 "h": 22,
@@ -5959,6 +6144,11 @@
 {
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
+"season": [
+51,
+27,
+22
+],
 "home": "Man City",
 "away": "Nott'm Forest",
 "h": 60,
@@ -5980,6 +6170,11 @@
 {
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
+"season": [
+71,
+17,
+12
+],
 "home": "Liverpool",
 "away": "Crystal Palace",
 "h": 64,
@@ -6001,6 +6196,11 @@
 {
 "ko": "2027-01-16T17:30:00",
 "gw": 21,
+"season": [
+56,
+21,
+23
+],
 "home": "Aston Villa",
 "away": "Man United",
 "h": 50,
@@ -6022,6 +6222,11 @@
 {
 "ko": "2027-01-17T14:00:00",
 "gw": 21,
+"season": [
+66,
+20,
+14
+],
 "home": "Bournemouth",
 "away": "Ipswich",
 "h": 67,
@@ -6043,6 +6248,11 @@
 {
 "ko": "2027-01-17T16:30:00",
 "gw": 21,
+"season": [
+39,
+32,
+29
+],
 "home": "Tottenham",
 "away": "Leeds",
 "h": 37,
@@ -6064,6 +6274,11 @@
 {
 "ko": "2027-01-18T20:00:00",
 "gw": 21,
+"season": [
+24,
+26,
+50
+],
 "home": "Brentford",
 "away": "Brighton",
 "h": 33,
@@ -6085,6 +6300,11 @@
 {
 "ko": "2027-01-23T15:00:00",
 "gw": 22,
+"season": [
+31,
+27,
+42
+],
 "home": "Ipswich",
 "away": "Hull",
 "h": 22,
@@ -6660,6 +6880,218 @@
 "right": false
 }
 ],
+"compare": [
+{
+"club": "Brighton",
+"main": 1.73,
+"mrank": 3,
+"season": 2.01,
+"srank": 1,
+"diff": 0.28
+},
+{
+"club": "Ipswich",
+"main": 0.77,
+"mrank": 20,
+"season": 0.92,
+"srank": 19,
+"diff": 0.15
+},
+{
+"club": "Coventry",
+"main": 0.82,
+"mrank": 19,
+"season": 0.96,
+"srank": 18,
+"diff": 0.14
+},
+{
+"club": "Tottenham",
+"main": 1.32,
+"mrank": 13,
+"season": 1.45,
+"srank": 8,
+"diff": 0.13
+},
+{
+"club": "Bournemouth",
+"main": 1.43,
+"mrank": 8,
+"season": 1.55,
+"srank": 5,
+"diff": 0.12
+},
+{
+"club": "Nott'm Forest",
+"main": 1.31,
+"mrank": 14,
+"season": 1.36,
+"srank": 11,
+"diff": 0.05
+},
+{
+"club": "Leeds",
+"main": 1.41,
+"mrank": 10,
+"season": 1.45,
+"srank": 9,
+"diff": 0.04
+},
+{
+"club": "Sunderland",
+"main": 1.15,
+"mrank": 17,
+"season": 1.17,
+"srank": 16,
+"diff": 0.02
+},
+{
+"club": "Chelsea",
+"main": 1.49,
+"mrank": 6,
+"season": 1.5,
+"srank": 6,
+"diff": 0.01
+},
+{
+"club": "Everton",
+"main": 1.21,
+"mrank": 15,
+"season": 1.21,
+"srank": 15,
+"diff": 0.01
+},
+{
+"club": "Aston Villa",
+"main": 1.5,
+"mrank": 5,
+"season": 1.49,
+"srank": 7,
+"diff": -0.01
+},
+{
+"club": "Brentford",
+"main": 1.46,
+"mrank": 7,
+"season": 1.43,
+"srank": 10,
+"diff": -0.03
+},
+{
+"club": "Fulham",
+"main": 1.18,
+"mrank": 16,
+"season": 1.14,
+"srank": 17,
+"diff": -0.04
+},
+{
+"club": "Liverpool",
+"main": 1.67,
+"mrank": 4,
+"season": 1.62,
+"srank": 4,
+"diff": -0.04
+},
+{
+"club": "Hull",
+"main": 1.37,
+"mrank": 11,
+"season": 1.26,
+"srank": 13,
+"diff": -0.1
+},
+{
+"club": "Newcastle",
+"main": 1.42,
+"mrank": 9,
+"season": 1.31,
+"srank": 12,
+"diff": -0.11
+},
+{
+"club": "Man United",
+"main": 1.35,
+"mrank": 12,
+"season": 1.23,
+"srank": 14,
+"diff": -0.12
+},
+{
+"club": "Arsenal",
+"main": 1.97,
+"mrank": 1,
+"season": 1.84,
+"srank": 2,
+"diff": -0.14
+},
+{
+"club": "Crystal Palace",
+"main": 1.09,
+"mrank": 18,
+"season": 0.9,
+"srank": 20,
+"diff": -0.19
+},
+{
+"club": "Man City",
+"main": 1.86,
+"mrank": 2,
+"season": 1.67,
+"srank": 3,
+"diff": -0.19
+}
+],
+"season_share": 38,
+"ratings2": {
+"base": 0.2045,
+"home": 0.2007,
+"rho": -0.05,
+"att": {
+"Arsenal": 0.1921,
+"Aston Villa": 0.1038,
+"Bournemouth": 0.0739,
+"Brentford": 0.0344,
+"Brighton": 0.3129,
+"Chelsea": 0.2892,
+"Coventry": -0.1576,
+"Crystal Palace": -0.0585,
+"Everton": -0.1326,
+"Fulham": -0.1688,
+"Hull": -0.1043,
+"Ipswich": -0.2165,
+"Leeds": -0.1243,
+"Liverpool": 0.1075,
+"Man City": 0.2075,
+"Man United": 0.143,
+"Newcastle": -0.0193,
+"Nott'm Forest": -0.147,
+"Sunderland": -0.24,
+"Tottenham": -0.0952
+},
+"dfn": {
+"Arsenal": -0.3138,
+"Aston Villa": -0.0144,
+"Bournemouth": -0.1087,
+"Brentford": -0.0226,
+"Brighton": -0.3819,
+"Chelsea": 0.1914,
+"Coventry": 0.2848,
+"Crystal Palace": 0.4312,
+"Everton": 0.0413,
+"Fulham": 0.0838,
+"Hull": 0.0134,
+"Ipswich": 0.2793,
+"Leeds": -0.2252,
+"Liverpool": -0.1588,
+"Man City": -0.0834,
+"Man United": 0.2966,
+"Newcastle": 0.0457,
+"Nott'm Forest": -0.1454,
+"Sunderland": -0.0202,
+"Tottenham": -0.1931
+}
+},
 "ratings": {
 "base": 0.2316,
 "home": 0.179,
