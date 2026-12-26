@@ -30,7 +30,7 @@ q=pd.DataFrame(dict(season=CUR,date=p.kickoff_time.astype(str).str[:10],home=p.h
 WORD={'arsenal':'Arsenal','villa':'Aston Villa','bournemouth':'Bournemouth','brentford':'Brentford','brighton':'Brighton','chelsea':'Chelsea','coventry':'Coventry','crystal':'Crystal Palace','everton':'Everton','fulham':'Fulham','hull':'Hull','ipswich':'Ipswich','leeds':'Leeds','liverpool':'Liverpool','manchester city':'Man City','manchester united':'Man United','newcastle':'Newcastle','nottingham':"Nott'm Forest",'sunderland':'Sunderland','tottenham':'Tottenham'}
 def club(n):
     n=unicodedata.normalize('NFKD',n or '').lower();return next((v for k,v in WORD.items() if k in n),None)
-service='no key';api=[];key=os.environ.get('FOOTBALL_DATA_KEY','').strip()
+service='no key';live=[];api=[];key=os.environ.get('FOOTBALL_DATA_KEY','').strip()
 if key:
     try:
         rq=urllib.request.Request('https://api.football-data.org/v4/competitions/PL/matches?season=2026',headers={'X-Auth-Token':key})
@@ -39,6 +39,8 @@ if key:
             a,z=club(x['homeTeam'].get('name')),club(x['awayTeam'].get('name'))
             if not a or not z:continue
             ko[(a,z)]=x['utcDate'].rstrip('Z');ft=(x.get('score') or {}).get('fullTime') or {}
+            if x['status'] in('IN_PLAY','PAUSED','LIVE','SUSPENDED'): # late on the free plan, so the page shows when it was checked
+                live.append(dict(home=a,away=z,h=ft.get('home'),a=ft.get('away'),half=x['status']=='PAUSED'))
             if x['status'] in('FINISHED','AWARDED') and ft.get('home') is not None and ft.get('away') is not None:api.append(dict(season=CUR,date=x['utcDate'][:10],home=a,away=z,hg=ft['home'],ag=ft['away']))
         c['kickoff_time']=[ko.get((a,z),v) for a,z,v in zip(c.home,c.away,c.kickoff_time)];service=f'ok ({len(ko)} fixtures, {len(api)} results)'
     except urllib.error.HTTPError as x:service=f'refused (HTTP {x.code})'
@@ -164,16 +166,16 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
 print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
-skip=('updated','service','news');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
+skip=('updated','service','news','live');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
 print('team news:',news,'| scores service:',service,'| anything new:',not same)
 # keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
 hrs=[(dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)-now).total_seconds()/3600 for f in fx]
-watch=any(-5<h_<2 for h_ in hrs);print('keep watching:',watch)
-if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\n")
+watch=any(-5<h_<2 for h_ in hrs);on=any(-2.5<h_<0 for h_ in hrs);print('keep watching:',watch,'| live:',live)
+if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\nwait={300 if on else 900}\n")
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")

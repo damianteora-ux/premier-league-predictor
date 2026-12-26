@@ -19,6 +19,7 @@ jobs:
       cancel-in-progress: false
     outputs:
       watch: ${{ steps.model.outputs.watch }}
+      wait: ${{ steps.model.outputs.wait }}
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -59,7 +60,7 @@ jobs:
     permissions:
       actions: write
     steps:
-      - run: sleep 900
+      - run: sleep ${{ needs.update.outputs.wait }}
       - run: gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main
         env:
           GH_TOKEN: ${{ github.token }}
