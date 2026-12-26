@@ -1163,8 +1163,17 @@
 0
 ]
 ],
-"updated": "2026-12-26T20:38:50Z",
-"service": "ok (380 fixtures, 160 results)",
+"updated": "2026-12-26T20:44:39Z",
+"service": "ok (380 fixtures, 166 results)",
+"live": [
+{
+"home": "Newcastle",
+"away": "Man City",
+"h": 0,
+"a": 1,
+"half": false
+}
+],
 "news": "ok",
 "squads": {
 "Arsenal": {
