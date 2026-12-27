@@ -138,7 +138,7 @@ dash.draw('fx',e=>{const s=dash.data('fixtures');if(fail(e,s))return;
   m.append(parts(d));
   m.append(el('div','s',`Most likely score ${d.score} · over 2.5 goals ${d.over25}%`));
   const lv=(DATA.live||[]).find(x=>x.home===d.home&&x.away===d.away);
-  if(lv&&lv.h!=null)m.append(el('div','lv',`Latest score ${lv.h}–${lv.a}${lv.half?' (half-time)':''} · checked ${new Date(DATA.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})}, may be behind`));
+  if(lv&&lv.h!=null)m.append(el('div','lv',`Latest score ${lv.h}–${lv.a}${lv.half?' (half-time)':''} · checked ${new Date(lv.at||DATA.updated).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})}, may be behind`));
   if(DATA.scorer_power){const r=calc(d.home,d.away),L=[...scorers(d.home,r.lh,3),...scorers(d.away,r.la,3)].sort((x,y)=>y.v-x.v).slice(0,3);if(L.length){const q=el('div','sc');q.append(el('b','','Most likely scorers: '),document.createTextNode(L.map(x=>`${who(x)} ${pc(x.v)}`).join(', ')));m.append(q)}}
   if(d.range)m.append(el('div','s',`Likely range: ${d.home} ${d.range[0]}–${d.range[1]}%, ${d.away} ${d.range[2]}–${d.range[3]}%`));
   if(d.rest&&d.rest[0]!=null&&d.rest[1]!=null)m.append(el('div','s',`Days since last game: ${d.home} ${d.rest[0]}, ${d.away} ${d.rest[1]}`));

@@ -220,7 +220,15 @@ for a in cl:
     M.append(dict(club=a,manager=AC.get(z.mgr,z.mgr)+(' (interim)' if z.care else ''),since=z.a.strftime('%b %Y'),games=len(d),win=int(round((d.pt==3).mean()*100)) if len(d) else None,ppg=f(d),hgames=len(o),hppg=f(o),before=', '.join(q for q in d.club.unique() if q!=a) or '–'))
 M.sort(key=lambda x:-(x.get('ppg') or 0))
 Y=[dict(season=f'20{a[:2]}-{a[2:]}',home=int(round((d.hg>d.ag).mean()*100)),draw=int(round((d.hg==d.ag).mean()*100)),away=int(round((d.hg<d.ag).mean()*100)),goals=round(float((d.hg+d.ag).mean()),2)) for a,d in m.groupby('season')]
-out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,bookies=bookies,live=[v for v in live if (v['home'],v['away']) not in done],news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+# scores during games: if the service goes quiet or sends old data, keep the last score seen
+stamp=now.strftime('%Y-%m-%dT%H:%M:%SZ');was={(v['home'],v['away']):v for v in old.get('live',[]) if v.get('h') is not None};new_={(v['home'],v['away']):v for v in live if v.get('h') is not None};shown=[]
+for f in fx:
+    z=(f['home'],f['away']);h_=(now-dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)).total_seconds()/3600
+    if not 0<h_<5:continue
+    a,b_=new_.get(z),was.get(z)
+    if a:shown.append({**a,'at':stamp})
+    elif b_:shown.append({**b_,'half':False,'at':b_.get('at',old.get('updated'))})
+out=dict(results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,bookies=bookies,live=shown,news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
