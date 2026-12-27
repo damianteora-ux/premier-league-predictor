@@ -4,8 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '11 7 * * *'
-    - cron: '8,23,38,53 11-23 * * *'
+    - cron: '7,27,47 * * * *'
 permissions:
   contents: write
   pages: write
@@ -48,12 +47,12 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
   # GitHub's timer can be hours late, so on match days each run books the next one itself.
-  # It stops once every result is in. A newer run replaces an older one that is still waiting.
+  # It also waits for the next game if that's within a day, and stops when there isn't one. A newer run replaces an older one that is still waiting.
   again:
     needs: update
     if: needs.update.outputs.watch == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 330
     concurrency:
       group: again
       cancel-in-progress: true
