@@ -1184,8 +1184,8 @@
 0
 ]
 ],
-"updated": "2026-12-27T19:54:47Z",
-"service": "ok (380 fixtures, 167 results)",
+"updated": "2026-12-27T20:06:53Z",
+"service": "ok (380 fixtures, 169 results)",
 "bookies": "ok (10 games)",
 "live": [
 {
@@ -1194,7 +1194,7 @@
 "h": 0,
 "a": 0,
 "half": false,
-"at": "2026-12-27T19:31:08Z"
+"at": "2026-12-27T20:06:53Z"
 }
 ],
 "news": "ok",
