@@ -2,17 +2,28 @@
 Run from the project folder: python3 model/update.py
 managers.csv: name|club|from|until ('*' = caretaker, 'present' = current). extra.csv: results to add by hand.
 FOOTBALL_DATA_KEY (optional environment variable) adds quicker results from football-data.org."""
-import unicodedata
+import unicodedata,hashlib,time,random
 from concurrent.futures import ThreadPoolExecutor
 import pandas as pd,numpy as np,json,os,io,datetime as dt,urllib.request,urllib.error,urllib.parse,sys,warnings
 from scipy.stats import poisson
 warnings.filterwarnings('ignore')
 CUR='2627';SE=['1617','1718','1819','1920','2021','2122','2223','2324','2425','2526',CUR]
 G='https://raw.githubusercontent.com/';F=G+'olbauday/FPL-Core-Insights/main/data/2026-2027/'
+# The source refreshes twice a day, so copies are kept for 2 hours. If it's busy: wait and retry, then use the last good copy.
+CACHE='cache';os.makedirs(CACHE,exist_ok=True);fell_back=[]
 def get(u):
-    for k in range(3):
-        try:return pd.read_csv(io.BytesIO(urllib.request.urlopen(u,timeout=40).read()))
+    f=os.path.join(CACHE,hashlib.md5(u.encode()).hexdigest()+'.csv')
+    if os.path.exists(f) and time.time()-os.path.getmtime(f)<7200:
+        try:return pd.read_csv(f)
+        except Exception:pass
+    for w_ in(0,2,5,10,20):
+        time.sleep(w_*(1+random.random()))
+        try:
+            raw=urllib.request.urlopen(u,timeout=40).read();d=pd.read_csv(io.BytesIO(raw))
+            with open(f,'wb') as o_:o_.write(raw)
+            return d
         except Exception as e:err=e
+    if os.path.exists(f):fell_back.append(u);return pd.read_csv(f)
     raise SystemExit(f'Could not download {u}: {err}')
 # --- load results
 h=pd.read_csv('model/history.csv',dtype={'season':str})
@@ -21,7 +32,7 @@ nm={c:fix.get(n,n) for c,n in zip(t.code,t.name)}
 KEEP=('match_id','tournament','kickoff_time','home_team','away_team','home_score','away_score','finished','home_shots_on_target','away_shots_on_target','home_expected_goals_xg','away_expected_goals_xg')
 def gw(z):
     x=get(F+urllib.parse.quote(f'By Gameweek/GW{z[0]}/{z[1]}.csv'));return x[[a for a in KEEP if a in x]].assign(gw=z[0])
-with ThreadPoolExecutor(6) as ex:c=list(ex.map(gw,[(g,k) for g in range(1,39) for k in('matches','fixtures')]))
+with ThreadPoolExecutor(3) as ex:c=list(ex.map(gw,[(g,k) for g in range(1,39) for k in('matches','fixtures')]))
 c=pd.concat(c);every=c.drop_duplicates('match_id')[['kickoff_time','home_team','away_team','tournament']];c=c[c.tournament=='prem'];c['home']=c.home_team.map(nm);c['away']=c.away_team.map(nm);c=c.dropna(subset=['home','away'])
 c['fin']=(c.finished.astype(str)=='True').astype(int);c=c.sort_values('fin',ascending=False,kind='stable').drop_duplicates(['home','away'])
 p=c[c.fin==1]
@@ -216,10 +227,10 @@ print('results this season',len(done),'was',old.get('played'));print('table',[(a
 print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
 skip=('updated','service','news','live','bookies');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
-print('odds:',bookies,'| team news:',news,'| scores service:',service,'| anything new:',not same)
+print('files from the last good copy:',len(fell_back));print('odds:',bookies,'| team news:',news,'| scores service:',service,'| anything new:',not same)
 # keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
 hrs=[(dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)-now).total_seconds()/3600 for f in fx]
-soon=min([h_ for h_ in hrs if h_>=2],default=99);busy=any(-5<h_<2 for h_ in hrs);watch=busy or soon<24 # a game within a day: wait for it, checking in at least every 5 hours
+soon=min([h_ for h_ in hrs if h_>=2],default=99);busy=any(-5<h_<2 for h_ in hrs);watch=busy or soon<72 # a game within three days: wait for it, checking in at least every 5 hours
 on=any(-2.5<h_<0 for h_ in hrs);print('keep watching:',watch,'| next game in %.1f hours'%soon,'| live:',live)
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\nwait={300 if on else 900 if busy else int(min(5,max(soon-2,.25))*3600)}\n")
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")

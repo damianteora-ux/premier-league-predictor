@@ -28,7 +28,14 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -q -r model/requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: cache
+          key: feed-${{ github.run_id }}
+          restore-keys: feed-
+      # if this ever crashes, the page keeps its last good forecasts and the next update is still booked
       - id: model
+        continue-on-error: true
         run: python model/update.py
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
@@ -47,10 +54,10 @@ jobs:
       - id: deploy
         uses: actions/deploy-pages@v4
   # GitHub's timer can be hours late, so on match days each run books the next one itself.
-  # It also waits for the next game if that's within a day, and stops when there isn't one. A newer run replaces an older one that is still waiting.
+  # It also waits for the next game if that's within three days, and stops when there isn't one. A newer run replaces an older one that is still waiting.
   again:
     needs: update
-    if: needs.update.outputs.watch == 'true'
+    if: always() && needs.update.outputs.watch != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 330
     concurrency:
@@ -59,7 +66,12 @@ jobs:
     permissions:
       actions: write
     steps:
-      - run: sleep ${{ needs.update.outputs.wait }}
-      - run: gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - run: sleep ${{ needs.update.outputs.wait || 600 }}
+      - run: |
+          for i in 1 2 3 4 5 6; do
+            gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main && exit 0
+            sleep $((i * 20))
+          done
+          exit 1
         env:
           GH_TOKEN: ${{ github.token }}
