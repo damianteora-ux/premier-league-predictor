@@ -1191,7 +1191,7 @@
 0
 ]
 ],
-"updated": "2026-12-28T18:56:57Z",
+"updated": "2026-12-29T01:00:23Z",
 "service": "ok (380 fixtures, 170 results)",
 "bookies": "ok (10 games)",
 "live": [],
@@ -1398,7 +1398,7 @@
 "q": 57.0,
 "c": 0,
 "st": "i",
-"why": "Thigh injury - Expected back 30 Dec",
+"why": "Thigh injury - Expected back 2 Jan",
 "big": true,
 "r": 0.195,
 "pr": 9.4,
@@ -4649,9 +4649,9 @@
 "n": "Schlager",
 "s": 0.88,
 "q": 12.0,
-"c": 100,
-"st": "a",
-"why": "",
+"c": 75,
+"st": "d",
+"why": "Knee injury - 75% chance of playing",
 "big": true,
 "r": 0.0488,
 "pr": 4.9,
@@ -4661,9 +4661,9 @@
 "n": "Muñoz",
 "s": 0.85,
 "q": 15.0,
-"c": 100,
-"st": "a",
-"why": "",
+"c": 75,
+"st": "d",
+"why": "Knee injury - 75% chance of playing",
 "big": true,
 "r": 0.053,
 "pr": 5.2,
@@ -5052,18 +5052,6 @@
 "gl": 2
 },
 {
-"n": "Robertson",
-"s": 0.64,
-"q": 6.0,
-"c": 100,
-"st": "a",
-"why": "",
-"big": true,
-"r": 0.0308,
-"pr": 4.3,
-"gl": 0
-},
-{
 "n": "Pedro Porro",
 "s": 0.64,
 "q": 16.0,
@@ -5073,6 +5061,18 @@
 "big": true,
 "r": 0.0409,
 "pr": 5.3,
+"gl": 0
+},
+{
+"n": "Robertson",
+"s": 0.64,
+"q": 6.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true,
+"r": 0.0308,
+"pr": 4.3,
 "gl": 0
 },
 {
