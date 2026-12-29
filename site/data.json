@@ -1192,6 +1192,13 @@
 ],
 [
 "2026-12-29",
+"Everton",
+"Man City",
+0,
+0
+],
+[
+"2026-12-29",
 "Hull",
 "Leeds",
 0,
@@ -1205,19 +1212,10 @@
 1
 ]
 ],
-"updated": "2026-12-29T22:08:46Z",
-"service": "ok (380 fixtures, 172 results)",
+"updated": "2026-12-29T22:14:47Z",
+"service": "ok (380 fixtures, 173 results)",
 "bookies": "ok (10 games)",
-"live": [
-{
-"home": "Everton",
-"away": "Man City",
-"h": 0,
-"a": 0,
-"half": false,
-"at": "2026-12-29T22:08:46Z"
-}
-],
+"live": [],
 "news": "ok",
 "squads": {
 "Arsenal": {
@@ -1291,7 +1289,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1023,
+"r": 0.1022,
 "pr": 6.2,
 "gl": 2
 },
@@ -1375,7 +1373,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1414,
+"r": 0.1413,
 "pr": 6.2,
 "gl": 2
 },
@@ -1423,7 +1421,7 @@
 "st": "i",
 "why": "Thigh injury - Expected back 2 Jan",
 "big": true,
-"r": 0.1945,
+"r": 0.1944,
 "pr": 9.4,
 "gl": 3
 }
@@ -1584,7 +1582,7 @@
 "st": "d",
 "why": "Unspecified injury - 75% chance of playing",
 "big": true,
-"r": 0.1709,
+"r": 0.1708,
 "pr": 5.1,
 "gl": 8
 },
@@ -1906,7 +1904,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1384,
+"r": 0.1383,
 "pr": 6.4,
 "gl": 3
 },
@@ -1930,7 +1928,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.3071,
+"r": 0.307,
 "pr": 7.9,
 "gl": 3
 },
@@ -1954,7 +1952,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2034,
+"r": 0.2033,
 "pr": 5.7,
 "gl": 4
 },
@@ -2557,7 +2555,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2886,
+"r": 0.2887,
 "pr": 5.0,
 "gl": 2
 },
@@ -2653,7 +2651,7 @@
 "st": "i",
 "why": "Ankle injury - Unknown return date",
 "big": true,
-"r": 0.3549,
+"r": 0.355,
 "pr": 5.3,
 "gl": 2
 }
@@ -2826,7 +2824,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1416,
+"r": 0.1415,
 "pr": 5.4,
 "gl": 2
 },
@@ -2885,7 +2883,7 @@
 "players": [
 {
 "n": "Pickford",
-"s": 1.0,
+"s": 0.97,
 "q": 18.0,
 "c": 100,
 "st": "a",
@@ -2897,157 +2895,157 @@
 },
 {
 "n": "Dewsbury-Hall",
-"s": 0.99,
+"s": 0.96,
 "q": 29.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1466,
+"r": 0.149,
 "pr": 6.6,
 "gl": 4
 },
 {
 "n": "Branthwaite",
-"s": 0.97,
+"s": 0.94,
 "q": 18.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0498,
+"r": 0.0506,
 "pr": 5.5,
 "gl": 0
 },
 {
 "n": "Mykolenko",
-"s": 0.96,
+"s": 0.93,
 "q": 7.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0137,
+"r": 0.0139,
 "pr": 4.4,
 "gl": 0
 },
 {
 "n": "Barry",
-"s": 0.93,
+"s": 0.9,
 "q": 20.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.344,
+"r": 0.3496,
 "pr": 5.7,
 "gl": 7
 },
 {
 "n": "Garner",
-"s": 0.85,
+"s": 0.82,
 "q": 23.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0595,
+"r": 0.0605,
 "pr": 6.0,
 "gl": 0
 },
 {
 "n": "Grealish",
-"s": 0.7,
+"s": 0.68,
 "q": 28.0,
 "c": 0,
 "st": "n",
 "why": "Ineligible to face parent club - Expected back 1 Jan",
 "big": true,
-"r": 0.0923,
+"r": 0.0938,
 "pr": 6.5,
 "gl": 0
 },
 {
 "n": "Röhl",
-"s": 0.66,
+"s": 0.64,
 "q": 12.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0446,
+"r": 0.0453,
 "pr": 4.9,
 "gl": 0
 },
 {
 "n": "Tarkowski",
-"s": 0.65,
+"s": 0.62,
 "q": 24.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0378,
+"r": 0.0384,
 "pr": 6.1,
 "gl": 1
 },
 {
 "n": "Hackney",
-"s": 0.57,
+"s": 0.56,
 "q": 15.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0714,
+"r": 0.0726,
 "pr": 5.2,
 "gl": 0
 },
 {
 "n": "Armstrong",
-"s": 0.57,
+"s": 0.55,
 "q": 13.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0904,
+"r": 0.0919,
 "pr": 5.0,
 "gl": 1
 },
 {
 "n": "Dibling",
-"s": 0.46,
+"s": 0.45,
 "q": 16.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0912,
+"r": 0.0926,
 "pr": 5.3,
 "gl": 1
 },
 {
 "n": "George",
-"s": 0.45,
+"s": 0.44,
 "q": 17.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0931,
+"r": 0.0946,
 "pr": 5.4,
 "gl": 1
 },
 {
 "n": "O'Brien",
-"s": 0.43,
+"s": 0.42,
 "q": 11.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0423,
+"r": 0.043,
 "pr": 4.8,
 "gl": 1
 },
@@ -3059,7 +3057,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0514,
+"r": 0.0523,
 "pr": 4.6,
 "gl": 0
 }
@@ -3309,7 +3307,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0597,
+"r": 0.0598,
 "pr": 3.9,
 "gl": 1
 },
@@ -3566,7 +3564,7 @@
 "st": "d",
 "why": "Unspecified injury - 75% chance of playing",
 "big": true,
-"r": 0.2166,
+"r": 0.2167,
 "pr": 5.3,
 "gl": 3
 },
@@ -3667,7 +3665,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.3328,
+"r": 0.333,
 "pr": 6.5,
 "gl": 9
 },
@@ -3751,7 +3749,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0831,
+"r": 0.0832,
 "pr": 4.8,
 "gl": 2
 },
@@ -3763,7 +3761,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1243,
+"r": 0.1244,
 "pr": 6.1,
 "gl": 0
 },
@@ -3775,7 +3773,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1378,
+"r": 0.1379,
 "pr": 5.6,
 "gl": 4
 },
@@ -3787,7 +3785,7 @@
 "st": "d",
 "why": "Knock - 50% chance of playing",
 "big": true,
-"r": 0.0986,
+"r": 0.0987,
 "pr": 5.9,
 "gl": 1
 },
@@ -3811,7 +3809,7 @@
 "st": "i",
 "why": "Foot injury - Unknown return date",
 "big": true,
-"r": 0.0949,
+"r": 0.095,
 "pr": 5.1,
 "gl": 1
 }
@@ -3936,7 +3934,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1306,
+"r": 0.1305,
 "pr": 6.4,
 "gl": 3
 },
@@ -4031,7 +4029,7 @@
 "players": [
 {
 "n": "Donnarumma",
-"s": 1.0,
+"s": 0.97,
 "q": 16.0,
 "c": 100,
 "st": "a",
@@ -4043,181 +4041,181 @@
 },
 {
 "n": "Haaland",
-"s": 1.0,
+"s": 0.97,
 "q": 122.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.4188,
+"r": 0.4259,
 "pr": 15.9,
 "gl": 16
 },
 {
 "n": "Guéhi",
-"s": 0.94,
+"s": 0.92,
 "q": 21.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0406,
+"r": 0.0413,
 "pr": 5.8,
 "gl": 1
 },
 {
 "n": "Anderson",
-"s": 0.93,
+"s": 0.91,
 "q": 25.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0475,
+"r": 0.0483,
 "pr": 6.2,
 "gl": 1
 },
 {
 "n": "Gvardiol",
-"s": 0.83,
+"s": 0.8,
 "q": 18.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0511,
+"r": 0.052,
 "pr": 5.5,
 "gl": 1
 },
 {
 "n": "Khusanov",
-"s": 0.77,
+"s": 0.75,
 "q": 16.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0164,
+"r": 0.0166,
 "pr": 5.3,
 "gl": 0
 },
 {
 "n": "Rúben",
-"s": 0.76,
+"s": 0.74,
 "q": 17.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0235,
+"r": 0.0239,
 "pr": 5.4,
 "gl": 0
 },
 {
 "n": "Enzo",
-"s": 0.76,
+"s": 0.74,
 "q": 31.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1336,
+"r": 0.1358,
 "pr": 6.8,
 "gl": 3
 },
 {
+"n": "Doku",
+"s": 0.68,
+"q": 37.0,
+"c": 100,
+"st": "a",
+"why": "",
+"big": true,
+"r": 0.0934,
+"pr": 7.4,
+"gl": 2
+},
+{
 "n": "Ndiaye",
-"s": 0.7,
+"s": 0.68,
 "q": 19.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.106,
+"r": 0.1078,
 "pr": 5.6,
 "gl": 1
 },
 {
-"n": "Doku",
-"s": 0.7,
-"q": 37.0,
-"c": 100,
-"st": "a",
-"why": "",
-"big": true,
-"r": 0.0919,
-"pr": 7.4,
-"gl": 2
-},
-{
 "n": "Bouaddi",
-"s": 0.58,
+"s": 0.57,
 "q": 18.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0549,
+"r": 0.0559,
 "pr": 5.5,
 "gl": 0
 },
 {
 "n": "Matheus N.",
-"s": 0.51,
+"s": 0.5,
 "q": 22.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.013,
+"r": 0.0132,
 "pr": 5.9,
 "gl": 0
 },
 {
 "n": "Semenyo",
-"s": 0.45,
+"s": 0.43,
 "q": 44.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1452,
+"r": 0.1476,
 "pr": 8.1,
 "gl": 2
 },
 {
 "n": "Cherki",
-"s": 0.33,
+"s": 0.32,
 "q": 37.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1395,
+"r": 0.1419,
 "pr": 7.4,
 "gl": 5
 },
 {
 "n": "O'Reilly",
-"s": 0.32,
+"s": 0.31,
 "q": 24.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.0947,
+"r": 0.0962,
 "pr": 6.1,
 "gl": 0
 },
 {
 "n": "Foden",
-"s": 0.22,
+"s": 0.21,
 "q": 30.0,
 "c": 100,
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1524,
+"r": 0.155,
 "pr": 6.7,
 "gl": 1
 }
@@ -4479,7 +4477,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1952,
+"r": 0.1951,
 "pr": 6.7,
 "gl": 8
 },
@@ -4587,7 +4585,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.1964,
+"r": 0.1963,
 "pr": 5.8,
 "gl": 1
 },
@@ -4652,7 +4650,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2346,
+"r": 0.2345,
 "pr": 7.9,
 "gl": 3
 },
@@ -4724,7 +4722,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2391,
+"r": 0.239,
 "pr": 5.3,
 "gl": 5
 },
@@ -4748,7 +4746,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.127,
+"r": 0.1269,
 "pr": 5.4,
 "gl": 4
 },
@@ -5082,7 +5080,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2574,
+"r": 0.2575,
 "pr": 5.8,
 "gl": 2
 },
@@ -5118,7 +5116,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2027,
+"r": 0.2028,
 "pr": 6.3,
 "gl": 5
 },
@@ -5178,7 +5176,7 @@
 "st": "a",
 "why": "",
 "big": true,
-"r": 0.2088,
+"r": 0.2089,
 "pr": 7.0,
 "gl": 1
 },
@@ -5211,45 +5209,9 @@
 },
 "xi_weight": 0.48,
 "scorer_power": 0.8,
-"matches": 3972,
-"played": 172,
+"matches": 3973,
+"played": 173,
 "fixtures": [
-{
-"ko": "2026-12-29T20:15:00",
-"gw": 18,
-"season": [
-29,
-26,
-45
-],
-"home": "Everton",
-"away": "Man City",
-"h": 23,
-"d": 25,
-"a": 52,
-"score": "1-1",
-"over25": 53,
-"odds": [
-19,
-22,
-59
-],
-"comb": [
-20,
-23,
-57
-],
-"range": [
-16,
-33,
-41,
-63
-],
-"rest": [
-3,
-3
-]
-},
 {
 "ko": "2026-12-30T19:30:00",
 "gw": 18,
@@ -5264,7 +5226,7 @@
 "d": 25,
 "a": 56,
 "score": "0-1",
-"over25": 44,
+"over25": 45,
 "odds": [
 15,
 21,
@@ -5278,7 +5240,7 @@
 "range": [
 13,
 27,
-45,
+46,
 66
 ],
 "rest": [
@@ -5300,7 +5262,7 @@
 "d": 25,
 "a": 25,
 "score": "1-1",
-"over25": 54,
+"over25": 55,
 "odds": [
 61,
 21,
@@ -5420,7 +5382,7 @@
 46
 ],
 "range": [
-23,
+24,
 44,
 32,
 54
@@ -5476,8 +5438,8 @@
 ],
 "home": "Aston Villa",
 "away": "Liverpool",
-"h": 34,
-"d": 26,
+"h": 35,
+"d": 25,
 "a": 40,
 "score": "1-1",
 "over25": 58,
@@ -5506,8 +5468,8 @@
 "ko": "2027-01-01T20:00:00",
 "gw": 19,
 "season": [
-55,
-26,
+54,
+27,
 19
 ],
 "home": "Leeds",
@@ -5515,11 +5477,11 @@
 "h": 53,
 "d": 26,
 "a": 21,
-"score": "1-1",
-"over25": 46,
+"score": "1-0",
+"over25": 45,
 "range": [
-43,
-66,
+42,
+65,
 14,
 30
 ],
@@ -5545,9 +5507,9 @@
 "over25": 63,
 "range": [
 44,
-66,
+67,
 15,
-32
+33
 ],
 "rest": [
 4,
@@ -5558,48 +5520,48 @@
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
 "season": [
-43,
-28,
-29
-],
-"home": "Sunderland",
-"away": "Hull",
-"h": 44,
-"d": 29,
-"a": 27,
-"score": "1-1",
-"over25": 42,
-"range": [
-30,
-59,
+74,
 17,
-41
+9
+],
+"home": "Arsenal",
+"away": "Ipswich",
+"h": 80,
+"d": 14,
+"a": 6,
+"score": "2-0",
+"over25": 62,
+"range": [
+70,
+88,
+3,
+11
 ],
 "rest": [
 3,
-4
+3
 ]
 },
 {
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
 "season": [
-68,
-19,
-13
+45,
+30,
+25
 ],
-"home": "Liverpool",
-"away": "Coventry",
-"h": 74,
-"d": 16,
-"a": 10,
-"score": "2-0",
-"over25": 67,
+"home": "Nott'm Forest",
+"away": "Fulham",
+"h": 46,
+"d": 27,
+"a": 27,
+"score": "1-1",
+"over25": 46,
 "range": [
-60,
-86,
-5,
-19
+36,
+58,
+19,
+37
 ],
 "rest": [
 3,
@@ -5636,22 +5598,22 @@
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
 "season": [
-73,
-18,
-9
+68,
+19,
+13
 ],
-"home": "Arsenal",
-"away": "Ipswich",
-"h": 80,
-"d": 14,
-"a": 6,
+"home": "Liverpool",
+"away": "Coventry",
+"h": 74,
+"d": 16,
+"a": 10,
 "score": "2-0",
-"over25": 62,
+"over25": 67,
 "range": [
-70,
-88,
-3,
-11
+60,
+86,
+5,
+19
 ],
 "rest": [
 3,
@@ -5662,26 +5624,26 @@
 "ko": "2027-01-02T15:00:00",
 "gw": 19,
 "season": [
-45,
-29,
-26
+43,
+28,
+29
 ],
-"home": "Nott'm Forest",
-"away": "Fulham",
-"h": 46,
-"d": 27,
+"home": "Sunderland",
+"away": "Hull",
+"h": 44,
+"d": 29,
 "a": 27,
 "score": "1-1",
-"over25": 46,
+"over25": 42,
 "range": [
-36,
-58,
-19,
-37
+30,
+60,
+17,
+41
 ],
 "rest": [
 3,
-3
+4
 ]
 },
 {
@@ -5698,10 +5660,10 @@
 "d": 25,
 "a": 31,
 "score": "1-1",
-"over25": 58,
+"over25": 59,
 "range": [
 34,
-56,
+57,
 22,
 42
 ],
@@ -5740,17 +5702,17 @@
 "ko": "2027-01-03T16:30:00",
 "gw": 19,
 "season": [
-48,
-27,
+47,
+28,
 25
 ],
 "home": "Man City",
 "away": "Tottenham",
-"h": 60,
-"d": 22,
+"h": 59,
+"d": 23,
 "a": 18,
 "score": "1-1",
-"over25": 55,
+"over25": 54,
 "range": [
 49,
 71,
@@ -5766,73 +5728,21 @@
 "ko": "2027-01-05T19:30:00",
 "gw": 20,
 "season": [
-49,
-28,
-23
-],
-"home": "Nott'm Forest",
-"away": "Hull",
-"h": 50,
-"d": 27,
-"a": 23,
-"score": "1-1",
-"over25": 46,
-"range": [
-38,
-65,
-14,
-35
-],
-"rest": [
-3,
-3
-]
-},
-{
-"ko": "2027-01-05T19:30:00",
-"gw": 20,
-"season": [
-56,
-24,
-20
-],
-"home": "Brighton",
-"away": "Bournemouth",
-"h": 50,
-"d": 24,
-"a": 26,
-"score": "1-1",
-"over25": 57,
-"range": [
-39,
-62,
-18,
-36
-],
-"rest": [
-3,
-3
-]
-},
-{
-"ko": "2027-01-05T19:30:00",
-"gw": 20,
-"season": [
 35,
-26,
-39
+27,
+38
 ],
 "home": "Everton",
 "away": "Aston Villa",
 "h": 34,
-"d": 27,
-"a": 39,
+"d": 28,
+"a": 38,
 "score": "1-1",
-"over25": 50,
+"over25": 49,
 "range": [
 25,
 45,
-30,
+29,
 50
 ],
 "rest": [
@@ -5860,6 +5770,58 @@
 71,
 11,
 25
+],
+"rest": [
+3,
+3
+]
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"season": [
+49,
+28,
+23
+],
+"home": "Nott'm Forest",
+"away": "Hull",
+"h": 51,
+"d": 26,
+"a": 23,
+"score": "1-1",
+"over25": 47,
+"range": [
+38,
+65,
+14,
+34
+],
+"rest": [
+3,
+3
+]
+},
+{
+"ko": "2027-01-05T19:30:00",
+"gw": 20,
+"season": [
+56,
+24,
+20
+],
+"home": "Brighton",
+"away": "Bournemouth",
+"h": 50,
+"d": 25,
+"a": 25,
+"score": "1-1",
+"over25": 57,
+"range": [
+40,
+62,
+18,
+36
 ],
 "rest": [
 3,
@@ -5896,26 +5858,26 @@
 "ko": "2027-01-06T19:30:00",
 "gw": 20,
 "season": [
-24,
-20,
-56
+42,
+25,
+33
 ],
-"home": "Crystal Palace",
-"away": "Chelsea",
-"h": 33,
-"d": 23,
-"a": 44,
+"home": "Ipswich",
+"away": "Coventry",
+"h": 41,
+"d": 25,
+"a": 34,
 "score": "1-1",
-"over25": 64,
+"over25": 56,
 "range": [
-23,
-45,
-33,
-55
+26,
+57,
+21,
+50
 ],
 "rest": [
 4,
-3
+4
 ]
 },
 {
@@ -5936,7 +5898,7 @@
 "range": [
 28,
 49,
-26,
+25,
 46
 ],
 "rest": [
@@ -5948,26 +5910,26 @@
 "ko": "2027-01-06T19:30:00",
 "gw": 20,
 "season": [
-42,
 25,
-33
+19,
+56
 ],
-"home": "Ipswich",
-"away": "Coventry",
-"h": 40,
-"d": 26,
-"a": 34,
+"home": "Crystal Palace",
+"away": "Chelsea",
+"h": 33,
+"d": 24,
+"a": 43,
 "score": "1-1",
-"over25": 56,
+"over25": 64,
 "range": [
-26,
-57,
-21,
-50
+23,
+45,
+33,
+55
 ],
 "rest": [
 4,
-4
+3
 ]
 },
 {
@@ -5981,10 +5943,10 @@
 "home": "Leeds",
 "away": "Man City",
 "h": 34,
-"d": 26,
-"a": 40,
+"d": 27,
+"a": 39,
 "score": "1-1",
-"over25": 52,
+"over25": 51,
 "range": [
 24,
 46,
@@ -6032,16 +5994,16 @@
 ],
 "home": "Coventry",
 "away": "Everton",
-"h": 30,
-"d": 27,
+"h": 29,
+"d": 28,
 "a": 43,
 "score": "1-1",
-"over25": 50,
+"over25": 48,
 "range": [
 19,
-44,
-30,
-58
+43,
+31,
+57
 ],
 "rest": [
 6,
@@ -6052,8 +6014,8 @@
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
 "season": [
-71,
-17,
+72,
+16,
 12
 ],
 "home": "Liverpool",
@@ -6078,8 +6040,34 @@
 "ko": "2027-01-16T15:00:00",
 "gw": 21,
 "season": [
-55,
-23,
+51,
+27,
+22
+],
+"home": "Man City",
+"away": "Nott'm Forest",
+"h": 59,
+"d": 23,
+"a": 18,
+"score": "1-1",
+"over25": 55,
+"range": [
+49,
+70,
+12,
+26
+],
+"rest": [
+4,
+7
+]
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"season": [
+56,
+22,
 22
 ],
 "home": "Chelsea",
@@ -6091,13 +6079,39 @@
 "over25": 55,
 "range": [
 43,
-66,
+67,
 14,
-31
+32
 ],
 "rest": [
 6,
 7
+]
+},
+{
+"ko": "2027-01-16T15:00:00",
+"gw": 21,
+"season": [
+19,
+25,
+56
+],
+"home": "Hull",
+"away": "Arsenal",
+"h": 16,
+"d": 24,
+"a": 60,
+"score": "0-1",
+"over25": 46,
+"range": [
+9,
+26,
+47,
+73
+],
+"rest": [
+6,
+8
 ]
 },
 {
@@ -6124,58 +6138,6 @@
 "rest": [
 5,
 7
-]
-},
-{
-"ko": "2027-01-16T15:00:00",
-"gw": 21,
-"season": [
-52,
-26,
-22
-],
-"home": "Man City",
-"away": "Nott'm Forest",
-"h": 60,
-"d": 22,
-"a": 18,
-"score": "1-1",
-"over25": 56,
-"range": [
-49,
-71,
-12,
-27
-],
-"rest": [
-4,
-7
-]
-},
-{
-"ko": "2027-01-16T15:00:00",
-"gw": 21,
-"season": [
-19,
-25,
-56
-],
-"home": "Hull",
-"away": "Arsenal",
-"h": 16,
-"d": 24,
-"a": 60,
-"score": "0-1",
-"over25": 45,
-"range": [
-9,
-26,
-47,
-73
-],
-"rest": [
-6,
-8
 ]
 },
 {
@@ -6218,9 +6180,9 @@
 "d": 18,
 "a": 13,
 "score": "2-0",
-"over25": 63,
+"over25": 64,
 "range": [
-56,
+57,
 79,
 8,
 21
@@ -6286,32 +6248,6 @@
 "ko": "2027-01-23T15:00:00",
 "gw": 22,
 "season": [
-33,
-27,
-40
-],
-"home": "Fulham",
-"away": "Aston Villa",
-"h": 34,
-"d": 26,
-"a": 40,
-"score": "1-1",
-"over25": 52,
-"range": [
-25,
-45,
-30,
-51
-],
-"rest": [
-7,
-4
-]
-},
-{
-"ko": "2027-01-23T15:00:00",
-"gw": 22,
-"season": [
 37,
 26,
 37
@@ -6335,11 +6271,37 @@
 ]
 },
 {
+"ko": "2027-01-23T15:00:00",
+"gw": 22,
+"season": [
+34,
+26,
+40
+],
+"home": "Fulham",
+"away": "Aston Villa",
+"h": 34,
+"d": 26,
+"a": 40,
+"score": "1-1",
+"over25": 52,
+"range": [
+25,
+46,
+30,
+51
+],
+"rest": [
+7,
+4
+]
+},
+{
 "ko": "2027-01-23T17:30:00",
 "gw": 22,
 "season": [
-60,
-24,
+61,
+23,
 16
 ],
 "home": "Arsenal",
@@ -6348,7 +6310,7 @@
 "d": 23,
 "a": 16,
 "score": "1-0",
-"over25": 51,
+"over25": 52,
 "range": [
 51,
 72,
@@ -6364,8 +6326,8 @@
 "ko": "2027-01-23T20:00:00",
 "gw": 22,
 "season": [
-54,
-24,
+53,
+25,
 22
 ],
 "home": "Brighton",
@@ -6374,7 +6336,7 @@
 "d": 26,
 "a": 37,
 "score": "1-1",
-"over25": 57,
+"over25": 55,
 "range": [
 28,
 49,
@@ -6400,12 +6362,12 @@
 "d": 27,
 "a": 39,
 "score": "1-1",
-"over25": 51,
+"over25": 50,
 "range": [
-24,
-46,
+25,
+45,
 30,
-51
+50
 ],
 "rest": [
 8,
@@ -6422,8 +6384,8 @@
 ],
 "home": "Nott'm Forest",
 "away": "Bournemouth",
-"h": 37,
-"d": 27,
+"h": 38,
+"d": 26,
 "a": 36,
 "score": "1-1",
 "over25": 51,
@@ -6442,8 +6404,8 @@
 "ko": "2027-01-24T14:00:00",
 "gw": 22,
 "season": [
-48,
-27,
+49,
+26,
 25
 ],
 "home": "Sunderland",
@@ -6452,7 +6414,7 @@
 "d": 25,
 "a": 22,
 "score": "1-1",
-"over25": 49,
+"over25": 50,
 "range": [
 38,
 68,
@@ -6462,6 +6424,32 @@
 "rest": [
 3,
 8
+]
+},
+{
+"ko": "2027-01-24T14:00:00",
+"gw": 22,
+"season": [
+25,
+25,
+50
+],
+"home": "Crystal Palace",
+"away": "Tottenham",
+"h": 37,
+"d": 27,
+"a": 36,
+"score": "1-1",
+"over25": 52,
+"range": [
+28,
+48,
+27,
+47
+],
+"rest": [
+3,
+7
 ]
 }
 ],
@@ -6474,20 +6462,20 @@
 "proj": 80,
 "lo": 71,
 "hi": 88,
-"title": 66.7,
-"top4": 98.1,
+"title": 68.7,
+"top4": 98.3,
 "releg": 0.0
 },
 {
 "team": "Man City",
-"played": 17,
-"pts": 34,
+"played": 18,
+"pts": 35,
 "gd": 12,
-"proj": 73,
+"proj": 72,
 "lo": 64,
-"hi": 81,
-"title": 20.1,
-"top4": 87.9,
+"hi": 80,
+"title": 17.2,
+"top4": 85.8,
 "releg": 0.0
 },
 {
@@ -6496,10 +6484,10 @@
 "pts": 34,
 "gd": 25,
 "proj": 68,
-"lo": 59,
+"lo": 60,
 "hi": 76,
-"title": 7.0,
-"top4": 69.8,
+"title": 7.3,
+"top4": 70.4,
 "releg": 0.0
 },
 {
@@ -6510,7 +6498,7 @@
 "proj": 66,
 "lo": 58,
 "hi": 75,
-"title": 4.1,
+"title": 4.3,
 "top4": 57.4,
 "releg": 0.0
 },
@@ -6522,8 +6510,8 @@
 "proj": 62,
 "lo": 53,
 "hi": 71,
-"title": 1.3,
-"top4": 31.7,
+"title": 1.5,
+"top4": 31.8,
 "releg": 0.0
 },
 {
@@ -6535,8 +6523,8 @@
 "lo": 49,
 "hi": 67,
 "title": 0.3,
-"top4": 14.5,
-"releg": 0.1
+"top4": 14.4,
+"releg": 0.0
 },
 {
 "team": "Brentford",
@@ -6547,7 +6535,7 @@
 "lo": 49,
 "hi": 66,
 "title": 0.3,
-"top4": 13.1,
+"top4": 13.8,
 "releg": 0.1
 },
 {
@@ -6558,8 +6546,8 @@
 "proj": 58,
 "lo": 49,
 "hi": 67,
-"title": 0.2,
-"top4": 13.5,
+"title": 0.3,
+"top4": 14.0,
 "releg": 0.1
 },
 {
@@ -6570,9 +6558,9 @@
 "proj": 55,
 "lo": 46,
 "hi": 63,
-"title": 0.0,
-"top4": 5.8,
-"releg": 0.3
+"title": 0.1,
+"top4": 5.9,
+"releg": 0.4
 },
 {
 "team": "Bournemouth",
@@ -6583,8 +6571,8 @@
 "lo": 45,
 "hi": 63,
 "title": 0.1,
-"top4": 5.2,
-"releg": 0.5
+"top4": 5.5,
+"releg": 0.6
 },
 {
 "team": "Tottenham",
@@ -6595,8 +6583,20 @@
 "lo": 42,
 "hi": 58,
 "title": 0.0,
-"top4": 1.3,
+"top4": 1.2,
 "releg": 1.7
+},
+{
+"team": "Nott'm Forest",
+"played": 17,
+"pts": 18,
+"gd": -6,
+"proj": 47,
+"lo": 38,
+"hi": 55,
+"title": 0.0,
+"top4": 0.5,
+"releg": 6.2
 },
 {
 "team": "Hull",
@@ -6608,31 +6608,19 @@
 "hi": 56,
 "title": 0.0,
 "top4": 0.8,
-"releg": 7.4
-},
-{
-"team": "Nott'm Forest",
-"played": 17,
-"pts": 18,
-"gd": -6,
-"proj": 46,
-"lo": 38,
-"hi": 55,
-"title": 0.0,
-"top4": 0.4,
-"releg": 6.3
+"releg": 7.3
 },
 {
 "team": "Everton",
-"played": 17,
-"pts": 18,
+"played": 18,
+"pts": 19,
 "gd": -7,
 "proj": 43,
 "lo": 35,
 "hi": 52,
 "title": 0.0,
 "top4": 0.1,
-"releg": 15.0
+"releg": 13.7
 },
 {
 "team": "Man United",
@@ -6644,7 +6632,7 @@
 "hi": 52,
 "title": 0.0,
 "top4": 0.1,
-"releg": 14.5
+"releg": 14.4
 },
 {
 "team": "Sunderland",
@@ -6652,11 +6640,11 @@
 "pts": 17,
 "gd": -9,
 "proj": 42,
-"lo": 33,
+"lo": 34,
 "hi": 51,
 "title": 0.0,
 "top4": 0.1,
-"releg": 18.7
+"releg": 18.9
 },
 {
 "team": "Crystal Palace",
@@ -6668,7 +6656,7 @@
 "hi": 46,
 "title": 0.0,
 "top4": 0.0,
-"releg": 41.1
+"releg": 42.1
 },
 {
 "team": "Fulham",
@@ -6676,11 +6664,11 @@
 "pts": 13,
 "gd": -12,
 "proj": 38,
-"lo": 29,
+"lo": 30,
 "hi": 46,
 "title": 0.0,
 "top4": 0.0,
-"releg": 39.8
+"releg": 39.9
 },
 {
 "team": "Coventry",
@@ -6692,7 +6680,7 @@
 "hi": 43,
 "title": 0.0,
 "top4": 0.0,
-"releg": 68.5
+"releg": 68.8
 },
 {
 "team": "Ipswich",
@@ -6704,7 +6692,7 @@
 "hi": 38,
 "title": 0.0,
 "top4": 0.0,
-"releg": 86.0
+"releg": 85.8
 }
 ],
 "managers": [
@@ -6734,11 +6722,11 @@
 "club": "Man City",
 "manager": "Enzo Maresca",
 "since": "Jun 2026",
-"games": 74,
+"games": 75,
 "win": 51,
-"ppg": 1.8,
-"hgames": 17,
-"hppg": 2.0,
+"ppg": 1.79,
+"hgames": 18,
+"hppg": 1.94,
 "before": "Chelsea"
 },
 {
@@ -6888,10 +6876,10 @@
 "club": "Everton",
 "manager": "David Moyes",
 "since": "Jan 2025",
-"games": 310,
-"win": 34,
+"games": 311,
+"win": 33,
 "ppg": 1.25,
-"hgames": 74,
+"hgames": 75,
 "hppg": 1.32,
 "before": "Sunderland, West Ham"
 },
@@ -7005,7 +6993,7 @@
 "home": 42,
 "draw": 30,
 "away": 28,
-"goals": 2.8
+"goals": 2.79
 }
 ],
 "track": [
@@ -7155,6 +7143,31 @@
 ],
 "cpick": "a",
 "cright": true
+},
+{
+"ko": "2026-12-29T20:15:00",
+"home": "Everton",
+"away": "Man City",
+"h": 23,
+"d": 25,
+"a": 52,
+"result": "0-0",
+"pick": "a",
+"right": false,
+"season": [
+29,
+26,
+45
+],
+"spick": "a",
+"sright": false,
+"comb": [
+20,
+23,
+57
+],
+"cpick": "a",
+"cright": false
 }
 ],
 "compare": [
@@ -7172,7 +7185,7 @@
 "mrank": 20,
 "season": 0.92,
 "srank": 19,
-"diff": 0.14
+"diff": 0.13
 },
 {
 "club": "Tottenham",
@@ -7216,9 +7229,9 @@
 },
 {
 "club": "Everton",
-"main": 1.2,
+"main": 1.21,
 "mrank": 14,
-"season": 1.22,
+"season": 1.23,
 "srank": 14,
 "diff": 0.02
 },
@@ -7306,7 +7319,7 @@
 "club": "Man City",
 "main": 1.85,
 "mrank": 2,
-"season": 1.68,
+"season": 1.67,
 "srank": 3,
 "diff": -0.18
 },
@@ -7321,101 +7334,101 @@
 ],
 "season_share": 39,
 "ratings2": {
-"base": 0.221,
-"home": 0.1828,
+"base": 0.2133,
+"home": 0.1863,
 "rho": -0.05,
 "att": {
-"Arsenal": 0.166,
-"Aston Villa": 0.0993,
-"Bournemouth": 0.0879,
-"Brentford": 0.0346,
-"Brighton": 0.2724,
-"Chelsea": 0.2761,
-"Coventry": -0.1802,
-"Crystal Palace": -0.0844,
-"Everton": -0.1219,
-"Fulham": -0.1537,
-"Hull": -0.1451,
-"Ipswich": -0.2155,
-"Leeds": 0.0399,
-"Liverpool": 0.1286,
-"Man City": 0.213,
-"Man United": 0.1325,
-"Newcastle": -0.0266,
-"Nott'm Forest": -0.1831,
-"Sunderland": -0.2499,
-"Tottenham": -0.09
+"Arsenal": 0.172,
+"Aston Villa": 0.1052,
+"Bournemouth": 0.0934,
+"Brentford": 0.0408,
+"Brighton": 0.2778,
+"Chelsea": 0.2812,
+"Coventry": -0.1758,
+"Crystal Palace": -0.079,
+"Everton": -0.168,
+"Fulham": -0.1491,
+"Hull": -0.1401,
+"Ipswich": -0.2105,
+"Leeds": 0.0417,
+"Liverpool": 0.1342,
+"Man City": 0.1683,
+"Man United": 0.138,
+"Newcastle": -0.0208,
+"Nott'm Forest": -0.1771,
+"Sunderland": -0.2448,
+"Tottenham": -0.0874
 },
 "dfn": {
-"Arsenal": -0.34,
-"Aston Villa": 0.013,
-"Bournemouth": -0.1069,
-"Brentford": -0.0235,
-"Brighton": -0.3559,
-"Chelsea": 0.1726,
-"Coventry": 0.2722,
-"Crystal Palace": 0.4113,
-"Everton": 0.038,
-"Fulham": 0.0445,
-"Hull": 0.1587,
-"Ipswich": 0.2777,
-"Leeds": -0.2692,
-"Liverpool": -0.1647,
-"Man City": -0.0863,
-"Man United": 0.2683,
-"Newcastle": 0.0502,
-"Nott'm Forest": -0.1559,
-"Sunderland": -0.0133,
-"Tottenham": -0.1907
+"Arsenal": -0.335,
+"Aston Villa": 0.0185,
+"Bournemouth": -0.1009,
+"Brentford": -0.0181,
+"Brighton": -0.3506,
+"Chelsea": 0.1792,
+"Coventry": 0.2788,
+"Crystal Palace": 0.4173,
+"Everton": -0.0155,
+"Fulham": 0.0509,
+"Hull": 0.1644,
+"Ipswich": 0.2842,
+"Leeds": -0.2662,
+"Liverpool": -0.159,
+"Man City": -0.1318,
+"Man United": 0.2742,
+"Newcastle": 0.0559,
+"Nott'm Forest": -0.1508,
+"Sunderland": -0.0072,
+"Tottenham": -0.1883
 }
 },
 "ratings": {
-"base": 0.2419,
-"home": 0.1768,
+"base": 0.2397,
+"home": 0.1785,
 "rho": -0.05,
 "att": {
-"Arsenal": 0.2371,
-"Aston Villa": 0.1212,
-"Bournemouth": 0.1345,
-"Brentford": 0.1392,
-"Brighton": 0.2069,
-"Chelsea": 0.2106,
-"Coventry": -0.2209,
-"Crystal Palace": -0.0097,
-"Everton": -0.1268,
-"Fulham": -0.105,
-"Hull": -0.188,
-"Ipswich": -0.2671,
-"Leeds": 0.0895,
-"Liverpool": 0.2534,
-"Man City": 0.3336,
-"Man United": 0.1604,
-"Newcastle": 0.0986,
-"Nott'm Forest": -0.0416,
-"Sunderland": -0.1838,
-"Tottenham": -0.0576
+"Arsenal": 0.2389,
+"Aston Villa": 0.1231,
+"Bournemouth": 0.1362,
+"Brentford": 0.1412,
+"Brighton": 0.2087,
+"Chelsea": 0.2123,
+"Coventry": -0.2195,
+"Crystal Palace": -0.008,
+"Everton": -0.1466,
+"Fulham": -0.1033,
+"Hull": -0.1864,
+"Ipswich": -0.2655,
+"Leeds": 0.0903,
+"Liverpool": 0.2552,
+"Man City": 0.3136,
+"Man United": 0.1621,
+"Newcastle": 0.1005,
+"Nott'm Forest": -0.0396,
+"Sunderland": -0.182,
+"Tottenham": -0.0563
 },
 "dfn": {
-"Arsenal": -0.4978,
-"Aston Villa": -0.0383,
-"Bournemouth": -0.0548,
-"Brentford": -0.031,
-"Brighton": -0.1872,
-"Chelsea": 0.0082,
-"Coventry": 0.2743,
-"Crystal Palace": 0.1219,
-"Everton": -0.0313,
-"Fulham": 0.006,
-"Hull": 0.068,
-"Ipswich": 0.3002,
-"Leeds": -0.2063,
-"Liverpool": -0.1714,
-"Man City": -0.2313,
-"Man United": 0.0724,
-"Newcastle": -0.0241,
-"Nott'm Forest": -0.0829,
-"Sunderland": -0.0384,
-"Tottenham": -0.0913
+"Arsenal": -0.4959,
+"Aston Villa": -0.0363,
+"Bournemouth": -0.0527,
+"Brentford": -0.029,
+"Brighton": -0.1853,
+"Chelsea": 0.0104,
+"Coventry": 0.2766,
+"Crystal Palace": 0.1239,
+"Everton": -0.058,
+"Fulham": 0.0081,
+"Hull": 0.0701,
+"Ipswich": 0.3023,
+"Leeds": -0.2049,
+"Liverpool": -0.1693,
+"Man City": -0.2519,
+"Man United": 0.0743,
+"Newcastle": -0.0221,
+"Nott'm Forest": -0.0809,
+"Sunderland": -0.0364,
+"Tottenham": -0.09
 }
 },
 "factors": [
