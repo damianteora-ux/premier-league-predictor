@@ -239,6 +239,6 @@ print('files from the last good copy:',len(fell_back));print('odds:',bookies,'| 
 # keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
 hrs=[(dt.datetime.fromisoformat(f['ko']).replace(tzinfo=dt.timezone.utc)-now).total_seconds()/3600 for f in fx]
 soon=min([h_ for h_ in hrs if h_>=2],default=99);busy=any(-5<h_<2 for h_ in hrs);watch=busy or soon<72 # a game within three days: wait for it, checking in at least every 5 hours
-on=any(-2.5<h_<0 for h_ in hrs);print('keep watching:',watch,'| next game in %.1f hours'%soon,'| live:',live)
-if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\nwait={300 if on else 900 if busy else int(min(5,max(soon-2,.25))*3600)}\n")
+waiting=any(0<h_<36 and not f.get('comb') for h_,f in zip(hrs,fx));on=any(-2.5<h_<0 for h_ in hrs);print('keep watching:',watch,'| next game in %.1f hours'%soon,'| live:',live)
+if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"watch={'true' if watch else 'false'}\nwait={300 if on else 900 if busy else int(min(1 if waiting else 5,max(soon-2,.25))*3600)}\n")
 if os.environ.get('GITHUB_OUTPUT'):open(os.environ['GITHUB_OUTPUT'],'a').write(f"changed={'false' if same and old.get('service')==service else 'true'}\n")
