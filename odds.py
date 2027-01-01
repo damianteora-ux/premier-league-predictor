@@ -13,7 +13,7 @@ def tri(a,b):
 for n,(a,b) in {'pre':(['AvgH','AvgD','AvgA'],['BbAvH','BbAvD','BbAvA']),'close':(['AvgCH','AvgCD','AvgCA'],['PSCH','PSCD','PSCA'])}.items():
     H=pd.concat(tri(a,b),axis=1).astype(float);I=1/H.values;I=I/I.sum(1,keepdims=True)
     for i,c in enumerate('hda'):F[f'{n}_{c}']=I[:,i]
-M=P.merge(F[['season','HomeTeam','AwayTeam']+[f'{n}_{c}' for n in('pre','close') for c in 'hda']],left_on=['season','home','away'],right_on=['season','HomeTeam','AwayTeam'],how='left')
+M=P.merge(F[['season','HomeTeam','AwayTeam','AvgH','AvgD','AvgA','MaxH','MaxD','MaxA','B365H','B365D','B365A']+[f'{n}_{c}' for n in('pre','close') for c in 'hda']],left_on=['season','home','away'],right_on=['season','HomeTeam','AwayTeam'],how='left')
 print('unmatched teams',sorted(set(P.home)-set(F.HomeTeam)));print('coverage',M.groupby('season')[['pre_h','close_h']].agg(lambda v:v.notna().mean()).round(2).to_string())
 M['r']=np.where(M.hg>M.ag,0,np.where(M.hg==M.ag,1,2));M=M.dropna(subset=['pre_h'])
 Q={'main':M[['ph','pd','pa']].values,'xg':M[['ph_x','pd_x','pa_x']].values,'odds':M[['pre_h','pre_d','pre_a']].values,'close':M[['close_h','close_d','close_a']].values}
@@ -24,11 +24,42 @@ s=M.season.values
 
 C=mix(Q['main'],Q['odds'],.7);x=~np.isnan(Q['xg']).any(1);C[x]=mix(Q['xg'][x],Q['odds'][x],.7)
 c=C.max(1);h=C.argmax(1)==r;dc=(C.argmin(1)!=r)
-for nm,k in(('tune 17-20',s<='1920'),('TEST 20-21 on',s>='2021')):
-    print('\n',nm,k.sum(),'acc %.3f'%h[k].mean(),'expected by own probs %.3f'%c[k].mean(),'double chance %.3f'%dc[k].mean(),'draw share %.3f'%(r[k]==1).mean(),'picked draw',(C[k].argmax(1)==1).sum())
-    kk=k&~np.isnan(Q['close']).any(1);print('closing odds acc %.3f n %d'%(acc(Q['close'],np.where(kk)[0]),kk.sum()))
-    for t in(.5,.55,.58,.6,.62,.64,.65,.66,.68,.7,.75):
-        q=k&(c>=t);print('  >=%.2f n %d share %.3f right %.3f se %.3f avg conf %.3f'%(t,q.sum(),q.sum()/k.sum(),h[q].mean(),(h[q].mean()*(1-h[q].mean())/q.sum())**.5,c[q].mean()))
-k=s>='2021'
-for y in sorted(set(s[k])):
-    q=s==y;print(y,q.sum(),'all %.3f'%h[q].mean(),'double %.3f'%dc[q].mean(),' '.join('>=%.2f: %d %.3f'%(t,(q&(c>=t)).sum(),h[q&(c>=t)].mean()) for t in(.6,.65,.7)))
+
+O={n:M[[n+'H',n+'D',n+'A']].values.astype(float) for n in('Avg','Max','B365')}
+T=s>='2021';n_=np.arange(len(r));pk=C.argmax(1);mainp=Q['main'].copy();mainp[x]=Q['xg'][x]
+won=np.eye(3)[r]
+def rep(nm,pr):
+    pr=np.asarray(pr,float);pr=pr[~np.isnan(pr)]
+    if len(pr)<5:print('  %-44s n %d'%(nm,len(pr)));return
+    print('  %-44s n %5d win%% %.1f return per 100: %+.1f (se %.1f)'%(nm,len(pr),(pr>0).mean()*100,pr.mean()*100,pr.std()/len(pr)**.5*100))
+for b in('Avg','B365','Max'):
+    o=O[b];ret=won*o-1;print('\nODDS',b,'margin %.3f'%(np.nanmean((1/o[T]).sum(1))))
+    for t in(0,.6,.65,.7,.75):
+        q=T&(c>=t);rep('back favourite >=%.2f'%t,ret[n_,pk][q])
+    for i,l in enumerate(('home','draw','away')):rep('every '+l,ret[T,i])
+    dro=C.argmin(1);keep=np.ones((len(r),3),bool);keep[n_,dro]=False
+    dco=1/np.where(keep,1/o,0).sum(1);rep('win or draw every game',np.where(r!=dro,dco,0)[T]-1)
+    q=T&(c>=.5);
+    for e in(0,.03,.05,.1,.2):
+        rep('our model only says value > %.2f'%e,ret[T][(mainp*o-1)[T]>e])
+        rep('combined says value > %.2f'%e,ret[T][(C*o-1)[T]>e])
+    if b=='Max':
+        for e in(0,.02,.05,.08):
+            v=(Q['odds']*o-1);rep('best price vs average fair > %.2f'%e,ret[T][v[T]>e])
+            for y in sorted(set(s[T])):
+                if e==.02:z=s==y;rep('    '+y,ret[z][v[z]>e])
+        for y in sorted(set(s[T])):z=(s==y)&(c>=.65);rep('  fav>=.65 '+y,ret[n_,pk][z])
+    wk=pd.to_datetime(M.date).dt.strftime('%G%V').values
+    d=pd.DataFrame(dict(wk=wk,c=c,o=o[n_,pk],w=h,do=dco,dw=r!=dro,dc=1-C.min(1)))[T]
+    for k_ in(2,3,4,5):
+        a=[];
+        for _,g in d.groupby('wk'):
+            g=g.nlargest(k_,'c')
+            if len(g)==k_:a.append((g.o.prod() if g.w.all() else 0)-1)
+        rep('weekly acca, top %d picks'%k_,a)
+    for k_ in(2,3,5):
+        a=[]
+        for _,g in d.groupby('wk'):
+            g=g.nlargest(k_,'dc')
+            if len(g)==k_:a.append((g.do.prod() if g.dw.all() else 0)-1)
+        rep('weekly win-or-draw acca, top %d'%k_,a)
