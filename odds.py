@@ -21,14 +21,14 @@ r=M.r.values;ll=lambda p,k:-np.log(p[k,r[k]]);acc=lambda p,k:(p[k].argmax(1)==r[
 def mix(a,b,w):
     z=np.exp((1-w)*np.log(a)+w*np.log(b));return z/z.sum(1,keepdims=True)
 s=M.season.values
-for nm,k,base in(('tune 17-20',np.where(s<='1920')[0],'main'),('TEST 20-21 on',np.where(s>='2021')[0],'main'),('xG era 23-24 on',np.where((s>='2324')&~np.isnan(M.ph_x.values))[0],'xg')):
-    b=ll(Q[base],k);print('\n',nm,len(k),base,'ll %.4f acc %.3f'%(b.mean(),acc(Q[base],k)))
-    for n in('odds','close'):
-        kk=k[~np.isnan(Q[n][k]).any(1)];b=ll(Q[base],kk)
-        for w in(.3,.5,.7,.8,.9,1):
-            p=mix(Q[base],Q[n],w);d=ll(p,kk)-b;print('  ',n,'weight',w,'n',len(kk),'ll %.4f diff x1000 %.1f se %.1f acc %.3f'%(ll(p,kk).mean(),d.mean()*1e3,d.std()/len(kk)**.5*1e3,acc(p,kk)))
-    if nm.startswith('xG'):
-        kk=k;print('   main (no xG) ll %.4f'%ll(Q['main'],kk).mean())
-k=np.where(s>='2021')[0];a=Q['main'][k].argmax(1);o=Q['odds'][k].argmax(1);z=a!=o;print('\nfavourite differs',z.sum(),'main right',(a[z]==r[k][z]).mean().round(3),'odds right',(o[z]==r[k][z]).mean().round(3),'| same',(a[~z]==r[k][~z]).mean().round(3))
-for u in('https://www.football-data.co.uk/fixtures.csv',):
-    f=get(u);f.columns=[c.replace('\ufeff','').replace('ï»¿','') for c in f.columns];e=f[f['Div']=='E0'];print('fixtures rows',len(f),'E0',len(e),'dates',sorted(set(f.Date))[:6]);print(e[[c for c in('Date','Time','HomeTeam','AwayTeam','AvgH','AvgD','AvgA','B365H','B365D','B365A') if c in e]].to_string())
+
+C=mix(Q['main'],Q['odds'],.7);x=~np.isnan(Q['xg']).any(1);C[x]=mix(Q['xg'][x],Q['odds'][x],.7)
+c=C.max(1);h=C.argmax(1)==r;dc=(C.argmin(1)!=r)
+for nm,k in(('tune 17-20',s<='1920'),('TEST 20-21 on',s>='2021')):
+    print('\n',nm,k.sum(),'acc %.3f'%h[k].mean(),'expected by own probs %.3f'%c[k].mean(),'double chance %.3f'%dc[k].mean(),'draw share %.3f'%(r[k]==1).mean(),'picked draw',(C[k].argmax(1)==1).sum())
+    kk=k&~np.isnan(Q['close']).any(1);print('closing odds acc %.3f n %d'%(acc(Q['close'],np.where(kk)[0]),kk.sum()))
+    for t in(.5,.55,.58,.6,.62,.64,.65,.66,.68,.7,.75):
+        q=k&(c>=t);print('  >=%.2f n %d share %.3f right %.3f se %.3f avg conf %.3f'%(t,q.sum(),q.sum()/k.sum(),h[q].mean(),(h[q].mean()*(1-h[q].mean())/q.sum())**.5,c[q].mean()))
+k=s>='2021'
+for y in sorted(set(s[k])):
+    q=s==y;print(y,q.sum(),'all %.3f'%h[q].mean(),'double %.3f'%dc[q].mean(),' '.join('>=%.2f: %d %.3f'%(t,(q&(c>=t)).sum(),h[q&(c>=t)].mean()) for t in(.6,.65,.7)))
