@@ -14,3 +14,6 @@ Data: football-datasets, FPL Core Insights, vaastav/Fantasy-Premier-League, open
 `model/players_last_season.csv` holds last season's minutes, goals and expected goals, used for the goalscorer chances. Replace it, `model/history.csv` and the season settings in `model/update.py` each summer.
 
 The combined forecast blends the model (30%) with average bookmakers' odds from Football-Data.co.uk (70%).
+
+## Fantasy football
+`model/fantasy.py` forecasts every player's points for the next five gameweeks and picks the best £100m squad. `model/fantasy_last_season.csv` holds last season's totals and needs replacing each summer. Teams people enter are saved on their own phone, or carried in the link they share. Nothing is sent anywhere.
