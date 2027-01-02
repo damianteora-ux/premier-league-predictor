@@ -205,7 +205,7 @@ family=old.get('family')
 if os.environ.get('FANTASY_FAMILY','').strip():
     try:
         import family as fam
-        family=fam.build(os.environ['FANTASY_FAMILY'],now);print('family scoreboard:',len(family['people']) if family else 'nobody recognised in the setting','| not found:',len(family['missing']) if family else 0)
+        family=fam.build(os.environ['FANTASY_FAMILY'],now);print('family scoreboard:',len(family['people']) if family else 'nobody recognised in the setting','| not found:',len(family['missing']) if family else 0,'| not started yet:',len(family['waiting']) if family else 0)
     except Exception as x_:print('family scoreboard kept from last time:',type(x_).__name__,str(x_)[:12] if isinstance(x_,RuntimeError) else '')
 else:family=None
 # --- each club's strength: main forecast against this season only (average points a game against the other 19)

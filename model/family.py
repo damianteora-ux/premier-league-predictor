@@ -33,10 +33,11 @@ def build(text,now):
     if not who:return None
     ev=get('bootstrap-static/')['events'];cur=next((e for e in ev if e['is_current']),None)
     if not cur:return None
-    g=cur['id'];live={e['id']:e['stats'] for e in get(f'event/{g}/live/')['elements']};done=bool(cur['finished'] and cur['data_checked']);rows=[];missing=[]
+    g=cur['id'];live={e['id']:e['stats'] for e in get(f'event/{g}/live/')['elements']};done=bool(cur['finished'] and cur['data_checked']);rows=[];missing=[];waiting=[]
     for name,i in who:
         h=get(f'entry/{i}/history/')
-        if h is None or not h['current']:missing.append(name);continue
+        if h is None:missing.append(name);continue
+        if not h['current']:waiting.append(name);continue # a new team: nothing to show until its first deadline
         wk=h['current'];chips={c['event']:c['name'] for c in h['chips']};p=get(f'entry/{i}/event/{g}/picks/')
         net={w['event']:w['points']-w['event_transfers_cost'] for w in wk};now_=next((w for w in wk if w['event']==g),None);prev=sum(v for k,v in net.items() if k<g);row=dict(name=name,since=wk[0]['event'])
         if p:
@@ -57,4 +58,4 @@ def build(text,now):
             for n,v in s.items():won[n]+=v==max(s.values())
     for r in rows:r['won']=won[r['name']]
     rows.sort(key=lambda r:(-r['total'],r['name']))
-    return dict(gw=g,done=done,average=cur['average_entry_score'],at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),people=rows,missing=missing)
+    return dict(gw=g,done=done,average=cur['average_entry_score'],at=now.strftime('%Y-%m-%dT%H:%M:%SZ'),people=rows,missing=missing,waiting=waiting,next=g+1)
