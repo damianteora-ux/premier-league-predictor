@@ -1,5 +1,16 @@
 {
-"family": null,
+"family": {
+"gw": 19,
+"done": false,
+"average": 5,
+"at": "2027-01-02T11:28:42Z",
+"people": [],
+"missing": [],
+"waiting": [
+"Damian"
+],
+"next": 20
+},
 "fantasy": {
 "gw": 20,
 "deadline": "2027-01-05T18:00:00Z",
@@ -11483,7 +11494,7 @@
 1
 ]
 ],
-"updated": "2027-01-02T11:17:04Z",
+"updated": "2027-01-02T11:28:42Z",
 "service": "ok (380 fixtures, 181 results)",
 "bookies": "ok (10 games)",
 "live": [],
