@@ -1,133 +1,21 @@
-/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:9: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
-  d['season']=s;fr.append(d)
-/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:15: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
-  for i,c in enumerate('hda'):F[f'{n}_{c}']=I[:,i]
-/home/runner/work/premier-league-predictor/premier-league-predictor/odds.py:15: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
-  for i,c in enumerate('hda'):F[f'{n}_{c}']=I[:,i]
-mmz4281/1718/E0.csv 200 100734 Thu, 13 Jun 2019 15:30:28 GMT
-mmz4281/1819/E0.csv 200 96144 Sun, 21 Jun 2020 23:29:26 GMT
-mmz4281/1920/E0.csv 200 175475 Sun, 26 Jul 2020 23:17:49 GMT
-mmz4281/2021/E0.csv 200 175815 Sun, 23 May 2021 23:30:50 GMT
-mmz4281/2122/E0.csv 200 175363 Mon, 16 Feb 2026 15:16:24 GMT
-mmz4281/2223/E0.csv 200 176180 Thu, 22 Jun 2023 10:08:43 GMT
-mmz4281/2324/E0.csv 200 172196 Sun, 19 May 2024 22:21:43 GMT
-mmz4281/2425/E0.csv 200 197110 Sun, 25 May 2025 22:41:05 GMT
-mmz4281/2526/E0.csv 200 203438 Mon, 25 May 2026 19:01:01 GMT
-mmz4281/2627/E0.csv 200 87971 Thu, 31 Dec 2026 10:53:48 GMT
-['B365H', 'B365D', 'B365A', 'BFDH', 'BFDD', 'BFDA', 'MaxH', 'MaxD', 'MaxA', 'AvgH', 'AvgD', 'AvgA', 'BFEH', 'BFED', 'BFEA', 'B365>2.5', 'B365<2.5', 'Max>2.5', 'Max<2.5', 'Avg>2.5', 'Avg<2.5', 'BFE>2.5', 'BFE<2.5', 'B365AHH', 'B365AHA', 'MaxAHH', 'MaxAHA', 'AvgAHH', 'AvgAHA', 'BFEAHH', 'BFEAHA', 'B365CH', 'B365CD', 'B365CA', 'BFDCH', 'BFDCD', 'BFDCA', 'MaxCH', 'MaxCD', 'MaxCA']
-latest 30/12/2026 180
-unmatched teams []
-coverage         pre_h  close_h
-season                
-1718      1.0      1.0
-1819      1.0      1.0
-1920      1.0      1.0
-2021      1.0      1.0
-2122      1.0      1.0
-2223      1.0      1.0
-2324      1.0      1.0
-2425      1.0      1.0
-2526      1.0      1.0
-2627      1.0      1.0
+bootstrap 200
+current 19
+[{'id': 18, 'is_current': False, 'is_next': False, 'finished': True, 'data_checked': True, 'average_entry_score': 56}, {'id': 19, 'is_current': True, 'is_next': False, 'finished': False, 'data_checked': False, 'average_entry_score': 5}, {'id': 20, 'is_current': False, 'is_next': True, 'finished': False, 'data_checked': False, 'average_entry_score': 0}]
 
-ODDS Avg margin 1.046
-  back favourite >=0.00                        n  2445 win% 53.8 return per 100: -4.1 (se 1.9)
-  back favourite >=0.60                        n   672 win% 71.9 return per 100: -2.8 (se 2.4)
-  back favourite >=0.65                        n   464 win% 74.6 return per 100: -3.8 (se 2.6)
-  back favourite >=0.70                        n   282 win% 77.7 return per 100: -4.6 (se 3.1)
-  back favourite >=0.75                        n   156 win% 82.1 return per 100: -3.4 (se 3.6)
-  every home                                   n  2445 win% 43.1 return per 100: -7.6 (se 2.6)
-  every draw                                   n  2445 win% 23.9 return per 100: -4.1 (se 3.6)
-  every away                                   n  2445 win% 33.0 return per 100: -3.1 (se 3.6)
-  win or draw every game                       n  2445 win% 78.7 return per 100: -4.2 (se 1.0)
-  our model only says value > 0.00             n  2749 win% 26.2 return per 100: -3.6 (se 3.6)
-  combined says value > 0.00                   n  1437 win% 21.4 return per 100: -8.6 (se 5.4)
-  our model only says value > 0.03             n  2281 win% 24.4 return per 100: -4.9 (se 4.1)
-  combined says value > 0.03                   n   755 win% 18.4 return per 100: -6.0 (se 8.3)
-  our model only says value > 0.05             n  2000 win% 23.2 return per 100: -6.2 (se 4.4)
-  combined says value > 0.05                   n   477 win% 15.1 return per 100: -20.3 (se 9.8)
-  our model only says value > 0.10             n  1446 win% 20.7 return per 100: -9.9 (se 5.4)
-  combined says value > 0.10                   n   134 win% 8.2 return per 100: -51.4 (se 14.7)
-  our model only says value > 0.20             n   784 win% 18.6 return per 100: -5.1 (se 8.2)
-  combined says value > 0.20                   n     6 win% 0.0 return per 100: -100.0 (se 0.0)
-  weekly acca, top 2 picks                     n   222 win% 51.8 return per 100: -10.2 (se 6.0)
-  weekly acca, top 3 picks                     n   221 win% 33.9 return per 100: -10.1 (se 9.0)
-  weekly acca, top 4 picks                     n   221 win% 23.5 return per 100: -5.7 (se 12.1)
-  weekly acca, top 5 picks                     n   220 win% 13.2 return per 100: -10.8 (se 17.1)
-  weekly win-or-draw acca, top 2               n   222 win% 76.1 return per 100: -12.1 (se 3.3)
-  weekly win-or-draw acca, top 3               n   221 win% 66.1 return per 100: -14.0 (se 4.2)
-  weekly win-or-draw acca, top 5               n   220 win% 41.4 return per 100: -26.1 (se 6.1)
+ entry/1/ 200 {"id": "int", "joined_time": "str", "started_event": "int", "favourite_team": "int", "player_first_name": "str", "player_last_name": "str", "player_region_id": "int", "player_region_name": "str", "player_region_iso_code_short": "str", "player_region_iso_code_long": "str", "years_active": "int", "current_event": "int", "leagues": {"classic": [24, "{..}"], "h2h": [0, ""], "cup": "{..}", "cup_matches": [5, "{..}"], "event": [0, ""]}, "name": "str", "name_change_blocked": "bool", "entered_events": [19, "int"], "kit": "NoneType", "last_deadline_bank": "int", "last_deadline_value": "int", "last_deadline_total_transfers": "int", "club_badge_src": "NoneType", "summary_overall_points": "int", "summary_event_points": "int", "summary_event_rank": "int", "summary_overall_rank": "int"}
 
-ODDS B365 margin 1.054
-  back favourite >=0.00                        n  2445 win% 53.8 return per 100: -5.2 (se 1.9)
-  back favourite >=0.60                        n   672 win% 71.9 return per 100: -3.6 (se 2.4)
-  back favourite >=0.65                        n   464 win% 74.6 return per 100: -4.5 (se 2.6)
-  back favourite >=0.70                        n   282 win% 77.7 return per 100: -5.3 (se 3.1)
-  back favourite >=0.75                        n   156 win% 82.1 return per 100: -4.1 (se 3.6)
-  every home                                   n  2445 win% 43.1 return per 100: -8.3 (se 2.6)
-  every draw                                   n  2445 win% 23.9 return per 100: -4.4 (se 3.6)
-  every away                                   n  2445 win% 33.0 return per 100: -3.6 (se 3.6)
-  win or draw every game                       n  2445 win% 77.6 return per 100: -5.0 (se 1.0)
-  our model only says value > 0.00             n  2655 win% 25.7 return per 100: -4.8 (se 3.7)
-  combined says value > 0.00                   n  1347 win% 22.6 return per 100: +0.9 (se 5.8)
-  our model only says value > 0.03             n  2176 win% 23.9 return per 100: -5.4 (se 4.2)
-  combined says value > 0.03                   n   748 win% 20.5 return per 100: +5.7 (se 8.6)
-  our model only says value > 0.05             n  1887 win% 23.1 return per 100: -5.7 (se 4.6)
-  combined says value > 0.05                   n   495 win% 18.2 return per 100: +6.6 (se 11.4)
-  our model only says value > 0.10             n  1404 win% 20.9 return per 100: -7.5 (se 5.5)
-  combined says value > 0.10                   n   187 win% 16.0 return per 100: +4.1 (se 18.2)
-  our model only says value > 0.20             n   764 win% 19.8 return per 100: +1.6 (se 8.5)
-  combined says value > 0.20                   n    20 win% 10.0 return per 100: -36.2 (se 44.3)
-  weekly acca, top 2 picks                     n   222 win% 51.8 return per 100: -11.5 (se 5.9)
-  weekly acca, top 3 picks                     n   221 win% 33.9 return per 100: -11.7 (se 8.9)
-  weekly acca, top 4 picks                     n   221 win% 23.5 return per 100: -8.5 (se 11.7)
-  weekly acca, top 5 picks                     n   220 win% 13.2 return per 100: -14.5 (se 16.4)
-  weekly win-or-draw acca, top 2               n   222 win% 74.8 return per 100: -13.4 (se 3.3)
-  weekly win-or-draw acca, top 3               n   221 win% 65.6 return per 100: -16.0 (se 4.1)
-  weekly win-or-draw acca, top 5               n   220 win% 41.4 return per 100: -29.1 (se 5.9)
+ entry/1/history/ 200 {"current": [19, "{..}"], "past": [10, "{..}"], "chips": [4, "{..}"]}
 
-ODDS Max margin 1.007
-  back favourite >=0.00                        n  2445 win% 53.8 return per 100: -1.2 (se 2.0)
-  back favourite >=0.60                        n   672 win% 71.9 return per 100: -0.3 (se 2.5)
-  back favourite >=0.65                        n   464 win% 74.6 return per 100: -1.4 (se 2.7)
-  back favourite >=0.70                        n   282 win% 77.7 return per 100: -2.3 (se 3.1)
-  back favourite >=0.75                        n   156 win% 82.1 return per 100: -1.1 (se 3.7)
-  every home                                   n  2445 win% 43.1 return per 100: -4.1 (se 2.7)
-  every draw                                   n  2445 win% 23.9 return per 100: +0.6 (se 3.8)
-  every away                                   n  2445 win% 33.0 return per 100: +2.2 (se 3.9)
-  win or draw every game                       n  2445 win% 79.2 return per 100: -0.9 (se 1.0)
-  our model only says value > 0.00             n  3652 win% 27.1 return per 100: +0.9 (se 3.3)
-  combined says value > 0.00                   n  3613 win% 24.9 return per 100: -0.5 (se 3.4)
-  our model only says value > 0.03             n  3036 win% 25.4 return per 100: +0.5 (se 3.7)
-  combined says value > 0.03                   n  2194 win% 20.6 return per 100: -3.2 (se 4.8)
-  our model only says value > 0.05             n  2676 win% 24.7 return per 100: +0.8 (se 4.0)
-  combined says value > 0.05                   n  1572 win% 17.2 return per 100: -8.0 (se 6.0)
-  our model only says value > 0.10             n  2025 win% 22.2 return per 100: -0.7 (se 4.9)
-  combined says value > 0.10                   n   795 win% 14.0 return per 100: -7.3 (se 9.4)
-  our model only says value > 0.20             n  1169 win% 17.2 return per 100: -5.8 (se 7.1)
-  combined says value > 0.20                   n   193 win% 9.8 return per 100: +0.6 (se 25.4)
-  best price vs average fair > 0.00            n  3178 win% 22.1 return per 100: -0.9 (se 3.8)
-  best price vs average fair > 0.02            n  1332 win% 15.4 return per 100: -7.5 (se 6.8)
-      2021                                     n   234 win% 20.1 return per 100: +37.4 (se 20.5)
-      2122                                     n   285 win% 18.6 return per 100: +2.1 (se 15.0)
-      2223                                     n   230 win% 14.3 return per 100: -14.4 (se 16.7)
-      2324                                     n   268 win% 11.9 return per 100: -26.3 (se 13.6)
-      2425                                     n   159 win% 10.1 return per 100: -35.4 (se 16.7)
-      2526                                     n   101 win% 15.8 return per 100: -12.8 (se 21.4)
-      2627                                     n    55 win% 14.5 return per 100: -37.8 (se 21.6)
-  best price vs average fair > 0.05            n   503 win% 10.9 return per 100: -8.2 (se 13.5)
-  best price vs average fair > 0.08            n   258 win% 8.5 return per 100: -10.2 (se 21.0)
-    fav>=.65 2021                              n    62 win% 64.5 return per 100: -13.9 (se 8.2)
-    fav>=.65 2122                              n    88 win% 80.7 return per 100: +6.1 (se 5.6)
-    fav>=.65 2223                              n    75 win% 70.7 return per 100: -6.3 (se 7.1)
-    fav>=.65 2324                              n    93 win% 79.6 return per 100: +4.4 (se 5.6)
-    fav>=.65 2425                              n    81 win% 72.8 return per 100: -3.3 (se 6.6)
-    fav>=.65 2526                              n    48 win% 75.0 return per 100: -0.2 (se 8.4)
-    fav>=.65 2627                              n    17 win% 76.5 return per 100: +1.5 (se 13.8)
-  weekly acca, top 2 picks                     n   222 win% 51.8 return per 100: -5.7 (se 6.3)
-  weekly acca, top 3 picks                     n   221 win% 33.9 return per 100: -3.0 (se 9.8)
-  weekly acca, top 4 picks                     n   221 win% 23.5 return per 100: +4.6 (se 13.4)
-  weekly acca, top 5 picks                     n   220 win% 13.2 return per 100: +2.0 (se 19.6)
-  weekly win-or-draw acca, top 2               n   222 win% 76.6 return per 100: -6.3 (se 3.5)
-  weekly win-or-draw acca, top 3               n   221 win% 66.1 return per 100: -5.4 (se 4.7)
-  weekly win-or-draw acca, top 5               n   220 win% 41.4 return per 100: -12.8 (se 7.2)
+ entry/1/event/19/picks/ 200 {"active_chip": "NoneType", "automatic_subs": [0, ""], "entry_history": {"event": "int", "points": "int", "total_points": "int", "rank": "int", "rank_sort": "int", "overall_rank": "int", "percentile_rank": "int", "overall_rank_percentage": "str", "bank": "int", "value": "int", "event_transfers": "int", "event_transfers_cost": "int", "points_on_bench": "int"}, "picks": [15, "{..}"]}
+
+ event/19/live/ 200 {"elements": [695, "{..}"]}
+
+ entry/1/transfers/ 200 [55, {"element_in": "int", "element_in_cost": "int", "element_out": "int", "element_out_cost": "int", "entry": "int", "event": "int", "time": "str"}]
+
+ leagues-classic/314/standings/ 200 {"league": {"admin_entry": "NoneType", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "int", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [50, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
+
+ leagues-classic/1000/standings/ 200 {"league": {"admin_entry": "int", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "NoneType", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [2, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
+
+ leagues-classic/54321/standings/ 200 {"league": {"admin_entry": "int", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "NoneType", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [2, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
+
+ event-status/ 200 {"status": [3, "{..}"], "leagues": "str"}
