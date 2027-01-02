@@ -1,21 +1,2 @@
-bootstrap 200
-current 19
-[{'id': 18, 'is_current': False, 'is_next': False, 'finished': True, 'data_checked': True, 'average_entry_score': 56}, {'id': 19, 'is_current': True, 'is_next': False, 'finished': False, 'data_checked': False, 'average_entry_score': 5}, {'id': 20, 'is_current': False, 'is_next': True, 'finished': False, 'data_checked': False, 'average_entry_score': 0}]
-
- entry/1/ 200 {"id": "int", "joined_time": "str", "started_event": "int", "favourite_team": "int", "player_first_name": "str", "player_last_name": "str", "player_region_id": "int", "player_region_name": "str", "player_region_iso_code_short": "str", "player_region_iso_code_long": "str", "years_active": "int", "current_event": "int", "leagues": {"classic": [24, "{..}"], "h2h": [0, ""], "cup": "{..}", "cup_matches": [5, "{..}"], "event": [0, ""]}, "name": "str", "name_change_blocked": "bool", "entered_events": [19, "int"], "kit": "NoneType", "last_deadline_bank": "int", "last_deadline_value": "int", "last_deadline_total_transfers": "int", "club_badge_src": "NoneType", "summary_overall_points": "int", "summary_event_points": "int", "summary_event_rank": "int", "summary_overall_rank": "int"}
-
- entry/1/history/ 200 {"current": [19, "{..}"], "past": [10, "{..}"], "chips": [4, "{..}"]}
-
- entry/1/event/19/picks/ 200 {"active_chip": "NoneType", "automatic_subs": [0, ""], "entry_history": {"event": "int", "points": "int", "total_points": "int", "rank": "int", "rank_sort": "int", "overall_rank": "int", "percentile_rank": "int", "overall_rank_percentage": "str", "bank": "int", "value": "int", "event_transfers": "int", "event_transfers_cost": "int", "points_on_bench": "int"}, "picks": [15, "{..}"]}
-
- event/19/live/ 200 {"elements": [695, "{..}"]}
-
- entry/1/transfers/ 200 [55, {"element_in": "int", "element_in_cost": "int", "element_out": "int", "element_out_cost": "int", "entry": "int", "event": "int", "time": "str"}]
-
- leagues-classic/314/standings/ 200 {"league": {"admin_entry": "NoneType", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "int", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [50, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
-
- leagues-classic/1000/standings/ 200 {"league": {"admin_entry": "int", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "NoneType", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [2, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
-
- leagues-classic/54321/standings/ 200 {"league": {"admin_entry": "int", "closed": "bool", "code_privacy": "str", "created": "str", "cup_league": "NoneType", "has_cup": "bool", "id": "int", "league_type": "str", "max_entries": "NoneType", "name": "str", "rank": "NoneType", "scoring": "str", "start_event": "int"}, "standings": {"has_next": "bool", "page": "int", "results": [2, "{..}"]}, "last_updated_data": "str", "new_entries": {"has_next": "bool", "page": "int", "results": [0, ""]}}
-
- event-status/ 200 {"status": [3, "{..}"], "leagues": "str"}
+teams checked 8 | gameweek score matches 8 | season total matches 5
+built 3 missing 0 [15, 15, 15] ft ok True
