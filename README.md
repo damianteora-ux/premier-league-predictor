@@ -16,7 +16,7 @@ Data: football-datasets, FPL Core Insights, vaastav/Fantasy-Premier-League, open
 The combined forecast blends the model (30%) with average bookmakers' odds from Football-Data.co.uk (70%).
 
 ## Fantasy football
-`model/fantasy.py` forecasts every player's points for the next five gameweeks and picks the best £100m squad. `model/fantasy_last_season.csv` holds last season's totals and needs replacing each summer. Teams people enter are saved on their own phone, or carried in the link they share. Nothing is sent anywhere.
+`model/fantasy.py` forecasts every player's points for the next five gameweeks and picks the best £100m squad. `model/fantasy_last_season.csv` holds last season's totals and needs replacing each summer. Teams only come from the official game, through the family scoreboard below.
 
 ## Family scoreboard
 Add a repository secret called `FANTASY_FAMILY` listing each person and their Fantasy Premier League team number, such as `Dad=123456, Ben=234567`. `model/family.py` reads their official teams and scores on every update. The names you choose, their players and scores appear on the public page; the team numbers don't. To add or remove someone, replace the whole list.
