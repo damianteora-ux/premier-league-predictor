@@ -1,2 +1,8 @@
-teams checked 8 | gameweek score matches 8 | season total matches 5
-built 3 missing 0 [15, 15, 15] ft ok True
+weeks 19 first 1 total hits 0 mismatches [(19, 'step minus points', -14, 'cost', 0, [])]
+weeks 19 first 1 total hits 0 mismatches [(19, 'step minus points', -12, 'cost', 0, [])]
+weeks 19 first 1 total hits 0 mismatches []
+weeks 19 first 1 total hits 8 mismatches []
+weeks 19 first 1 total hits 4 mismatches []
+weeks 19 first 1 total hits 4 mismatches []
+weeks 19 first 1 total hits 4 mismatches [(19, 'step minus points', -12, 'cost', 0, [])]
+weeks 19 first 1 total hits 0 mismatches []
