@@ -1,16 +1,12 @@
-import urllib.request,urllib.error,json
-B='https://fantasy.premierleague.com/api/'
-def get(p):
+import datetime as dt,family as f
+# checks the sums against the official figures for a few teams; prints only whether they match
+g=18;live={e['id']:e['stats']['total_points'] for e in f.get(f'event/{g}/live/')['elements']};ok=n=0;same=0
+for i in(1,2,3,5,8,13,21,34):
     try:
-        r=urllib.request.urlopen(urllib.request.Request(B+p,headers={'User-Agent':'Mozilla/5.0'}),timeout=30);return r.status,json.loads(r.read())
-    except urllib.error.HTTPError as e:return e.code,e.read()[:80]
-    except Exception as e:return repr(e),None
-def shape(v,d=0):
-    if isinstance(v,dict):return {k:shape(x,d+1) for k,x in list(v.items())[:40]} if d<2 else '{..}'
-    if isinstance(v,list):return [len(v),shape(v[0],d+1) if v and d<3 else '']
-    return type(v).__name__
-# structure only: no names or scores are printed
-s,b=get('bootstrap-static/');print('bootstrap',s);cur=next((e['id'] for e in b['events'] if e['is_current']),None) if s==200 else 19;print('current',cur)
-if s==200:print([{k:e[k] for k in('id','is_current','is_next','finished','data_checked','average_entry_score')} for e in b['events'][17:20]])
-for p in('entry/1/','entry/1/history/',f'entry/1/event/{cur}/picks/',f'event/{cur}/live/','entry/1/transfers/','leagues-classic/314/standings/','leagues-classic/1000/standings/','leagues-classic/54321/standings/','event-status/'):
-    s,v=get(p);print('\n',p,s,json.dumps(shape(v))[:1800] if s==200 else v)
+        p=f.get(f'entry/{i}/event/{g}/picks/');h=f.get(f'entry/{i}/history/')
+        if not p or not h:continue
+        w=next(x for x in h['current'] if x['event']==g);n+=1;ok+=sum(k['multiplier']*live[k['element']] for k in p['picks'])==w['points']
+        same+=sum(x['points']-x['event_transfers_cost'] for x in h['current'])==h['current'][-1]['total_points']
+    except Exception as e:print(type(e).__name__)
+print('teams checked',n,'| gameweek score matches',ok,'| season total matches',same)
+r=f.build('A=1, B=https://fantasy.premierleague.com/entry/2/history, C=3',dt.datetime.now(dt.timezone.utc));print('built',len(r['people']),'missing',len(r['missing']),[len(x['squad']) for x in r['people']],'ft ok',all(1<=x['ft']<=5 for x in r['people']))
