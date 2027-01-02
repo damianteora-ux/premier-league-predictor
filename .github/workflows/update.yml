@@ -39,6 +39,7 @@ jobs:
         run: python model/update.py
         env:
           FOOTBALL_DATA_KEY: ${{ secrets.FOOTBALL_DATA_KEY }}
+          FANTASY_FAMILY: ${{ secrets.FANTASY_FAMILY }}
       - name: Save new results
         if: steps.model.outputs.changed == 'true'
         run: |

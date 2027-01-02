@@ -200,6 +200,14 @@ try:
     fantasy=ff.build(get(F+'playerstats.csv'),get(F+'players.csv'),get(F+'gameweek_summaries.csv'),[(int(z.gw),z.home,z.away,z.kickoff_time) for z in u.itertuples() if isinstance(z.kickoff_time,str)],lam,cl,nm,now)
     print('fantasy: gameweek',fantasy and fantasy['gw'],'players',fantasy and len(fantasy['players']))
 except (Exception,SystemExit) as x_:print('fantasy failed:',repr(x_))
+# --- family scoreboard, from the private FANTASY_FAMILY setting
+family=old.get('family')
+if os.environ.get('FANTASY_FAMILY','').strip():
+    try:
+        import family as fam
+        family=fam.build(os.environ['FANTASY_FAMILY'],now);print('family scoreboard:',len(family['people']) if family else 'nobody recognised in the setting','| not found:',len(family['missing']) if family else 0)
+    except Exception as x_:print('family scoreboard kept from last time:',type(x_).__name__,str(x_)[:12] if isinstance(x_,RuntimeError) else '')
+else:family=None
 # --- each club's strength: main forecast against this season only (average points a game against the other 19)
 def strength(bb):
     w_={a:[] for a in cl}
@@ -235,12 +243,14 @@ for f in fx:
     a,b_=new_.get(z),was.get(z)
     if a:shown.append({**a,'at':stamp})
     elif b_:shown.append({**b_,'half':False,'at':b_.get('at',old.get('updated'))})
-out=dict(fantasy=fantasy,results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,bookies=bookies,live=shown,news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
+out=dict(family=family,fantasy=fantasy,results=[[str(d_)[:10],a,z,int(x),int(v)] for d_,a,z,x,v in zip(cur.date,cur.home,cur.away,cur.hg,cur.ag)],updated=now.strftime('%Y-%m-%dT%H:%M:%SZ'),service=service,bookies=bookies,live=shown,news=news,squads=squads,xi_weight=.48,scorer_power=GS_A,matches=len(m),played=len(done),fixtures=fx,projection=tb,managers=M,seasons=Y,track=track,compare=compare,season_share=share,ratings2=dict(base=round(float(b2[2*n]),4),home=round(float(b2[2*n+1]),4),rho=RHO,att={a:round(float(b2[ix[a]]),4) for a in cl},dfn={a:round(float(b2[n+ix[a]]),4) for a in cl}),ratings=dict(base=round(float(b[2*n]),4),home=round(float(b[2*n+1]),4),rho=RHO,att={a:round(float(b[ix[a]]),4) for a in cl},dfn={a:round(float(b[n+ix[a]]),4) for a in cl}),**json.load(open('model/static.json')))
 if len(done)<old.get('played',0):raise SystemExit('Fewer results than last time: not writing data.json')
 json.dump(out,open('site/data.json','w'),ensure_ascii=False,indent=0)
 print('results this season',len(done),'was',old.get('played'));print('table',[(a,int(p0[i])) for a,i in sorted(ci.items(),key=lambda x:-p0[x[1]])])
 print('kicked off, no result yet:',[(f['home'],f['away'],f['ko']) for f in fx if f['ko']<now.strftime('%Y-%m-%dT%H:%M:%S')]);print('next',[(f['home'],f['away'],f['h'],f['d'],f['a']) for f in fx[:4]])
 print('top',[(x['team'],x['title']) for x in tb[:3]],'track',len(track))
+if family and old.get('family'):
+    if {**family,'at':0}=={**old['family'],'at':0}:old['family']=family
 skip=('updated','service','news','live','bookies');same={k:v for k,v in out.items() if k not in skip}=={k:v for k,v in old.items() if k not in skip}
 print('files from the last good copy:',len(fell_back));print('odds:',bookies,'| team news:',news,'| scores service:',service,'| anything new:',not same)
 # keep checking while a game is on, awaiting its result (up to 5 hours after kick-off) or about to start (within 2 hours)
